@@ -5,6 +5,10 @@ from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "src/browser/branding/frayz"
 S = 2048
+BARS = (
+    ((426, 244), (862, 244), (684, 456), (218, 456)),
+    ((394, 530), (776, 530), (568, 780), (162, 780)),
+)
 
 
 def mark(bg, fg, private=False):
@@ -16,9 +20,10 @@ def mark(bg, fg, private=False):
         d.rounded_rectangle(
             [40 * u, 40 * u, 984 * u, 984 * u], radius=232 * u, outline=fg, width=int(28 * u)
         )
-    r = 44 * u
-    for box in ([338, 262, 458, 762], [338, 262, 706, 382], [338, 462, 626, 574]):
-        d.rounded_rectangle([c * u for c in box], radius=r, fill=fg)
+    for poly in BARS:
+        pts = [(x * u, y * u) for x, y in poly]
+        d.polygon(pts, fill=fg)
+        d.line(pts + pts[:2], fill=fg, width=int(24 * u), joint="curve")
     return img
 
 
@@ -81,10 +86,9 @@ for name, (w, h) in msix.items():
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <rect x="40" y="40" width="944" height="944" rx="232" fill="#000"/>
-  <g fill="#fff">
-    <rect x="338" y="262" width="120" height="500" rx="44"/>
-    <rect x="338" y="262" width="368" height="120" rx="44"/>
-    <rect x="338" y="462" width="288" height="112" rx="44"/>
+  <g fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round">
+    <path d="M426 244H862L684 456H218Z"/>
+    <path d="M394 530H776L568 780H162Z"/>
   </g>
 </svg>
 """

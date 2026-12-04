@@ -1,0 +1,20 @@
+diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
+index 5009406c82..321502b0e3 100644
+--- a/browser/components/customizableui/CustomizableUI.sys.mjs
++++ b/browser/components/customizableui/CustomizableUI.sys.mjs
+@@ -378,8 +378,13 @@ var CustomizableUIInternal = {
+         overflowable: true,
+         defaultPlacements: navbarPlacements,
+         verticalTabsDefaultPlacements: [
+-          "firefox-view-button",
+-          "alltabs-button",
++          "sidebar-button",
++          "back-button",
++          "forward-button",
++          "stop-reload-button",
++          "urlbar-container",
++          "downloads-button",
++          "unified-extensions-button",
+         ],
+         defaultCollapsed: false,
+       },

@@ -9,18 +9,19 @@
   --frayz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --frayz-fast: 120ms;
   --frayz-medium: 220ms;
-  --frayz-radius: 12px;
+  --frayz-radius: 14px;
   --frayz-radius-small: 8px;
   --frayz-gap: 8px;
+  --frayz-pill: 38px;
 }
 
 :root:not([lwtheme]) {
-  --frayz-bg: light-dark(#ffffff, #000000);
+  --frayz-bg: light-dark(#f2f2f2, #000000);
   --frayz-fg: light-dark(#000000, #ffffff);
   --frayz-fg-muted: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.56));
-  --frayz-surface: light-dark(#f4f4f4, #0e0e0e);
+  --frayz-surface: light-dark(#e8e8e8, #111111);
   --frayz-surface-raised: light-dark(#ffffff, #161616);
-  --frayz-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  --frayz-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
   --frayz-active: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
   --frayz-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
 
@@ -97,26 +98,11 @@
   --content-area-shadow: none !important;
 }
 
-/* Window, toolbar and sidebar share one flat surface. */
-:root:not([lwtheme]) {
-  #navigator-toolbox,
-  #nav-bar,
-  #sidebar-main,
-  #sidebar-box,
-  #browser,
-  #tabbrowser-tabbox {
-    background-color: var(--frayz-bg) !important;
-    color: var(--frayz-fg);
-    border: 0 !important;
-  }
-}
-
 #navigator-toolbox {
   border-bottom: 0 !important;
 }
 
 #nav-bar {
-  padding-block: 4px 2px;
   box-shadow: none !important;
 }
 
@@ -133,14 +119,6 @@
     border-radius: var(--frayz-radius);
     overflow: clip;
   }
-}
-
-:root:not([lwtheme], [inFullscreen], [inDOMFullscreen]) #tabbrowser-tabbox #tabbrowser-tabpanels {
-  margin: 2px var(--frayz-gap) var(--frayz-gap) 2px;
-  outline: 1px solid var(--frayz-line) !important;
-  border-radius: var(--frayz-radius) !important;
-  box-shadow: none !important;
-  overflow: clip;
 }
 
 /* Tabs */
@@ -217,12 +195,6 @@
     box-shadow var(--frayz-medium) var(--frayz-ease);
 }
 
-:root:not([lwtheme]) #urlbar[focused] .urlbar-background {
-  outline: 1px solid var(--frayz-fg) !important;
-  outline-offset: -1px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35) !important;
-}
-
 .urlbarView-row {
   border-radius: var(--frayz-radius-small) !important;
 }
@@ -258,6 +230,184 @@ menu,
   &:hover {
     opacity: 1;
     background-color: var(--frayz-line) !important;
+  }
+}
+
+/* ---------- Sidebar layout: address pill lives above the tabs ---------- */
+:root:not([customizing], [chromehidden~="toolbar"]):has(#sidebar-container:not([hidden]) #tabbrowser-tabs[orient="vertical"]) {
+  #sidebar-container {
+    anchor-name: --frayz-side;
+    padding-top: calc(var(--frayz-pill) + 12px) !important;
+  }
+
+  #urlbar-container {
+    position: fixed !important;
+    position-anchor: --frayz-side;
+    left: calc(anchor(left) + 10px);
+    top: calc(anchor(top) + 2px);
+    width: calc(anchor-size(width) - 14px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    --urlbar-min-height: var(--frayz-pill);
+  }
+
+  #urlbar-container + :not([hidden]),
+  #urlbar-container + [hidden] + * {
+    margin-inline-start: auto !important;
+  }
+
+  /* Focused address bar becomes a centred command palette. */
+  #urlbar[breakout][breakout-extend] {
+    position: fixed !important;
+    top: 16vh !important;
+    left: 50vw !important;
+    translate: -50% 0;
+    width: min(680px, 70vw) !important;
+    margin: 0 !important;
+    --urlbar-min-height: 48px;
+    font-size: 1.1em;
+  }
+  #urlbar[breakout][breakout-extend]::backdrop {
+    background: light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #urlbar[breakout][breakout-extend] {
+      animation: frayz-palette-in 180ms var(--frayz-ease);
+    }
+  }
+
+  /* Pill at rest: quiet, centred host name. */
+  #urlbar:not([breakout-extend]) {
+    #page-action-buttons,
+    .urlbar-go-button,
+    #urlbar-searchmode-switcher {
+      display: none !important;
+    }
+    .urlbar-input-container {
+      padding-inline: 10px !important;
+    }
+    .urlbar-input {
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes frayz-palette-in {
+  from { opacity: 0; translate: -50% -8px; scale: 0.98; }
+  to { opacity: 1; translate: -50% 0; scale: 1; }
+}
+
+:root:not([lwtheme]) {
+  #urlbar .urlbar-background {
+    border: 1px solid var(--frayz-line) !important;
+    border-radius: 11px !important;
+    background-color: var(--frayz-surface) !important;
+  }
+  #urlbar:not([breakout-extend]):hover .urlbar-background {
+    background-color: var(--frayz-surface-raised) !important;
+    border-color: var(--frayz-active) !important;
+  }
+  #urlbar[breakout-extend] .urlbar-background {
+    outline: 0 !important;
+    border-radius: 16px !important;
+    background-color: var(--frayz-surface-raised) !important;
+    border-color: var(--frayz-active) !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  }
+  #urlbar[breakout-extend] > .urlbar-input-container {
+    outline: 0 !important;
+  }
+}
+
+/* ---------- Top strip ---------- */
+#nav-bar {
+  padding-block: 3px 3px !important;
+  padding-inline: 6px !important;
+}
+.toolbarbutton-1 {
+  --toolbarbutton-inner-padding: 7px;
+}
+:root:not([lwtheme]) .toolbarbutton-1:not([open], [checked], :hover) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  opacity: 0.7;
+}
+
+/* ---------- Page card ---------- */
+:root:not([lwtheme], [inFullscreen], [inDOMFullscreen]) #tabbrowser-tabbox #tabbrowser-tabpanels {
+  margin: 0 var(--frayz-gap) var(--frayz-gap) 2px !important;
+  border-radius: var(--frayz-radius) !important;
+  outline: 1px solid var(--frayz-line) !important;
+  box-shadow: 0 0 0 1px light-dark(transparent, rgba(0, 0, 0, 0.6)), 0 8px 32px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.6)) !important;
+  background: var(--frayz-surface) !important;
+}
+
+/* ---------- Tabs ---------- */
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-min-height: 38px !important;
+  --tab-block-margin: 1px !important;
+  --tab-border-radius: 11px !important;
+
+  .tabbrowser-tab {
+    --tab-min-height: 38px;
+  }
+  .tab-label {
+    font-size: 13px;
+  }
+  .tab-icon-image {
+    border-radius: 4px;
+  }
+}
+
+:root:not([lwtheme]) {
+  .tabbrowser-tab[selected] .tab-background {
+    background-color: var(--frayz-fg) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.06)) !important;
+  }
+  .tabbrowser-tab[selected] :is(.tab-content, .tab-label, .tab-close-button) {
+    color: var(--frayz-bg) !important;
+    fill: var(--frayz-bg) !important;
+  }
+  .tabbrowser-tab[selected] .tab-label {
+    opacity: 1;
+    font-weight: 600;
+  }
+  .tabbrowser-tab[selected] .tab-close-button:hover {
+    background-color: light-dark(rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.12)) !important;
+  }
+}
+
+#vertical-tabs-newtab-button,
+#tabs-newtab-button {
+  --tab-min-height: 38px;
+  border-radius: 11px !important;
+  font-size: 13px;
+}
+
+#tabbrowser-tabs[orient="vertical"] :is(.tab-background, #vertical-tabs-newtab-button, #tabs-newtab-button) {
+  min-height: 38px !important;
+}
+
+/* ---------- Depth: one soft light from the top-left corner ---------- */
+:root:not([lwtheme]) {
+  body {
+    background:
+      radial-gradient(90% 70% at 0% 0%, light-dark(#ffffff, #1c1c1c) 0%, transparent 70%),
+      var(--frayz-bg) !important;
+  }
+  #navigator-toolbox,
+  #nav-bar,
+  #sidebar-container,
+  #sidebar-box,
+  #browser,
+  #tabbrowser-tabbox {
+    background-color: transparent !important;
+    color: var(--frayz-fg);
+    border: 0 !important;
+  }
+  sidebar-main {
+    background: transparent !important;
   }
 }
 
