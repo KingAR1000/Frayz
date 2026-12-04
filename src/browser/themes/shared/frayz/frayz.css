@@ -234,7 +234,7 @@ menu,
 }
 
 /* ---------- Sidebar layout: address pill lives above the tabs ---------- */
-:root:not([customizing], [chromehidden~="toolbar"]):has(#sidebar-container:not([hidden]) #tabbrowser-tabs[orient="vertical"]) {
+:root:not([customizing], [chromehidden~="toolbar"]):has(#sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]) {
   #sidebar-container {
     anchor-name: --frayz-side;
     padding-top: calc(var(--frayz-pill) + 12px) !important;
