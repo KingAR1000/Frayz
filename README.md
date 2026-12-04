@@ -1,0 +1,83 @@
+# Frayz
+
+A private, fast, black and white desktop browser for Windows and Linux, built on Firefox.
+
+Frayz is a Firefox fork maintained the same way as LibreWolf and Zen: this repository holds
+only what makes Frayz different (branding, default settings, interface, components, patches and
+build scripts). The Firefox source is downloaded at build time from a pinned, checksum-verified
+release (see `upstream.env`).
+
+## What is different from Firefox
+
+**Privacy and security**
+- Frayz Shields: ad and tracker blocking built into the network stack. It uses Firefox's native
+  Rust `adblock` engine (the engine Brave develops) with EasyList, EasyPrivacy and Peter Lowe's
+  list. Lists ship with each build and refresh in the background every 4 days. No extension needed.
+- Strict Enhanced Tracking Protection, total cookie protection, bounce tracking protection,
+  tracking-parameter stripping, fingerprinting protection, Global Privacy Control.
+- HTTPS-only mode, WebRTC IP leak protection, no speculative connections or link prefetching.
+- No telemetry, studies, crash report upload, sponsored content, or built-in AI features.
+- Per-site control from the shield icon in the address bar.
+
+**Interface**
+- Vertical tab sidebar, a single compact toolbar and a rounded, framed page area.
+- Pure black and white theme that follows the system light/dark setting.
+- Short, eased transitions that respect the system reduced-motion setting.
+
+**Performance**
+- Tab sleeping: background tabs unused for 20 minutes are unloaded and restore on click
+  (`frayz.tabsleep.minutes`, `frayz.tabsleep.enabled`). Pinned tabs and tabs playing audio,
+  in a call or in picture-in-picture are never put to sleep.
+- Fewer content processes, lazy session restore, and no telemetry or experiment services
+  running in the background.
+- Blocking ads and trackers before they load also saves memory and CPU on most pages.
+
+The engine itself is Firefox's Gecko, which is already written in C++ and Rust.
+
+## Building
+
+Requirements: about 40 GB of free disk, 16 GB of RAM, Python 3.9+, git, curl.
+
+```sh
+scripts/fetch.sh          # download and verify the pinned Firefox source
+scripts/apply.sh          # apply Frayz patches, files and filter lists
+scripts/bootstrap.sh      # first time only: install Mozilla's build toolchain
+scripts/build.sh linux    # or linux-release (LTO, slower build, faster browser)
+scripts/run.sh
+scripts/package.sh linux  # writes the archive to dist/
+```
+
+### Windows
+
+Build on Windows 10/11 x64 from the [MozillaBuild](https://wiki.mozilla.org/MozillaBuild) shell:
+
+```sh
+scripts/fetch.sh && scripts/apply.sh && scripts/bootstrap.sh
+scripts/build.sh windows
+scripts/package.sh windows   # zip and installer in dist/
+```
+
+The Windows configuration has not yet been built or run; only Linux has been verified.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `upstream.env` | Pinned Firefox version and SHA-256 |
+| `mozconfigs/` | Build configurations per platform |
+| `patches/` | Changes to existing Firefox files, one patch per file |
+| `src/` | New files, copied over the Firefox tree |
+| `src/browser/app/profile/frayz.js` | Default settings |
+| `src/browser/themes/shared/frayz/` | Interface theme |
+| `src/browser/components/frayz/` | Shields and tab sleeping |
+| `src/browser/branding/frayz/` | Name, icons, installer art (`scripts/gen-branding.py`) |
+| `scripts/` | Fetch, apply, build, run, package |
+
+To change an existing Firefox file, edit it in `build/firefox-*/` and run
+`scripts/export-patches.sh`.
+
+## License
+
+Frayz's own code is under the Mozilla Public License 2.0, like Firefox. Filter lists are
+downloaded at build time and keep their own licenses (EasyList/EasyPrivacy: GPLv3 or CC BY-SA 3.0;
+Peter Lowe's list: McRae GPL). Frayz is not affiliated with or endorsed by Mozilla.

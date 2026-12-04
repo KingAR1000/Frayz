@@ -1,0 +1,23 @@
+ac_add_options --enable-application=browser
+ac_add_options --with-app-name=frayz
+ac_add_options --with-app-basename=Frayz
+ac_add_options --with-branding=browser/branding/frayz
+ac_add_options --with-distribution-id=io.github.kingar1000.frayz
+ac_add_options --enable-update-channel=release
+
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --enable-rust-simd
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-parental-controls
+
+export MOZ_TELEMETRY_REPORTING=
+export MOZ_DATA_REPORTING=
+export MOZ_REQUIRE_SIGNING=
+export MOZILLA_OFFICIAL=1
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-frayz

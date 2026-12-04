@@ -1,0 +1,3 @@
+. "$FRAYZ_ROOT/mozconfigs/windows"
+
+ac_add_options --enable-lto=cross,thin

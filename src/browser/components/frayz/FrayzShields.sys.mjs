@@ -1,0 +1,159 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+const LISTS = [
+  {
+    id: "easylist",
+    url: "https://easylist.to/easylist/easylist.txt",
+  },
+  {
+    id: "easyprivacy",
+    url: "https://easylist.to/easylist/easyprivacy.txt",
+  },
+  {
+    id: "peterlowe",
+    url: "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext",
+  },
+];
+
+const PREF_ENABLED = "privacy.trackingprotection.content.protection.enabled";
+const PREF_LIST_URLS =
+  "privacy.trackingprotection.content.protection.test_list_urls";
+const PREF_AUTOUPDATE = "frayz.shields.autoupdate";
+const PREF_LAST_UPDATE = "frayz.shields.lastUpdate";
+const PREF_UPDATE_DAYS = "frayz.shields.updateIntervalDays";
+
+const MIN_LIST_BYTES = 10 * 1024;
+const STARTUP_UPDATE_DELAY_MS = 60 * 1000;
+
+/**
+ * Frayz Shields feeds ad and tracker filter lists to the browser's native
+ * request blocker. Each release bundles a copy of the lists, and newer copies
+ * are downloaded into the profile every few days.
+ */
+export const FrayzShields = {
+  _initialized: false,
+
+  get dir() {
+    return PathUtils.join(PathUtils.profileDir, "frayz-shields");
+  },
+
+  bundledURL(id) {
+    return `chrome://browser/content/frayz/shields/${id}.txt`;
+  },
+
+  async init() {
+    if (this._initialized) {
+      return;
+    }
+    this._initialized = true;
+    await this.applyListURLs();
+    if (this.updateDue()) {
+      let timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+      timer.initWithCallback(
+        () => this.update().catch(console.error),
+        STARTUP_UPDATE_DELAY_MS,
+        Ci.nsITimer.TYPE_ONE_SHOT
+      );
+      this._timer = timer;
+    }
+  },
+
+  get enabled() {
+    return Services.prefs.getBoolPref(PREF_ENABLED, false);
+  },
+
+  set enabled(value) {
+    Services.prefs.setBoolPref(PREF_ENABLED, !!value);
+  },
+
+  updateDue() {
+    if (!Services.prefs.getBoolPref(PREF_AUTOUPDATE, true)) {
+      return false;
+    }
+    let last = Services.prefs.getIntPref(PREF_LAST_UPDATE, 0);
+    let days = Services.prefs.getIntPref(PREF_UPDATE_DAYS, 4);
+    return Date.now() / 1000 - last >= days * 86400;
+  },
+
+  /** Newest downloaded copy of each list, keyed by list id. */
+  async downloadedLists() {
+    let found = new Map();
+    let children = [];
+    try {
+      children = await IOUtils.getChildren(this.dir);
+    } catch (e) {
+      return found;
+    }
+    for (let path of children.sort()) {
+      let match = /^([a-z]+)-(\d+)\.txt$/.exec(PathUtils.filename(path));
+      if (match && LISTS.some(list => list.id == match[1])) {
+        found.set(match[1], path);
+      }
+    }
+    return found;
+  },
+
+  async applyListURLs() {
+    let downloaded = await this.downloadedLists();
+    let urls = LISTS.map(list =>
+      downloaded.has(list.id)
+        ? PathUtils.toFileURI(downloaded.get(list.id))
+        : this.bundledURL(list.id)
+    ).join("|");
+    if (Services.prefs.getStringPref(PREF_LIST_URLS, "") != urls) {
+      Services.prefs.setStringPref(PREF_LIST_URLS, urls);
+    }
+  },
+
+  async fetchList(list) {
+    let response = await fetch(list.url, {
+      credentials: "omit",
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      throw new Error(`${list.id}: HTTP ${response.status}`);
+    }
+    let text = await response.text();
+    let head = text.slice(0, 200).trimStart();
+    if (
+      text.length < MIN_LIST_BYTES ||
+      !(head.startsWith("[Adblock") || head.startsWith("!"))
+    ) {
+      throw new Error(`${list.id}: response is not a filter list`);
+    }
+    return text;
+  },
+
+  /**
+   * Downloads every list. A list that fails to download keeps its current
+   * copy. Returns the ids that were refreshed.
+   */
+  async update() {
+    await IOUtils.makeDirectory(this.dir, { ignoreExisting: true });
+    let stamp = Math.floor(Date.now() / 1000);
+    let previous = await this.downloadedLists();
+    let refreshed = [];
+    for (let list of LISTS) {
+      try {
+        let text = await this.fetchList(list);
+        let path = PathUtils.join(this.dir, `${list.id}-${stamp}.txt`);
+        await IOUtils.writeUTF8(path, text, { tmpPath: path + ".tmp" });
+        refreshed.push(list.id);
+      } catch (e) {
+        console.error("Frayz Shields list update failed:", e);
+      }
+    }
+    await this.applyListURLs();
+    for (let id of refreshed) {
+      if (previous.has(id)) {
+        await IOUtils.remove(previous.get(id), { ignoreAbsent: true });
+      }
+    }
+    if (refreshed.length) {
+      Services.prefs.setIntPref(PREF_LAST_UPDATE, stamp);
+    }
+    return refreshed;
+  },
+};

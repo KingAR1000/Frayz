@@ -1,0 +1,12 @@
+diff --git a/browser/components/moz.build b/browser/components/moz.build
+index d1d769ab09..a14b708993 100644
+--- a/browser/components/moz.build
++++ b/browser/components/moz.build
+@@ -42,6 +42,7 @@ DIRS += [
+     "enterprisepolicies",
+     "extensions",
+     "firefoxview",
++    "frayz",
+     "genai",
+     "ipprotection",
+     "messagepreview",
