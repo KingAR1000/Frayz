@@ -9,18 +9,19 @@
   --frayz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --frayz-fast: 120ms;
   --frayz-medium: 220ms;
-  --frayz-radius: 14px;
+  --frayz-radius: 10px;
   --frayz-radius-small: 8px;
   --frayz-gap: 8px;
-  --frayz-pill: 38px;
+  --frayz-pill: 36px;
+  --frayz-bar: 40px;
 }
 
 :root:not([lwtheme]) {
-  --frayz-bg: light-dark(#f2f2f2, #000000);
+  --frayz-bg: light-dark(#ececec, #0c0c0c);
   --frayz-fg: light-dark(#000000, #ffffff);
   --frayz-fg-muted: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.56));
-  --frayz-surface: light-dark(#e8e8e8, #111111);
-  --frayz-surface-raised: light-dark(#ffffff, #161616);
+  --frayz-surface: light-dark(#e2e2e2, #171717);
+  --frayz-surface-raised: light-dark(#ffffff, #1c1c1c);
   --frayz-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
   --frayz-active: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
   --frayz-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
@@ -237,15 +238,26 @@ menu,
 :root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(#sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]) {
   #sidebar-container {
     anchor-name: --frayz-side;
-    padding-top: calc(var(--frayz-pill) + 12px) !important;
+    padding-top: calc(var(--frayz-bar) + var(--frayz-pill) + 10px) !important;
+  }
+
+  /* The toolbar folds into the top of the sidebar, so nothing sits above the page. */
+  #nav-bar {
+    position: fixed !important;
+    position-anchor: --frayz-side;
+    left: anchor(left);
+    top: anchor(top);
+    width: anchor-size(width);
+    height: var(--frayz-bar);
+    padding: 0 6px !important;
   }
 
   #urlbar-container {
     position: fixed !important;
     position-anchor: --frayz-side;
-    left: calc(anchor(left) + 10px);
-    top: calc(anchor(top) + 2px);
-    width: calc(anchor-size(width) - 14px) !important;
+    left: calc(anchor(left) + 8px);
+    top: calc(anchor(top) + var(--frayz-bar) + 2px);
+    width: calc(anchor-size(width) - 12px) !important;
     min-width: 0 !important;
     max-width: none !important;
     margin: 0 !important;
@@ -256,6 +268,14 @@ menu,
   #urlbar-container + :not([hidden]),
   #urlbar-container + [hidden] + * {
     margin-inline-start: auto !important;
+  }
+
+  .titlebar-spacer {
+    display: none !important;
+  }
+
+  #tabbrowser-tabbox #tabbrowser-tabpanels {
+    margin-block-start: var(--frayz-gap) !important;
   }
 
   /* Focused address bar becomes a centred command palette. */
@@ -315,7 +335,7 @@ menu,
     border-radius: 16px !important;
     background-color: var(--frayz-surface-raised) !important;
     border-color: var(--frayz-active) !important;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
   }
   #urlbar[breakout-extend] > .urlbar-input-container {
     outline: 0 !important;
@@ -336,21 +356,21 @@ menu,
 
 /* ---------- Page card ---------- */
 :root:not([lwtheme], [inFullscreen], [inDOMFullscreen]) #tabbrowser-tabbox #tabbrowser-tabpanels {
-  margin: 0 var(--frayz-gap) var(--frayz-gap) 2px !important;
+  margin: 0 var(--frayz-gap) var(--frayz-gap) 0 !important;
   border-radius: var(--frayz-radius) !important;
   outline: 1px solid var(--frayz-line) !important;
-  box-shadow: 0 0 0 1px light-dark(transparent, rgba(0, 0, 0, 0.6)), 0 8px 32px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.6)) !important;
+  box-shadow: 0 1px 3px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)) !important;
   background: var(--frayz-surface) !important;
 }
 
 /* ---------- Tabs ---------- */
 #tabbrowser-tabs[orient="vertical"] {
-  --tab-min-height: 38px !important;
+  --tab-min-height: 34px !important;
   --tab-block-margin: 1px !important;
-  --tab-border-radius: 11px !important;
+  --tab-border-radius: 8px !important;
 
   .tabbrowser-tab {
-    --tab-min-height: 38px;
+    --tab-min-height: 34px;
   }
   .tab-label {
     font-size: 13px;
@@ -362,39 +382,29 @@ menu,
 
 :root:not([lwtheme]) {
   .tabbrowser-tab[selected] .tab-background {
-    background-color: var(--frayz-fg) !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.06)) !important;
-  }
-  .tabbrowser-tab[selected] :is(.tab-content, .tab-label, .tab-close-button) {
-    color: var(--frayz-bg) !important;
-    fill: var(--frayz-bg) !important;
+    background-color: light-dark(#ffffff, rgba(255, 255, 255, 0.13)) !important;
+    box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.1), transparent) !important;
   }
   .tabbrowser-tab[selected] .tab-label {
     opacity: 1;
-    font-weight: 600;
-  }
-  .tabbrowser-tab[selected] .tab-close-button:hover {
-    background-color: light-dark(rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.12)) !important;
   }
 }
 
 #vertical-tabs-newtab-button,
 #tabs-newtab-button {
-  --tab-min-height: 38px;
-  border-radius: 11px !important;
+  --tab-min-height: 34px;
+  border-radius: 8px !important;
   font-size: 13px;
 }
 
 #tabbrowser-tabs[orient="vertical"] :is(.tab-background, #vertical-tabs-newtab-button, #tabs-newtab-button) {
-  min-height: 38px !important;
+  min-height: 34px !important;
 }
 
-/* ---------- Depth: one soft light from the top-left corner ---------- */
+/* ---------- Flat chrome: sidebar and window share one surface ---------- */
 :root:not([lwtheme]) {
   body {
-    background:
-      radial-gradient(90% 70% at 0% 0%, light-dark(#ffffff, #1c1c1c) 0%, transparent 70%),
-      var(--frayz-bg) !important;
+    background: var(--frayz-bg) !important;
   }
   #navigator-toolbox,
   #nav-bar,
@@ -411,163 +421,32 @@ menu,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --frayz-fast: 0ms;
-    --frayz-medium: 0ms;
+/* ---------- Pinned tabs are a grid of flat tiles ---------- */
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] #pinned-tabs-container .tabbrowser-tab {
+  .tab-background {
+    background-color: var(--frayz-hover);
   }
-}
-
-/* ---------- Glass sidebar with the brand in its header ---------- */
-:root {
-  --frayz-spring: linear(0, 0.35 8%, 0.83 18%, 1.06 27%, 1.12 34%, 1.08 44%, 1.01 58%, 0.99 72%, 1);
-  --frayz-brand: 34px;
-}
-
-:root:not([lwtheme]) {
-  body {
-    background:
-      radial-gradient(70% 55% at 0% 0%, light-dark(#ffffff, #2a2a2a) 0%, transparent 70%),
-      radial-gradient(45% 40% at 12% 100%, light-dark(#ffffff, #1d1d1d) 0%, transparent 70%),
-      radial-gradient(50% 30% at 100% 0%, light-dark(#fafafa, #151515) 0%, transparent 75%),
-      var(--frayz-bg) !important;
+  &:hover .tab-background {
+    background-color: var(--frayz-active);
   }
-
-  #sidebar-container:not([hidden]) {
-    margin: 0 4px var(--frayz-gap) var(--frayz-gap) !important;
-    border: 1px solid var(--frayz-line) !important;
-    border-radius: var(--frayz-radius) !important;
-    background:
-      linear-gradient(160deg, light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.09)) 0%, light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.025)) 45%, light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05)) 100%) !important;
-    box-shadow:
-      inset 0 1px 0 light-dark(#ffffff, rgba(255, 255, 255, 0.14)),
-      0 8px 32px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55)) !important;
-    backdrop-filter: blur(24px) saturate(0);
-  }
-}
-
-:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(#sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]) {
-  #sidebar-container {
-    position: relative;
-    padding-top: calc(var(--frayz-brand) + var(--frayz-pill) + 16px) !important;
-
-    &::before {
-      content: "Frayz";
-      position: absolute;
-      inset: 10px auto auto 14px;
-      height: 22px;
-      padding-inline-start: 30px;
-      background: url("chrome://branding/content/about-logo.svg") left center / 22px 22px no-repeat;
-      font: 650 14px/22px system-ui, sans-serif;
-      letter-spacing: -0.02em;
-      color: var(--frayz-fg);
-      filter: drop-shadow(0 0 10px light-dark(transparent, rgba(255, 255, 255, 0.25)));
-    }
-  }
-
-  #urlbar-container {
-    left: calc(anchor(left) + 9px);
-    top: calc(anchor(top) + var(--frayz-brand) + 8px);
-    width: calc(anchor-size(width) - 18px) !important;
-  }
-}
-
-/* ---------- Pinned tabs are a grid of tiles ---------- */
-:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] {
-  #pinned-tabs-container .tabbrowser-tab {
-    --tab-border-radius: 12px;
-
-    .tab-background {
-      border: 1px solid var(--frayz-line);
-      background-color: var(--frayz-hover);
-    }
-
-    &:hover .tab-background {
-      border-color: var(--frayz-active);
-      box-shadow: 0 0 22px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16)) !important;
-    }
-
-    &:hover .tab-icon-image {
-      scale: 1.14;
-    }
-
-    .tab-icon-image {
-      transition: scale var(--frayz-medium) var(--frayz-spring);
-    }
-  }
-}
-
-/* ---------- Motion and glow ---------- */
-:root:not([lwtheme]) {
-  .tabbrowser-tab:not([selected], [pinned]):hover .tab-background {
-    background-image: linear-gradient(90deg, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1)), transparent 85%);
-    box-shadow: inset 2px 0 0 var(--frayz-fg) !important;
-  }
-
-  .tabbrowser-tab[selected] .tab-background {
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.4),
-      0 0 26px light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.22)) !important;
-  }
-
-  .toolbarbutton-1:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-    box-shadow: 0 0 16px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
-  }
-
-  #vertical-tabs-newtab-button:hover,
-  #tabs-newtab-button:hover {
-    box-shadow: inset 0 0 0 1px var(--frayz-active);
-  }
-
-  #urlbar:not([breakout-extend]):hover .urlbar-background {
-    box-shadow: 0 0 22px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1)) !important;
+  &[selected] .tab-background {
+    outline: 1px solid var(--frayz-line);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) {
-    animation: frayz-tab-in 320ms var(--frayz-spring) backwards;
-  }
-
-  .tabbrowser-tab:not([pinned]) .tab-icon-image {
-    transition: scale var(--frayz-medium) var(--frayz-spring);
-  }
-
-  .tabbrowser-tab:not([pinned]):hover .tab-icon-image {
-    scale: 1.15;
-  }
-
-  .tabbrowser-tab[selected] .tab-background {
-    animation: frayz-select 280ms var(--frayz-spring);
-  }
-
-  :root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(#sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]) #urlbar[breakout][breakout-extend] {
-    animation: frayz-palette-in 420ms var(--frayz-spring);
-  }
-
-  .urlbarView-row {
-    animation: frayz-row-in 220ms var(--frayz-ease) backwards;
-
-    &:nth-child(2) { animation-delay: 20ms; }
-    &:nth-child(3) { animation-delay: 40ms; }
-    &:nth-child(4) { animation-delay: 60ms; }
-    &:nth-child(n + 5) { animation-delay: 80ms; }
+    animation: frayz-tab-in 180ms var(--frayz-ease) backwards;
   }
 }
 
 @keyframes frayz-tab-in {
-  from { opacity: 0; translate: -18px 0; scale: 0.94; }
+  from { opacity: 0; translate: -6px 0; }
 }
 
-@keyframes frayz-select {
-  from { scale: 0.94; }
-}
-
-@keyframes frayz-row-in {
-  from { opacity: 0; translate: 0 6px; }
-}
-
-@keyframes frayz-palette-in {
-  from { opacity: 0; translate: -50% -22px; scale: 0.9; }
-  to { opacity: 1; translate: -50% 0; scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --frayz-fast: 0ms;
+    --frayz-medium: 0ms;
+  }
 }
