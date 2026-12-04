@@ -1,8 +1,17 @@
 diff --git a/toolkit/components/content-classifier/ContentClassifierService.cpp b/toolkit/components/content-classifier/ContentClassifierService.cpp
-index 18826584bc..9ea61c3b5d 100644
+index 18826584bc..460e487e50 100644
 --- a/toolkit/components/content-classifier/ContentClassifierService.cpp
 +++ b/toolkit/components/content-classifier/ContentClassifierService.cpp
-@@ -423,6 +423,9 @@ void ContentClassifierService::Init() {
+@@ -244,6 +244,8 @@ void ContentClassifierService::OnPrefChange(const char* aPref, void*) {
+     // Feature just became enabled. Start the RS client if list names are set.
+     if (HasAnyActiveRemoteSettingsFeatures()) {
+       service->InitRSClient();
++    } else {
++      service->ProcessListChanges({}, {});
+     }
+     return;
+   }
+@@ -423,6 +425,9 @@ void ContentClassifierService::Init() {
    // to avoid interfering with the test-only HTTP loading path.
    if (sEnabled && HasAnyActiveRemoteSettingsFeatures()) {
      InitRSClient();
