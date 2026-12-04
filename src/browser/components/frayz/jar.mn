@@ -6,3 +6,5 @@ browser.jar:
     content/browser/frayz/shields/easylist.txt      (shields/lists/easylist.txt)
     content/browser/frayz/shields/easyprivacy.txt   (shields/lists/easyprivacy.txt)
     content/browser/frayz/shields/peterlowe.txt     (shields/lists/peterlowe.txt)
+    content/browser/frayz/home.js                   (content/home.js)
+    content/browser/frayz/home.css                  (content/home.css)

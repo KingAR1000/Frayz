@@ -23,6 +23,9 @@ const PREF_LIST_URLS =
 const PREF_AUTOUPDATE = "frayz.shields.autoupdate";
 const PREF_LAST_UPDATE = "frayz.shields.lastUpdate";
 const PREF_UPDATE_DAYS = "frayz.shields.updateIntervalDays";
+const PREF_BLOCKED = "frayz.shields.blockedTotal";
+const BLOCKED_SHARED_KEY = "frayz:blocked";
+const BLOCKED_PUBLISH_MS = 2000;
 
 const MIN_LIST_BYTES = 10 * 1024;
 const STARTUP_UPDATE_DELAY_MS = 60 * 1000;
@@ -49,6 +52,11 @@ export const FrayzShields = {
       return;
     }
     this._initialized = true;
+    this._blocked = Services.prefs.getIntPref(PREF_BLOCKED, 0);
+    Services.ppmm.sharedData.set(BLOCKED_SHARED_KEY, this._blocked);
+    Cc["@mozilla.org/url-classifier/channel-classifier-service;1"]
+      .getService(Ci.nsIChannelClassifierService)
+      .addListener(this);
     await this.applyListURLs();
     let updateIfDue = () => {
       if (this.updateDue()) {
@@ -66,6 +74,33 @@ export const FrayzShields = {
       updateIfDue,
       UPDATE_CHECK_INTERVAL_MS,
       Ci.nsITimer.TYPE_REPEATING_SLACK_LOW_PRIORITY
+    );
+  },
+
+  QueryInterface: ChromeUtils.generateQI(["nsIObserver"]),
+
+  get blocked() {
+    return this._blocked ?? 0;
+  },
+
+  observe(subject, topic) {
+    if (topic != "urlclassifier-before-block-channel") {
+      return;
+    }
+    this._blocked++;
+    if (this._publishTimer) {
+      return;
+    }
+    this._publishTimer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+    this._publishTimer.initWithCallback(
+      () => {
+        this._publishTimer = null;
+        Services.prefs.setIntPref(PREF_BLOCKED, this._blocked);
+        Services.ppmm.sharedData.set(BLOCKED_SHARED_KEY, this._blocked);
+        Services.ppmm.sharedData.flush();
+      },
+      BLOCKED_PUBLISH_MS,
+      Ci.nsITimer.TYPE_ONE_SHOT
     );
   },
 

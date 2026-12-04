@@ -1,0 +1,247 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+:root {
+  --frayz-home-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --frayz-home-spring: linear(0, 0.35 8%, 0.83 18%, 1.06 27%, 1.12 34%, 1.08 44%, 1.01 58%, 0.99 72%, 1);
+  --frayz-home-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
+  --frayz-home-glass: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.06));
+  --frayz-home-shine: inset 0 1px 0 light-dark(#ffffff, rgba(255, 255, 255, 0.12));
+}
+
+.frayz-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, light-dark(#ffffff, #1b1b1b) 0%, transparent 60%),
+    light-dark(#f4f4f4, #000000);
+}
+
+.frayz-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.13)) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(75% 65% at 50% 38%, #000 0%, transparent 100%);
+}
+
+.frayz-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  background: light-dark(#9a9a9a, #ffffff);
+  opacity: 0.22;
+  will-change: transform;
+
+  &.a {
+    width: 46vw;
+    height: 46vw;
+    left: -8vw;
+    top: -18vw;
+    animation: frayz-drift-a 26s ease-in-out infinite alternate;
+  }
+
+  &.b {
+    width: 34vw;
+    height: 34vw;
+    right: -6vw;
+    top: 22vh;
+    opacity: 0.16;
+    animation: frayz-drift-b 32s ease-in-out infinite alternate;
+  }
+
+  &.c {
+    width: 30vw;
+    height: 30vw;
+    left: 30vw;
+    bottom: -20vw;
+    opacity: 0.17;
+    animation: frayz-drift-c 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes frayz-drift-a {
+  to { transform: translate(22vw, 14vh) scale(1.2); }
+}
+
+@keyframes frayz-drift-b {
+  to { transform: translate(-26vw, -12vh) scale(0.85); }
+}
+
+@keyframes frayz-drift-c {
+  to { transform: translate(-14vw, -22vh) scale(1.25); }
+}
+
+@keyframes frayz-pulse {
+  50% { opacity: 0.35; scale: 0.8; }
+}
+
+@keyframes frayz-rise {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+.frayz-home {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block-start: 11vh;
+  color: light-dark(#000000, #ffffff);
+  font-family: system-ui, sans-serif;
+  animation: frayz-rise 700ms var(--frayz-home-ease) backwards;
+}
+
+.frayz-clock {
+  font-size: clamp(72px, 11vw, 148px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, light-dark(#000000, #ffffff) 30%, light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.38)) 100%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 40px light-dark(transparent, rgba(255, 255, 255, 0.18)));
+}
+
+.frayz-greeting {
+  margin-block-start: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0.62;
+}
+
+.frayz-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-block-start: 22px;
+  padding: 8px 16px 8px 14px;
+  border: 1px solid var(--frayz-home-line);
+  border-radius: 999px;
+  background: var(--frayz-home-glass);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--frayz-home-shine);
+  font-size: 13px;
+
+  &::before {
+    content: "";
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+    animation: frayz-pulse 2.4s ease-in-out infinite;
+  }
+
+  span {
+    opacity: 0.62;
+  }
+}
+
+.frayz-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+:root.frayz-home-on {
+  body {
+    background: transparent;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  .outer-wrapper {
+    min-height: 0;
+    padding-block-start: var(--space-large);
+  }
+
+  .logo-and-wordmark-wrapper,
+  .logo-and-wordmark {
+    display: none !important;
+  }
+
+  main.content {
+    grid-row: 1 / auto !important;
+  }
+
+  .container {
+    padding-block-start: var(--space-xlarge);
+  }
+
+  .search-inner-wrapper {
+    --content-search-handoff-ui-background-color: var(--frayz-home-glass);
+    --content-search-handoff-ui-unfocused-border-color: var(--frayz-home-line);
+    --content-search-handoff-ui-fakefocus-border-color: light-dark(#000000, #ffffff);
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent;
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.18));
+    border-radius: 999px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 40px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+    transition:
+      box-shadow 220ms ease-out,
+      scale 320ms var(--frayz-home-ease);
+
+    &:hover {
+      box-shadow: 0 0 44px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.16));
+      scale: 1.012;
+    }
+  }
+
+  .search-wrapper {
+    animation: frayz-rise 700ms 90ms var(--frayz-home-ease) backwards;
+  }
+
+  .top-sites-list {
+    animation: frayz-rise 700ms 180ms var(--frayz-home-ease) backwards;
+  }
+
+  .top-site-outer .tile {
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 22px !important;
+    border: 1px solid var(--frayz-home-line);
+    background: linear-gradient(160deg, light-dark(#ffffff, rgba(255, 255, 255, 0.13)), light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.03))) !important;
+    box-shadow:
+      var(--frayz-home-shine),
+      0 10px 30px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)) !important;
+    backdrop-filter: blur(14px);
+    transition:
+      translate 360ms var(--frayz-home-spring),
+      box-shadow 220ms ease-out,
+      border-color 220ms ease-out;
+  }
+
+  .top-site-outer:hover .tile {
+    translate: 0 -6px;
+    border-color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.45));
+    box-shadow:
+      0 0 46px light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.22)),
+      0 16px 34px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6)) !important;
+  }
+
+  .top-site-outer .title {
+    font-weight: 500;
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frayz-orb,
+  .frayz-stat::before,
+  .frayz-home,
+  :root.frayz-home-on .search-wrapper,
+  :root.frayz-home-on .top-sites-list {
+    animation: none;
+  }
+}
