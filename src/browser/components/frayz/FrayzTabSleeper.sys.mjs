@@ -65,7 +65,10 @@ export const FrayzTabSleeper = {
     if (!uri || !(uri.schemeIs("http") || uri.schemeIs("https"))) {
       return false;
     }
-    if (lazy.webrtcUI.browserHasStreams(browser)) {
+    if (
+      lazy.webrtcUI.browserHasStreams(browser) ||
+      browser.browsingContext?.currentWindowGlobal?.hasActivePeerConnections()
+    ) {
       return false;
     }
     return now - tab.lastAccessed >= lazy.minutes * 60 * 1000;

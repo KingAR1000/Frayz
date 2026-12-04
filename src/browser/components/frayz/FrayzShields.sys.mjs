@@ -26,6 +26,7 @@ const PREF_UPDATE_DAYS = "frayz.shields.updateIntervalDays";
 
 const MIN_LIST_BYTES = 10 * 1024;
 const STARTUP_UPDATE_DELAY_MS = 60 * 1000;
+const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 /**
  * Frayz Shields feeds ad and tracker filter lists to the browser's native
@@ -49,15 +50,23 @@ export const FrayzShields = {
     }
     this._initialized = true;
     await this.applyListURLs();
-    if (this.updateDue()) {
-      let timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
-      timer.initWithCallback(
-        () => this.update().catch(console.error),
-        STARTUP_UPDATE_DELAY_MS,
-        Ci.nsITimer.TYPE_ONE_SHOT
-      );
-      this._timer = timer;
-    }
+    let updateIfDue = () => {
+      if (this.updateDue()) {
+        this.update().catch(console.error);
+      }
+    };
+    this._startupTimer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+    this._startupTimer.initWithCallback(
+      updateIfDue,
+      STARTUP_UPDATE_DELAY_MS,
+      Ci.nsITimer.TYPE_ONE_SHOT
+    );
+    this._timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+    this._timer.initWithCallback(
+      updateIfDue,
+      UPDATE_CHECK_INTERVAL_MS,
+      Ci.nsITimer.TYPE_REPEATING_SLACK_LOW_PRIORITY
+    );
   },
 
   get enabled() {
