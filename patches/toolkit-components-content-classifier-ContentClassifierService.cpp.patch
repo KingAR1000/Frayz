@@ -1,0 +1,14 @@
+diff --git a/toolkit/components/content-classifier/ContentClassifierService.cpp b/toolkit/components/content-classifier/ContentClassifierService.cpp
+index 18826584bc..9ea61c3b5d 100644
+--- a/toolkit/components/content-classifier/ContentClassifierService.cpp
++++ b/toolkit/components/content-classifier/ContentClassifierService.cpp
+@@ -423,6 +423,9 @@ void ContentClassifierService::Init() {
+   // to avoid interfering with the test-only HTTP loading path.
+   if (sEnabled && HasAnyActiveRemoteSettingsFeatures()) {
+     InitRSClient();
++  } else if (sEnabled) {
++    // Frayz: build the engines for the bundled filter lists at startup.
++    ProcessListChanges({}, {});
+   }
+ }
+ 

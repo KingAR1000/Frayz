@@ -7,6 +7,8 @@ only what makes Frayz different (branding, default settings, interface, componen
 build scripts). The Firefox source is downloaded at build time from a pinned, checksum-verified
 release (see `upstream.env`).
 
+![Frayz](docs/frayz.png)
+
 ## What is different from Firefox
 
 **Privacy and security**
@@ -33,6 +35,19 @@ release (see `upstream.env`).
 - Blocking ads and trackers before they load also saves memory and CPU on most pages.
 
 The engine itself is Firefox's Gecko, which is already written in C++ and Rust.
+
+Measured on Linux x86-64 against stock Firefox of the same version (153.8.0esr), fresh profiles,
+the same six sites (The Verge, CNN, Speedtest, IMDb, Wikipedia, YouTube) opened at once, read
+after 60 seconds, two runs each:
+
+| | Memory (PSS) | Processes | CPU time |
+| --- | --- | --- | --- |
+| Firefox 153.8.0esr | 2.9 GB | 62 | 51-56 s |
+| Frayz | 1.6 GB | 16 | 22 s |
+| Frayz after background tabs sleep | 0.7 GB | 10 | |
+
+Most of the difference comes from ads and trackers never loading. No comparison against Brave
+or other browsers has been made.
 
 ## Building
 

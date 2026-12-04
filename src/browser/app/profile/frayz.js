@@ -138,6 +138,7 @@ pref("general.smoothScroll.msdPhysics.enabled", true);
 pref("apz.overscroll.enabled", true);
 pref("layout.css.prefers-color-scheme.content-override", 2);
 pref("browser.theme.dark-private-windows", true);
+pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 pref("widget.gtk.rounded-bottom-corners.enabled", true);
 pref("browser.newtabpage.activity-stream.feeds.topsites", true);
 pref("browser.newtabpage.activity-stream.showWeather", false);
