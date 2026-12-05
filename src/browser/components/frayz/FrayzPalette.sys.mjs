@@ -38,10 +38,16 @@ const COMMANDS = [
   ["Bookmark page", "Browser:AddBookmarkAs", "Ctrl+D"],
   [
     "Copy page address",
-    win =>
+    win => {
+      let uri = win.gBrowser.selectedBrowser.currentURI;
+      let original =
+        uri.schemeIs("about") &&
+        uri.filePath == "reader" &&
+        new URLSearchParams(uri.query).get("url");
       Cc["@mozilla.org/widget/clipboardhelper;1"]
         .getService(Ci.nsIClipboardHelper)
-        .copyString(win.gBrowser.selectedBrowser.currentURI.displaySpec),
+        .copyString(original || uri.displaySpec);
+    },
   ],
   ["Zoom in", "cmd_fullZoomEnlarge", "Ctrl++"],
   ["Zoom out", "cmd_fullZoomReduce", "Ctrl+-"],
@@ -177,7 +183,7 @@ export const FrayzPalette = {
         }
       }
       if (words.length) {
-        for (let tab of win.gBrowser.visibleTabs) {
+        for (let tab of win.gBrowser.tabs.filter(t => !t.hidden)) {
           let url = tab.linkedBrowser.currentURI.displaySpec;
           if (
             tab != win.gBrowser.selectedTab &&
