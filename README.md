@@ -2,6 +2,8 @@
 
 A private, fast, black and white desktop browser for Windows and Linux, built on Firefox.
 
+[frayz.lol](https://frayz.lol) · Made by [AR](https://kingar1000.xyz)
+
 Frayz is a Firefox fork maintained the same way as LibreWolf and Zen: this repository holds
 only what makes Frayz different (branding, default settings, interface, components, patches and
 build scripts). The Firefox source is downloaded at build time from a pinned, checksum-verified
@@ -22,7 +24,11 @@ release (see `upstream.env`).
 - Per-site control from the shield icon in the address bar.
 
 **Interface**
-- Vertical tab sidebar, a single compact toolbar and a rounded, framed page area.
+- One sidebar holds navigation, the address bar, pinned sites and vertical tabs; nothing sits
+  above the page. Collapsing the sidebar returns the toolbar to the top.
+- The address bar opens as a centred command palette.
+- Each tab shows how many requests it blocked, and a panel under the tabs shows the count for
+  the current site. The new tab page shows the running total.
 - Pure black and white theme that follows the system light/dark setting.
 - Short, eased transitions that respect the system reduced-motion setting.
 
@@ -48,6 +54,9 @@ after 60 seconds, two runs each:
 
 Most of the difference comes from ads and trackers never loading. No comparison against Brave
 or other browsers has been made.
+
+Known limits: Shields blocks network requests only (no cosmetic filtering), and the interface
+text added by Frayz is English only.
 
 ## Building
 
@@ -90,6 +99,11 @@ The Windows configuration has not yet been built or run; only Linux has been ver
 
 To change an existing Firefox file, edit it in `build/firefox-*/` and run
 `scripts/export-patches.sh`.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Keep changes to Firefox files as small as possible,
+one patch per file, so they stay easy to rebase onto new Firefox releases.
 
 ## License
 
