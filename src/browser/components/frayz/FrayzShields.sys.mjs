@@ -27,6 +27,26 @@ const PREF_BLOCKED = "frayz.shields.blockedTotal";
 const BLOCKED_SHARED_KEY = "frayz:blocked";
 const BLOCKED_PUBLISH_MS = 2000;
 
+const PREF_UI_VERSION = "frayz.ui.version";
+
+// Profiles from 1.0.0 have the tab list button in the toolbar, where it
+// forced the overflow chevron onto the extensions button.
+function migrateToolbar() {
+  if (Services.prefs.getIntPref(PREF_UI_VERSION, 0) >= 1) {
+    return;
+  }
+  Services.prefs.setIntPref(PREF_UI_VERSION, 1);
+  const { CustomizableUI } = ChromeUtils.importESModule(
+    "moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs"
+  );
+  if (
+    CustomizableUI.getPlacementOfWidget("alltabs-button")?.area ==
+    CustomizableUI.AREA_NAVBAR
+  ) {
+    CustomizableUI.removeWidgetFromArea("alltabs-button");
+  }
+}
+
 const MIN_LIST_BYTES = 10 * 1024;
 const STARTUP_UPDATE_DELAY_MS = 60 * 1000;
 const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
@@ -55,6 +75,7 @@ export const FrayzShields = {
       return;
     }
     this._initialized = true;
+    migrateToolbar();
     this._blocked = Services.prefs.getIntPref(PREF_BLOCKED, 0);
     Services.ppmm.sharedData.set(BLOCKED_SHARED_KEY, this._blocked);
     Cc["@mozilla.org/url-classifier/channel-classifier-service;1"]

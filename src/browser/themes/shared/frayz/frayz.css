@@ -252,6 +252,13 @@ menu,
     width: anchor-size(width);
     height: var(--frayz-bar);
     padding: 0 6px !important;
+    --toolbarbutton-padding-outer: 1px;
+    --toolbarbutton-padding-inner: 6px;
+  }
+
+  /* Wide enough for every default toolbar button, downloads included. */
+  #sidebar-main {
+    min-width: 236px;
   }
 
   #urlbar-container {
@@ -356,9 +363,6 @@ menu,
 #nav-bar {
   padding-block: 3px 3px !important;
   padding-inline: 6px !important;
-}
-.toolbarbutton-1 {
-  --toolbarbutton-inner-padding: 7px;
 }
 :root:not([lwtheme]) .toolbarbutton-1:not([open], [checked], :hover) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   opacity: 0.7;

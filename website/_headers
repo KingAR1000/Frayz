@@ -13,3 +13,6 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+/updates/*
+  Cache-Control: no-cache

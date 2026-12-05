@@ -1,13 +1,14 @@
 diff --git a/browser/moz.configure b/browser/moz.configure
-index 3ea3d88b93..97cecb5326 100644
+index 3ea3d88b93..c5d2c61cf8 100644
 --- a/browser/moz.configure
 +++ b/browser/moz.configure
-@@ -11,7 +11,7 @@ imply_option("MOZ_NORMANDY", True)
+@@ -11,7 +11,8 @@ imply_option("MOZ_NORMANDY", True)
  imply_option("MOZ_PROFILE_MIGRATOR", True)
  
  
 -imply_option("MOZ_APP_VENDOR", "Mozilla")
 +imply_option("MOZ_APP_VENDOR", "Frayz")
++imply_option("MOZ_APP_UA_NAME", "Firefox")
  imply_option("MOZ_APP_ID", "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}")
  # Include the DevTools client, not just the server (which is the default)
  imply_option("MOZ_DEVTOOLS", "all")
