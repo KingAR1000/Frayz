@@ -5,6 +5,12 @@
 const PREF_COSMETIC = "frayz.shields.cosmetic";
 const PREF_BLOCKING = "privacy.trackingprotection.content.protection.enabled";
 const GENERIC_SHARED_KEY = "frayz:cosmetic";
+const lazy = {};
+ChromeUtils.defineESModuleGetters(lazy, {
+  ContentBlockingAllowList:
+    "resource://gre/modules/ContentBlockingAllowList.sys.mjs",
+});
+
 const HIDE = "{display:none!important}";
 
 // Selectors that need a script to evaluate, which plain CSS cannot express.
@@ -66,10 +72,12 @@ export const FrayzCosmetics = {
           continue;
         }
         let hosts = domains.split(",");
-        if (hosts.some(host => host.includes("*"))) {
+        if (hosts.some(host => host.startsWith("~") && host.includes("*"))) {
           continue;
         }
-        let positive = hosts.filter(host => !host.startsWith("~"));
+        let positive = hosts.filter(
+          host => !host.startsWith("~") && !host.includes("*")
+        );
         let negative = hosts
           .filter(host => host.startsWith("~"))
           .map(host => host.slice(1));
@@ -100,6 +108,7 @@ export const FrayzCosmetics = {
     this._sites = sites;
     this._exceptions = exceptions;
     this._noGeneric = noGeneric;
+    this._generic = generic;
     Services.ppmm.sharedData.set(
       GENERIC_SHARED_KEY,
       Array.from(generic, selector => selector + HIDE).join("\n")
@@ -148,10 +157,15 @@ export const FrayzCosmetics = {
         }
       }
     }
-    return {
-      generic: !suffixes.some(suffix => this._noGeneric.has(suffix)),
-      css: selectors.join("\n"),
-    };
+    let generic = !suffixes.some(suffix => this._noGeneric.has(suffix));
+    if (!generic) {
+      for (let selector of this._generic) {
+        if (!excluded.has(selector)) {
+          selectors.push(selector + HIDE);
+        }
+      }
+    }
+    return { generic, css: selectors.join("\n") };
   },
 };
 
@@ -163,18 +177,14 @@ export class FrayzCosmeticsParent extends JSWindowActorParent {
     if (!FrayzCosmetics.enabled) {
       return null;
     }
-    let top = this.browsingContext.top;
-    let principal = top.currentWindowGlobal?.documentPrincipal;
-    if (!principal) {
+    let browser = this.browsingContext.top.embedderElement;
+    if (!browser) {
       return null;
     }
     // "Turn off protections for this site" also turns this off.
-    let type = top.usePrivateBrowsing
-      ? "trackingprotection-pb"
-      : "trackingprotection";
     if (
-      Services.perms.testExactPermissionFromPrincipal(principal, type) ==
-      Services.perms.ALLOW_ACTION
+      lazy.ContentBlockingAllowList.canHandle(browser) &&
+      lazy.ContentBlockingAllowList.includes(browser)
     ) {
       return null;
     }
