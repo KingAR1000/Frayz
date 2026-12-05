@@ -2,7 +2,7 @@
 
 A private, fast, black and white desktop browser for Windows and Linux, built on Firefox.
 
-[frayz.lol](https://frayz.lol) · Made by [AR](https://kingar1000.xyz)
+[frayz.lol](https://frayz.lol) · [support@frayz.lol](mailto:support@frayz.lol) · Made by [AR](https://kingar1000.xyz)
 
 Frayz is a Firefox fork maintained the same way as LibreWolf and Zen: this repository holds
 only what makes Frayz different (branding, default settings, interface, components, patches and
