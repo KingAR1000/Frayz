@@ -13,7 +13,7 @@ export MOZ_BUILD_DATE
 # apply.sh resets the tree, so stop if it was edited since patches/ and src/ last matched it.
 (
   enter_tree
-  [ "$(tree_state)" = "$(cat .git/frayz-saved 2>/dev/null)" ] || {
+  [ -z "$(git status --porcelain)" ] || [ "$(tree_state)" = "$(cat .git/frayz-saved 2>/dev/null)" ] || {
     echo "The Firefox tree has edits. Save them with scripts/export-patches.sh or discard them with scripts/apply.sh" >&2
     exit 1
   }
