@@ -40,6 +40,7 @@ export const FrayzShields = {
   _initialized: false,
   _perTab: new WeakMap(),
   _watched: new WeakSet(),
+  _seenChannels: new Set(),
 
   get dir() {
     return PathUtils.join(PathUtils.profileDir, "frayz-shields");
@@ -186,13 +187,25 @@ export const FrayzShields = {
     if (topic != "urlclassifier-before-block-channel") {
       return;
     }
-    this._blocked++;
+    let blocked = subject.QueryInterface(Ci.nsIUrlClassifierBlockedChannel);
+    // Each blocker that matches a request notifies separately.
+    if (this._seenChannels.has(blocked.channelId)) {
+      return;
+    }
+    this._seenChannels.add(blocked.channelId);
+    if (this._seenChannels.size > 512) {
+      this._seenChannels.delete(this._seenChannels.values().next().value);
+    }
     let browser = BrowsingContext.getCurrentTopByBrowserId(
-      subject.QueryInterface(Ci.nsIUrlClassifierBlockedChannel).browserId
+      blocked.browserId
     )?.embedderElement;
     if (browser?.getTabBrowser?.()) {
       this.setTabBlocked(browser, (this._perTab.get(browser) ?? 0) + 1);
     }
+    if (blocked.isPrivateBrowsing) {
+      return;
+    }
+    this._blocked++;
     if (this._publishTimer) {
       return;
     }
