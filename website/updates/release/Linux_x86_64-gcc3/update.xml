@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
-  <update type="minor" displayVersion="1.1.0-beta" appVersion="153.8.0" platformVersion="153.8.0" buildID="20261205193527" detailsURL="https://github.com/KingAR1000/Frayz/releases/tag/v1.1.0-beta">
-    <patch type="complete" URL="https://github.com/KingAR1000/Frayz/releases/download/v1.1.0-beta/frayz-1.1.0-beta-linux-x86_64.complete.mar" hashFunction="sha512" hashValue="213d0dd5ec57414c25f769fe96fb05e6decdcc4981fe5af4df4f46951b49e092d339462ffd7f9450873c4ee03a7d59e017f2e49b8d454d4357364caa61b605b7" size="82361313"/>
+  <update type="minor" displayVersion="1.2.0-beta" appVersion="153.8.0" platformVersion="153.8.0" buildID="20261205225930" detailsURL="https://github.com/KingAR1000/Frayz/releases/tag/v1.2.0-beta">
+    <patch type="complete" URL="https://github.com/KingAR1000/Frayz/releases/download/v1.2.0-beta/frayz-1.2.0-beta-linux-x86_64.complete.mar" hashFunction="sha512" hashValue="aea7bd2adfd8934b364fec2d6d6a49d832e4e8c4692eee42cc69b0a02e17f863f7f060d60e0984fb5de7895ba44c028a903ef36434e0ba226ad82fa2b3def4a3" size="82373085"/>
   </update>
 </updates>

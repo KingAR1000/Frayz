@@ -86,7 +86,7 @@ The Windows configuration has not yet been built or run; only Linux has been ver
 ### Releases and updates
 
 ```sh
-FRAYZ_UPDATE_KEY=/path/to/primary.key scripts/release.sh 1.1.0-beta
+FRAYZ_UPDATE_KEY=/path/to/primary.key scripts/release.sh 1.2.0-beta
 ```
 
 This writes the tar.xz, .deb, .rpm, .AppImage and the signed update file to `dist/`, and the
