@@ -5,6 +5,9 @@
 JAR_MANIFESTS += ["jar.mn"]
 
 MOZ_SRC_FILES += [
+    "FrayzCosmetics.sys.mjs",
+    "FrayzCosmeticsChild.sys.mjs",
+    "FrayzPalette.sys.mjs",
     "FrayzShields.sys.mjs",
     "FrayzTabSleeper.sys.mjs",
 ]

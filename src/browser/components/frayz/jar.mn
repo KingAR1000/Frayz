@@ -9,3 +9,6 @@ browser.jar:
     content/browser/frayz/home.js                   (content/home.js)
     content/browser/frayz/home.css                  (content/home.css)
     content/browser/frayz/wing.svg                  (content/wing.svg)
+    content/browser/frayz/welcome.html              (content/welcome.html)
+    content/browser/frayz/welcome.css               (content/welcome.css)
+    content/browser/frayz/welcome.js                (content/welcome.js)

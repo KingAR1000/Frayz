@@ -1,0 +1,22 @@
+diff --git a/browser/components/aboutlogins/content/aboutLogins.html b/browser/components/aboutlogins/content/aboutLogins.html
+index 9bbf5e69b1..fb46fa0528 100644
+--- a/browser/components/aboutlogins/content/aboutLogins.html
++++ b/browser/components/aboutlogins/content/aboutLogins.html
+@@ -123,7 +123,7 @@
+           <span class="error-title" data-l10n-id="about-logins-import-dialog-error-unable-to-read-title"></span>
+           <span class="error-description" data-l10n-id="about-logins-import-dialog-error-unable-to-read-description"></span>
+           <span class="no-logins" data-l10n-id="about-logins-import-dialog-error-no-logins-imported"></span>
+-          <a class="error-learn-more-link" href="https://support.mozilla.org/kb/import-login-data-file"
++          <a class="error-learn-more-link" href="https://frayz.lol/help/kb/import-login-data-file"
+             data-l10n-id="about-logins-import-dialog-error-learn-more" target="_blank" rel="noreferrer"></a>
+         </div>
+         <moz-button-group slot="buttons" class="buttons">
+@@ -242,7 +242,7 @@
+       <h1 class="heading" data-l10n-id="about-logins-login-intro-heading-message"></h1>
+       <section>
+         <p class="description" data-l10n-id="login-intro-description2">
+-          <a data-l10n-name="breach-alert-link" href="https://support.mozilla.org/kb/firefox-password-manager-alerts-breached-websites" target="_blank" rel="noreferrer"></a>
++          <a data-l10n-name="breach-alert-link" href="https://frayz.lol/help/kb/firefox-password-manager-alerts-breached-websites" target="_blank" rel="noreferrer"></a>
+         </p>
+         <ul>
+           <li data-l10n-id="login-intro-instructions-fxa2"></li>

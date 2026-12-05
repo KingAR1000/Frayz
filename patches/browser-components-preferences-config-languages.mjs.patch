@@ -1,0 +1,13 @@
+diff --git a/browser/components/preferences/config/languages.mjs b/browser/components/preferences/config/languages.mjs
+index 7dd8ff65d5..826fe177d2 100644
+--- a/browser/components/preferences/config/languages.mjs
++++ b/browser/components/preferences/config/languages.mjs
+@@ -849,7 +849,7 @@ SettingGroupManager.registerGroups({
+     inProgress: true,
+     l10nId: "browser-language-heading",
+     headingLevel: 2,
+-    iconSrc: "chrome://browser/skin/sidebar/firefox.svg",
++    iconSrc: "chrome://branding/content/about-logo.svg",
+     items: [
+       {
+         id: "browserLanguagePreferred",
