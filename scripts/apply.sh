@@ -3,7 +3,7 @@
 # patches/ changes existing Firefox files, src/ adds new ones.
 . "$(dirname "$0")/common.sh"
 
-cd "$FRAYZ_TREE"
+enter_tree
 git reset -q --hard HEAD
 git clean -qfd -e obj-frayz -e mozconfig
 
