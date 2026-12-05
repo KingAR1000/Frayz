@@ -68,10 +68,11 @@ h3 {
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 h1 {
-  font-size: clamp(3rem, 9vw, 7rem);
+  font-size: clamp(min(3rem, 15vw), 9vw, 7rem);
   font-weight: 800;
 }
 
@@ -83,7 +84,7 @@ h1 em {
 
 h2 {
   max-width: 18ch;
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(min(2rem, 10vw), 5vw, 3.6rem);
   font-weight: 800;
 }
 
@@ -126,8 +127,9 @@ code {
   top: 0;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
+  gap: 10px 28px;
   padding: 14px max(20px, calc((100vw - var(--max)) / 2));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-bottom: 1px solid var(--line);
@@ -457,7 +459,10 @@ a.dl-card:hover {
 }
 .foot nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lost {
@@ -511,10 +516,14 @@ a.dl-card:hover {
   .grid,
   .dl,
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-card,
+  .strip div {
+    overflow-wrap: anywhere;
   }
   .strip {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .strip div:nth-child(3) {
     border-inline-start: 0;
