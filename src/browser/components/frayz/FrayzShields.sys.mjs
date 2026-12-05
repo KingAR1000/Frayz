@@ -137,9 +137,7 @@ export const FrayzShields = {
       panel.append(part);
     }
     panel.querySelector(".frayz-shield-label").textContent = "Blocked here";
-    panel.addEventListener("animationend", () =>
-      panel.removeAttribute("bump")
-    );
+    panel.addEventListener("animationend", () => panel.removeAttribute("bump"));
     doc.getElementById("vertical-tabs").append(panel);
     this.updatePanel(win);
   },
@@ -162,7 +160,7 @@ export const FrayzShields = {
 
   setTabBlocked(browser, count) {
     this._perTab.set(browser, count);
-    let win = browser.ownerDocument.defaultView;
+    let win = browser.documentGlobal;
     if (win?.gBrowser?.selectedBrowser == browser) {
       this.updatePanel(win, !!count);
     }
