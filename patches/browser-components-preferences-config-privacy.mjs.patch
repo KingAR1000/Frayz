@@ -1,0 +1,15 @@
+diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
+index 8d041275da..ac2219bb1b 100644
+--- a/browser/components/preferences/config/privacy.mjs
++++ b/browser/components/preferences/config/privacy.mjs
+@@ -2285,9 +2285,7 @@ Preferences.addSetting({
+ Preferences.addSetting({
+   id: "relayIntegration",
+   deps: ["savePasswords", "relayFeature"],
+-  visible: () => {
+-    return lazy.FirefoxRelay.isAvailable;
+-  },
++  visible: () => false,
+   disabled: ({ savePasswords, relayFeature }) => {
+     return !savePasswords.value || relayFeature.pref.locked;
+   },

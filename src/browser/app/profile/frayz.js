@@ -169,3 +169,20 @@ pref("privacy.trackingprotection.content.protection.test_list_urls", "chrome://b
 pref("frayz.shields.autoupdate", true);
 pref("frayz.shields.lastUpdate", 0);
 pref("frayz.shields.updateIntervalDays", 4);
+
+// Settings: no Firefox-only panes or promos; help goes through frayz.lol.
+pref("browser.preferences.aiControls", false);
+pref("browser.settings-redesign.promo.dismissed", true);
+pref("app.support.baseURL", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/");
+pref("identity.sendtabpromo.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/send-tab");
+pref("identity.sendtab.deviceissues.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/send-tab#w_i-dont-see-my-device-listed");
+pref("browser.contentblocking.report.lockwise.how_it_works.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/password-manager-report");
+pref("browser.contentblocking.report.social.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/social-media-tracking-report");
+pref("browser.contentblocking.report.cookie.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/cross-site-tracking-report");
+pref("browser.contentblocking.report.tracker.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/tracking-content-report");
+pref("browser.contentblocking.report.fingerprinter.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/fingerprinters-report");
+pref("browser.contentblocking.report.cryptominer.url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/cryptominers-report");
+pref("app.normandy.shieldLearnMoreUrl", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/shield");
+pref("signon.firefoxRelay.learn_more_url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/firefox-relay-integration");
+pref("toolkit.datacollection.infoURL", "https://frayz.lol/#faq");
+pref("browser.lna.warning.infoURL", "https://frayz.lol/help/kb/control-personal-device-local-network-permissions-firefox");
