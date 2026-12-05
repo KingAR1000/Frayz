@@ -99,6 +99,10 @@ export const FrayzShields = {
       return;
     }
     this._watched.add(win);
+    this.buildPanel(win);
+    win.gBrowser.tabContainer.addEventListener("TabSelect", () =>
+      this.updatePanel(win)
+    );
     win.gBrowser.addTabsProgressListener({
       onLocationChange: (browser, progress, request, uri, flags) => {
         if (
@@ -107,12 +111,61 @@ export const FrayzShields = {
         ) {
           this.setTabBlocked(browser, 0);
         }
+        if (progress.isTopLevel && browser == win.gBrowser.selectedBrowser) {
+          this.updatePanel(win);
+        }
       },
     });
   },
 
+  /**
+   * Adds the panel under the tabs that shows what the current page blocked.
+   *
+   * @param {Window} win
+   */
+  buildPanel(win) {
+    let doc = win.document;
+    let tabs = doc.getElementById("tabbrowser-tabs");
+    if (!tabs || doc.getElementById("frayz-shield")) {
+      return;
+    }
+    let panel = doc.createElement("div");
+    panel.id = "frayz-shield";
+    for (let name of ["count", "label", "host", "mark"]) {
+      let part = doc.createElement("span");
+      part.className = `frayz-shield-${name}`;
+      panel.append(part);
+    }
+    panel.querySelector(".frayz-shield-label").textContent = "Blocked here";
+    panel.addEventListener("animationend", () =>
+      panel.removeAttribute("bump")
+    );
+    doc.getElementById("vertical-tabs").append(panel);
+    this.updatePanel(win);
+  },
+
+  updatePanel(win, bump = false) {
+    let panel = win.document.getElementById("frayz-shield");
+    if (!panel) {
+      return;
+    }
+    let browser = win.gBrowser.selectedBrowser;
+    let host = "";
+    try {
+      host = browser.currentURI.host.replace(/^www\./, "");
+    } catch (e) {}
+    panel.querySelector(".frayz-shield-count").textContent =
+      this._perTab.get(browser) ?? 0;
+    panel.querySelector(".frayz-shield-host").textContent = host || "Frayz";
+    panel.toggleAttribute("bump", bump);
+  },
+
   setTabBlocked(browser, count) {
     this._perTab.set(browser, count);
+    let win = browser.ownerDocument.defaultView;
+    if (win?.gBrowser?.selectedBrowser == browser) {
+      this.updatePanel(win, !!count);
+    }
     let content = browser
       .getTabBrowser()
       ?.getTabForBrowser(browser)
