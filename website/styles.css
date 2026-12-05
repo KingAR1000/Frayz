@@ -555,3 +555,42 @@ a.dl-card:hover {
     translate: 0 0;
   }
 }
+
+.faq {
+  margin-top: 32px;
+  max-width: 70ch;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--muted);
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
