@@ -10,6 +10,7 @@ config="${2:-linux-release}"
 # keep being offered the update it already has.
 MOZ_BUILD_DATE="$(date -u +%Y%m%d%H%M%S)"
 export MOZ_BUILD_DATE
+"$FRAYZ_ROOT/scripts/apply.sh"
 "$FRAYZ_ROOT/scripts/build.sh" "$config"
 "$FRAYZ_ROOT/scripts/package.sh" "$config"
 tarball="$FRAYZ_ROOT/dist/frayz-$version-linux-x86_64.tar.xz"
