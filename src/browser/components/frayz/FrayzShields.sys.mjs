@@ -189,16 +189,24 @@ export const FrayzShields = {
     }
     let blocked = subject.QueryInterface(Ci.nsIUrlClassifierBlockedChannel);
     // Each blocker that matches a request notifies separately.
-    if (this._seenChannels.has(blocked.channelId)) {
-      return;
+    let id = blocked.channelId;
+    if (id) {
+      if (this._seenChannels.has(id)) {
+        return;
+      }
+      this._seenChannels.add(id);
+      if (this._seenChannels.size > 512) {
+        this._seenChannels.delete(this._seenChannels.values().next().value);
+      }
     }
-    this._seenChannels.add(blocked.channelId);
-    if (this._seenChannels.size > 512) {
-      this._seenChannels.delete(this._seenChannels.values().next().value);
+    let browser;
+    try {
+      browser = BrowsingContext.getCurrentTopByBrowserId(
+        blocked.browserId
+      )?.embedderElement;
+    } catch (e) {
+      // Worker requests have no target tab.
     }
-    let browser = BrowsingContext.getCurrentTopByBrowserId(
-      blocked.browserId
-    )?.embedderElement;
     if (browser?.getTabBrowser?.()) {
       this.setTabBlocked(browser, (this._perTab.get(browser) ?? 0) + 1);
     }
