@@ -38,6 +38,8 @@ const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
  */
 export const FrayzShields = {
   _initialized: false,
+  _perTab: new WeakMap(),
+  _watched: new WeakSet(),
 
   get dir() {
     return PathUtils.join(PathUtils.profileDir, "frayz-shields");
@@ -57,6 +59,10 @@ export const FrayzShields = {
     Cc["@mozilla.org/url-classifier/channel-classifier-service;1"]
       .getService(Ci.nsIChannelClassifierService)
       .addListener(this);
+    for (let win of Services.wm.getEnumerator("navigator:browser")) {
+      this.watchWindow(win);
+    }
+    Services.obs.addObserver(this, "browser-delayed-startup-finished");
     await this.applyListURLs();
     let updateIfDue = () => {
       if (this.updateDue()) {
@@ -83,11 +89,59 @@ export const FrayzShields = {
     return this._blocked ?? 0;
   },
 
+  /**
+   * Keeps the per-tab count in step with the page the tab shows.
+   *
+   * @param {Window} win
+   */
+  watchWindow(win) {
+    if (!win.gBrowser || this._watched.has(win)) {
+      return;
+    }
+    this._watched.add(win);
+    win.gBrowser.addTabsProgressListener({
+      onLocationChange: (browser, progress, request, uri, flags) => {
+        if (
+          progress.isTopLevel &&
+          !(flags & Ci.nsIWebProgressListener.LOCATION_CHANGE_SAME_DOCUMENT)
+        ) {
+          this.setTabBlocked(browser, 0);
+        }
+      },
+    });
+  },
+
+  setTabBlocked(browser, count) {
+    this._perTab.set(browser, count);
+    let content = browser
+      .getTabBrowser()
+      ?.getTabForBrowser(browser)
+      ?.querySelector(".tab-content");
+    if (!content) {
+      return;
+    }
+    if (count) {
+      content.setAttribute("frayz-blocked", count);
+    } else {
+      content.removeAttribute("frayz-blocked");
+    }
+  },
+
   observe(subject, topic) {
+    if (topic == "browser-delayed-startup-finished") {
+      this.watchWindow(subject);
+      return;
+    }
     if (topic != "urlclassifier-before-block-channel") {
       return;
     }
     this._blocked++;
+    let browser = BrowsingContext.getCurrentTopByBrowserId(
+      subject.QueryInterface(Ci.nsIUrlClassifierBlockedChannel).browserId
+    )?.embedderElement;
+    if (browser?.getTabBrowser?.()) {
+      this.setTabBlocked(browser, (this._perTab.get(browser) ?? 0) + 1);
+    }
     if (this._publishTimer) {
       return;
     }

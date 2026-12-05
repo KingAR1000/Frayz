@@ -140,7 +140,7 @@
 }
 
 .tab-label {
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.005em;
 }
 
@@ -235,7 +235,9 @@ menu,
 }
 
 /* ---------- Sidebar layout: address pill lives above the tabs ---------- */
-:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(#sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]) {
+:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(
+    #sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]
+  ) {
   #sidebar-container {
     anchor-name: --frayz-side;
     padding-top: calc(var(--frayz-bar) + var(--frayz-pill) + 10px) !important;
@@ -255,9 +257,9 @@ menu,
   #urlbar-container {
     position: fixed !important;
     position-anchor: --frayz-side;
-    left: calc(anchor(left) + 8px);
-    top: calc(anchor(top) + var(--frayz-bar) + 2px);
-    width: calc(anchor-size(width) - 12px) !important;
+    left: calc(anchor(left) + var(--space-small));
+    top: calc(anchor(top) + var(--frayz-bar) + var(--space-xxsmall));
+    width: calc(anchor-size(width) - var(--size-item-xsmall)) !important;
     min-width: 0 !important;
     max-width: none !important;
     margin: 0 !important;
@@ -310,14 +312,22 @@ menu,
       padding-inline: 10px !important;
     }
     .urlbar-input {
-      font-weight: 500;
+      font-weight: var(--font-weight-semibold);
     }
   }
 }
 
 @keyframes frayz-palette-in {
-  from { opacity: 0; translate: -50% -8px; scale: 0.98; }
-  to { opacity: 1; translate: -50% 0; scale: 1; }
+  from {
+    opacity: 0;
+    translate: -50% -8px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
 }
 
 :root:not([lwtheme]) {
@@ -332,7 +342,7 @@ menu,
   }
   #urlbar[breakout-extend] .urlbar-background {
     outline: 0 !important;
-    border-radius: 16px !important;
+    border-radius: var(--border-radius-large) !important;
     background-color: var(--frayz-surface-raised) !important;
     border-color: var(--frayz-active) !important;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
@@ -359,7 +369,9 @@ menu,
   margin: 0 var(--frayz-gap) var(--frayz-gap) 0 !important;
   border-radius: var(--frayz-radius) !important;
   outline: 1px solid var(--frayz-line) !important;
-  box-shadow: 0 2px 6px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)), 0 12px 32px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55)) !important;
+  box-shadow:
+    0 2px 6px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)),
+    0 12px 32px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55)) !important;
   background: var(--frayz-surface) !important;
 }
 
@@ -376,14 +388,16 @@ menu,
     font-size: 13px;
   }
   .tab-icon-image {
-    border-radius: 4px;
+    border-radius: var(--border-radius-small);
   }
 }
 
 :root:not([lwtheme]) {
   .tabbrowser-tab[selected] .tab-background {
-    background-color: light-dark(#ffffff, rgba(255, 255, 255, 0.13)) !important;
-    box-shadow: inset 0 1px 0 light-dark(#ffffff, rgba(255, 255, 255, 0.08)), 0 2px 6px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45)) !important;
+    background-color: light-dark(white, rgba(255, 255, 255, 0.13)) !important;
+    box-shadow:
+      inset 0 1px 0 light-dark(#ffffff, rgba(255, 255, 255, 0.08)),
+      0 2px 6px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45)) !important;
   }
   .tabbrowser-tab[selected] .tab-label {
     opacity: 1;
@@ -393,7 +407,7 @@ menu,
 #vertical-tabs-newtab-button,
 #tabs-newtab-button {
   --tab-min-height: 34px;
-  border-radius: 8px !important;
+  border-radius: var(--border-radius-medium) !important;
   font-size: 13px;
 }
 
@@ -421,27 +435,107 @@ menu,
   }
 }
 
-/* ---------- Pinned tabs are a grid of flat tiles ---------- */
-:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] #pinned-tabs-container .tabbrowser-tab {
-  .tab-background {
-    background-color: var(--frayz-hover);
+/* ---------- The wing's slant: cut corners and an angled marker ---------- */
+:root {
+  --frayz-cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] {
+  .tabbrowser-tab:not([pinned]) .tab-background {
+    position: relative;
+    border-radius: 0 !important;
+    clip-path: var(--frayz-cut);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 9px;
+      background: var(--frayz-fg);
+      clip-path: polygon(100% 0, 4px 0, 0 100%, calc(100% - 4px) 100%);
+      translate: -10px 0;
+      opacity: 0;
+      transition:
+        translate var(--frayz-medium) var(--frayz-ease),
+        opacity var(--frayz-fast) ease-out;
+    }
   }
-  &:hover .tab-background {
-    background-color: var(--frayz-active);
+
+  .tabbrowser-tab[selected]:not([pinned]) {
+    .tab-background {
+      background-color: light-dark(white, rgba(255, 255, 255, 0.11)) !important;
+      box-shadow: none !important;
+
+      &::before {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+
+    .tab-content {
+      padding-inline-start: var(--space-large) !important;
+    }
+
+    .tab-label {
+      font-weight: var(--font-weight-semibold);
+    }
   }
-  &[selected] .tab-background {
-    outline: 1px solid var(--frayz-line);
+
+  .tab-content {
+    transition: padding-inline-start var(--frayz-medium) var(--frayz-ease);
   }
+
+  /* Requests blocked on the page in this tab. */
+  .tabbrowser-tab:not([pinned]) .tab-content[frayz-blocked]::after {
+    content: attr(frayz-blocked);
+    order: 1;
+    margin-inline-start: 6px;
+    padding: 1px 6px;
+    font:
+      600 10px/14px system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--frayz-fg-muted);
+    background: var(--frayz-hover);
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+
+  .tab-close-button {
+    order: 2;
+  }
+
+  #pinned-tabs-container .tabbrowser-tab {
+    .tab-background {
+      border-radius: 0 !important;
+      clip-path: var(--frayz-cut);
+      background-color: var(--frayz-hover);
+    }
+    &:hover .tab-background {
+      background-color: var(--frayz-active);
+    }
+    &[selected] .tab-background {
+      background-color: var(--frayz-fg) !important;
+    }
+  }
+}
+
+:root:not([lwtheme]) #urlbar:not([breakout-extend]) .urlbar-background {
+  border-radius: 0 !important;
+  border-color: transparent !important;
+  clip-path: var(--frayz-cut);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) {
-    animation: frayz-tab-in 180ms var(--frayz-ease) backwards;
+    animation: frayz-tab-in 240ms var(--frayz-ease) backwards;
   }
 }
 
 @keyframes frayz-tab-in {
-  from { opacity: 0; translate: -6px 0; }
+  from {
+    opacity: 0;
+    translate: -14px 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

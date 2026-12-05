@@ -102,9 +102,48 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
 """
 (ROOT / "content/about-logo.svg").write_text(SVG.replace("{wing}", " ".join(WING)))
 
-WORDMARK = """<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-  <text x="0" y="{y}" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="{s}" font-weight="700" letter-spacing="-1" fill="context-fill" fill-opacity="context-fill-opacity">Frayz</text>
+OUTLINE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 240 720 640">
+  <path fill="none" stroke="context-stroke" stroke-width="2.5" vector-effect="non-scaling-stroke" d="{wing}"/>
 </svg>
 """
-(ROOT / "content/about-wordmark.svg").write_text(WORDMARK.format(w=132, h=48, y=37, s=44))
-(ROOT / "content/firefox-wordmark.svg").write_text(WORDMARK.format(w=172, h=62, y=48, s=56))
+(ROOT.parent.parent / "components/frayz/content/wing.svg").write_text(OUTLINE.replace("{wing}", " ".join(WING)))
+
+# The wordmark is drawn from straight strokes leaning at the angle of the wing.
+T = 19
+LETTERS = [
+    (64, [[(0, 0), (64, 0), (64, T), (T, T), (T, 41), (54, 41), (54, 41 + T), (T, 41 + T), (T, 100), (0, 100)]]),
+    (70, [
+        [(0, 0), (52, 0), (70, 17), (70, 43), (54, 60), (53, 60), (74, 100), (51, 100), (31, 60), (T, 60), (T, 100), (0, 100)],
+        [(T, T), (T, 42), (45, 42), (51, 36), (51, 24), (45, T)],
+    ]),
+    (86, [
+        [(33, 0), (53, 0), (86, 100), (65, 100), (58, 78), (28, 78), (21, 100), (0, 100)],
+        [(43, 30), (34, 60), (52, 60)],
+    ]),
+    (80, [[(0, 0), (22, 0), (40, 36), (58, 0), (80, 0), (49.5, 58), (49.5, 100), (30.5, 100), (30.5, 58)]]),
+    (68, [[(0, 0), (68, 0), (68, T), (25, 100 - T), (68, 100 - T), (68, 100), (0, 100), (0, 100 - T), (43, T), (0, T)]]),
+]
+SLANT = 0.2
+GAP = 15
+KERN = [0, -3, -13, -4, 0]
+
+
+def wordmark(height):
+    k = height / 100
+    x = 0
+    d = []
+    for (width, shapes), kern in zip(LETTERS, KERN):
+        for shape in shapes:
+            pts = [((x + px + (100 - py) * SLANT) * k, py * k) for px, py in shape]
+            d.append("M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in pts) + "Z")
+        x += width + GAP + kern
+    w = round((x - GAP + 100 * SLANT) * k)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{height}" viewBox="0 0 {w} {height}">\n'
+        f'  <path fill="context-fill" fill-opacity="context-fill-opacity" fill-rule="evenodd" d="{" ".join(d)}"/>\n'
+        "</svg>\n"
+    )
+
+
+(ROOT / "content/about-wordmark.svg").write_text(wordmark(34))
+(ROOT / "content/firefox-wordmark.svg").write_text(wordmark(44))
