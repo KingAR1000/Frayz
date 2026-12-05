@@ -241,6 +241,8 @@ menu,
   #sidebar-container {
     anchor-name: --frayz-side;
     padding-top: calc(var(--frayz-bar) + var(--frayz-pill) + 10px) !important;
+    /* Wide enough for every default toolbar button, downloads included. */
+    min-width: 236px;
   }
 
   /* The toolbar folds into the top of the sidebar, so nothing sits above the page. */
@@ -254,11 +256,6 @@ menu,
     padding: 0 6px !important;
     --toolbarbutton-padding-outer: 1px;
     --toolbarbutton-padding-inner: 6px;
-  }
-
-  /* Wide enough for every default toolbar button, downloads included. */
-  #sidebar-main {
-    min-width: 236px;
   }
 
   #urlbar-container {
