@@ -4,7 +4,7 @@
 . "$(dirname "$0")/common.sh"
 
 cd "$FRAYZ_TREE"
-git checkout -q -- .
+git reset -q --hard HEAD
 git clean -qfd -e obj-frayz -e mozconfig
 
 shopt -s nullglob
