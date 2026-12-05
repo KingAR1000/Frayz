@@ -235,7 +235,7 @@ menu,
 }
 
 /* ---------- Sidebar layout: address pill lives above the tabs ---------- */
-:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover]):has(
+:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover], [inFullscreen]):has(
     #sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]
   ) {
   #sidebar-container {
