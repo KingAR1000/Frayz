@@ -83,6 +83,22 @@ scripts/package.sh windows   # zip and installer in dist/
 
 The Windows configuration has not yet been built or run; only Linux has been verified.
 
+### Releases and updates
+
+```sh
+FRAYZ_UPDATE_KEY=/path/to/primary.key scripts/release.sh 1.1.0-beta
+```
+
+This writes the tar.xz, .deb, .rpm, .AppImage and the signed update file to `dist/`, and the
+update manifest to `website/updates/`. It needs `dpkg-deb`, `rpmbuild`, `appimagetool`,
+`openssl` and the `mar` Python package.
+
+Frayz checks `frayz.lol/updates/` once a day and installs updates with Firefox's updater. An
+update is accepted only if it is signed with the key matching the certificates in
+`src/toolkit/mozapps/update/updater/`; the private key is not in this repository. Self-update
+applies to the tar.xz install. The .deb, .rpm and AppImage builds have it switched off and are
+updated by installing the newer package.
+
 ## Layout
 
 | Path | Purpose |
@@ -95,7 +111,8 @@ The Windows configuration has not yet been built or run; only Linux has been ver
 | `src/browser/themes/shared/frayz/` | Interface theme |
 | `src/browser/components/frayz/` | Shields and tab sleeping |
 | `src/browser/branding/frayz/` | Name, icons, installer art (`scripts/gen-branding.py`) |
-| `scripts/` | Fetch, apply, build, run, package |
+| `src/toolkit/mozapps/update/updater/` | Update signing certificates |
+| `scripts/` | Fetch, apply, build, run, package, release |
 
 To change an existing Firefox file, edit it in `build/firefox-*/` and run
 `scripts/export-patches.sh`.
@@ -110,3 +127,9 @@ one patch per file, so they stay easy to rebase onto new Firefox releases.
 Frayz's own code is under the Mozilla Public License 2.0, like Firefox. Filter lists are
 downloaded at build time and keep their own licenses (EasyList/EasyPrivacy: GPLv3 or CC BY-SA 3.0;
 Peter Lowe's list: McRae GPL). Frayz is not affiliated with or endorsed by Mozilla.
+
+Firefox and Mozilla are trademarks of the Mozilla Foundation. Frayz uses them only to say what it
+is built on. Firefox-branded features are renamed or switched off (Firefox View, Labs, Suggest,
+Relay, Mozilla VPN and Monitor promotions, telemetry). What still points at Mozilla: the
+`Firefox/153.0` user-agent token (sites need it), help links to support.mozilla.org, optional
+Sync with a Mozilla account, and extensions from addons.mozilla.org.

@@ -1,0 +1,13 @@
+diff --git a/toolkit/mozapps/update/UpdateService.sys.mjs b/toolkit/mozapps/update/UpdateService.sys.mjs
+index 9ae93a709f..6ae382df08 100644
+--- a/toolkit/mozapps/update/UpdateService.sys.mjs
++++ b/toolkit/mozapps/update/UpdateService.sys.mjs
+@@ -1960,7 +1960,7 @@ function updateIsAtLeastAsOldAs(update, version, buildID) {
+   let versionComparison = Services.vc.compare(update.appVersion, version);
+   return (
+     versionComparison < 0 ||
+-    (versionComparison == 0 && update.buildID == buildID)
++    (versionComparison == 0 && update.buildID <= buildID)
+   );
+ }
+ 

@@ -241,6 +241,8 @@ menu,
   #sidebar-container {
     anchor-name: --frayz-side;
     padding-top: calc(var(--frayz-bar) + var(--frayz-pill) + 10px) !important;
+    /* Wide enough for every default toolbar button, downloads included. */
+    min-width: 236px;
   }
 
   /* The toolbar folds into the top of the sidebar, so nothing sits above the page. */
@@ -252,6 +254,8 @@ menu,
     width: anchor-size(width);
     height: var(--frayz-bar);
     padding: 0 6px !important;
+    --toolbarbutton-padding-outer: 1px;
+    --toolbarbutton-padding-inner: 6px;
   }
 
   #urlbar-container {
@@ -356,9 +360,6 @@ menu,
 #nav-bar {
   padding-block: 3px 3px !important;
   padding-inline: 6px !important;
-}
-.toolbarbutton-1 {
-  --toolbarbutton-inner-padding: 7px;
 }
 :root:not([lwtheme]) .toolbarbutton-1:not([open], [checked], :hover) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   opacity: 0.7;

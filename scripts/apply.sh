@@ -14,3 +14,4 @@ done
 cp -a "$FRAYZ_ROOT/src/." "$FRAYZ_TREE/"
 echo "Applied $(ls "$FRAYZ_ROOT"/patches/*.patch 2>/dev/null | wc -l) patches and the src/ overlay"
 "$FRAYZ_ROOT/scripts/fetch-lists.sh"
+tree_state > .git/frayz-saved

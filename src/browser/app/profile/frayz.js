@@ -94,6 +94,20 @@ pref("browser.shell.checkDefaultBrowser", false);
 pref("browser.startup.homepage_override.mstone", "ignore");
 pref("identity.fxaccounts.toolbar.enabled", false);
 
+// --- No Mozilla product promotion or reporting --------------------------------
+pref("browser.preferences.experimental.hidden", true);
+pref("signon.firefoxRelay.feature", "disabled");
+pref("ui.new-webcompat-reporter.enabled", false);
+pref("extensions.webcompat-reporter.enabled", false);
+pref("app.feedback.baseURL", "https://github.com/KingAR1000/Frayz/issues");
+pref("browser.contentblocking.report.monitor.enabled", false);
+pref("browser.contentblocking.report.lockwise.enabled", false);
+pref("browser.contentblocking.report.vpn.enabled", false);
+pref("browser.contentblocking.report.proxy.enabled", false);
+pref("browser.contentblocking.report.show_mobile_app", false);
+pref("browser.privatebrowsing.vpnpromourl", "");
+pref("browser.privatebrowsing.forceMediaMemoryCache", true);
+
 // --- No built-in AI services --------------------------------------------------
 pref("browser.ml.enable", false);
 pref("browser.ml.chat.enabled", false);
