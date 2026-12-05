@@ -51,6 +51,7 @@ export const FrayzTabSleeper = {
       tab.selected ||
       tab.multiselected ||
       tab.pinned ||
+      tab.undiscardable ||
       tab.soundPlaying ||
       tab.pictureinpicture ||
       tab.closing ||
