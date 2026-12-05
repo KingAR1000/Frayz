@@ -2,6 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+const lazy = {};
+ChromeUtils.defineESModuleGetters(lazy, {
+  FrayzCosmetics: "moz-src:///browser/components/frayz/FrayzCosmetics.sys.mjs",
+});
+
 const LISTS = [
   {
     id: "easylist",
@@ -303,6 +308,14 @@ export const FrayzShields = {
     if (Services.prefs.getStringPref(PREF_LIST_URLS, "") != urls) {
       Services.prefs.setStringPref(PREF_LIST_URLS, urls);
     }
+    let texts = await Promise.all(
+      urls.split("|").map(url =>
+        fetch(url)
+          .then(response => response.text())
+          .catch(() => "")
+      )
+    );
+    lazy.FrayzCosmetics.load(texts);
   },
 
   async fetchList(list) {

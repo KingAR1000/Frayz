@@ -186,3 +186,4 @@ pref("app.normandy.shieldLearnMoreUrl", "https://frayz.lol/help/%VERSION%/%OS%/%
 pref("signon.firefoxRelay.learn_more_url", "https://frayz.lol/help/%VERSION%/%OS%/%LOCALE%/firefox-relay-integration");
 pref("toolkit.datacollection.infoURL", "https://frayz.lol/#faq");
 pref("browser.lna.warning.infoURL", "https://frayz.lol/help/kb/control-personal-device-local-network-permissions-firefox");
+pref("frayz.shields.cosmetic", true);
