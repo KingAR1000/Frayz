@@ -15,3 +15,13 @@ enter_tree() {
     exit 1
   fi
 }
+
+# Fingerprint of every Frayz edit in the tree, staged or not. Run inside the tree.
+tree_state() {
+  {
+    git diff HEAD
+    git diff --cached HEAD
+    git ls-files --others --exclude-standard -z -- ':!obj-frayz' ':!mozconfig' \
+      ':!browser/components/frayz/shields/lists' | xargs -0 -r sha256sum
+  } | sha256sum
+}

@@ -10,21 +10,14 @@ config="${2:-linux-release}"
 # keep being offered the update it already has.
 MOZ_BUILD_DATE="$(date -u +%Y%m%d%H%M%S)"
 export MOZ_BUILD_DATE
-# apply.sh resets the tree, so stop if it holds edits that patches/ and src/ do not.
-unsaved="$(
+# apply.sh resets the tree, so stop if it was edited since patches/ and src/ last matched it.
+(
   enter_tree
-  git diff HEAD --name-only | while read -r f; do
-    if [ -e "$FRAYZ_ROOT/src/$f" ]; then
-      cmp -s "$f" "$FRAYZ_ROOT/src/$f"
-    else
-      git diff HEAD --no-color -- "$f" | cmp -s - "$FRAYZ_ROOT/patches/$(echo "$f" | tr '/' '-').patch"
-    fi || echo "$f"
-  done
-  git ls-files --others --exclude-standard -- ':!browser/components/frayz/shields/lists' |
-    while read -r f; do cmp -s "$f" "$FRAYZ_ROOT/src/$f" || echo "$f"; done
-)"
-[ -z "$unsaved" ] ||
-  { printf 'Unsaved edits in the Firefox tree; export or discard them first:\n%s\n' "$unsaved" >&2; exit 1; }
+  [ "$(tree_state)" = "$(cat .git/frayz-saved 2>/dev/null)" ] || {
+    echo "The Firefox tree has edits. Save them with scripts/export-patches.sh or discard them with scripts/apply.sh" >&2
+    exit 1
+  }
+)
 "$FRAYZ_ROOT/scripts/apply.sh"
 "$FRAYZ_ROOT/scripts/build.sh" "$config"
 "$FRAYZ_ROOT/scripts/package.sh" "$config"

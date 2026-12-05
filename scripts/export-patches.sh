@@ -10,3 +10,5 @@ git diff HEAD --name-only | while read -r f; do
   git diff HEAD --no-color -- "$f" > "$FRAYZ_ROOT/patches/$(echo "$f" | tr '/' '-').patch"
 done
 echo "Exported $(ls "$FRAYZ_ROOT"/patches/*.patch 2>/dev/null | wc -l) patches"
+cd "$FRAYZ_TREE"
+tree_state > .git/frayz-saved
