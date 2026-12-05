@@ -122,6 +122,13 @@ export const FrayzShields = {
     }
     this._watched.add(win);
     this.buildPanel(win);
+    let navBar = win.document.getElementById("nav-bar");
+    new win.ResizeObserver(() =>
+      win.document.documentElement.style.setProperty(
+        "--frayz-nav-h",
+        navBar.getBoundingClientRect().height + "px"
+      )
+    ).observe(navBar);
     win.gBrowser.tabContainer.addEventListener("TabSelect", () =>
       this.updatePanel(win)
     );

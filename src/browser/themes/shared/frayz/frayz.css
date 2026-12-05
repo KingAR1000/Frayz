@@ -240,29 +240,48 @@ menu,
   ) {
   #sidebar-container {
     anchor-name: --frayz-side;
-    padding-top: calc(var(--frayz-bar) + var(--frayz-pill) + 10px) !important;
-    /* Wide enough for every default toolbar button, downloads included. */
+    padding-top: calc(var(--frayz-nav-h, var(--frayz-bar)) + var(--frayz-pill) + 10px) !important;
     min-width: 236px;
   }
 
-  /* The toolbar folds into the top of the sidebar, so nothing sits above the page. */
+  /* The toolbar folds into the top of the sidebar, so nothing sits above the page.
+     Buttons that do not fit wrap onto another row instead of overflowing. */
   #nav-bar {
     position: fixed !important;
     position-anchor: --frayz-side;
     left: anchor(left);
     top: anchor(top);
     width: anchor-size(width);
-    height: var(--frayz-bar);
+    min-height: var(--frayz-bar);
     padding: 0 6px !important;
+    align-items: flex-start;
     --toolbarbutton-padding-outer: 1px;
     --toolbarbutton-padding-inner: 6px;
+
+    > :not(#nav-bar-customization-target) {
+      min-height: var(--frayz-bar);
+    }
+  }
+
+  #nav-bar-customization-target {
+    flex-wrap: wrap;
+    min-width: 0;
+
+    > :not(#urlbar-container) {
+      min-height: var(--frayz-bar);
+    }
+  }
+
+  /* The tabs label says "Private tabs" instead. */
+  #nav-bar .private-browsing-indicator-with-label {
+    display: none;
   }
 
   #urlbar-container {
     position: fixed !important;
     position-anchor: --frayz-side;
     left: calc(anchor(left) + 8px);
-    top: calc(anchor(top) + var(--frayz-bar) + 2px);
+    top: calc(anchor(top) + var(--frayz-nav-h, var(--frayz-bar)) + 2px);
     width: calc(anchor-size(width) - 12px) !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -545,6 +564,11 @@ menu,
   #tabbrowser-arrowscrollbox::before {
     content: "Tabs";
   }
+}
+:root[privatebrowsingmode="temporary"]:not([lwtheme])
+  #tabbrowser-tabs[orient="vertical"]
+  #tabbrowser-arrowscrollbox::before {
+  content: "Private tabs";
 }
 :root:not([lwtheme]) sidebar-main:not([expanded]) #tabbrowser-tabs::before,
 :root:not([lwtheme]) sidebar-main:not([expanded]) #tabbrowser-arrowscrollbox::before {
