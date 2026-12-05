@@ -91,8 +91,8 @@ pref("browser.vpn_promo.enabled", false);
 pref("browser.preferences.moreFromMozilla", false);
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.shell.checkDefaultBrowser", false);
-pref("browser.startup.homepage_override.mstone", "ignore");
 pref("identity.fxaccounts.toolbar.enabled", false);
+pref("identity.fxaccounts.enabled", false);
 
 // --- No Mozilla product promotion or reporting --------------------------------
 pref("browser.preferences.experimental.hidden", true);
@@ -112,6 +112,9 @@ pref("browser.privatebrowsing.forceMediaMemoryCache", true);
 pref("browser.ml.enable", false);
 pref("browser.ml.chat.enabled", false);
 pref("browser.ml.chat.sidebar", false);
+pref("browser.ml.chat.menu", false);
+pref("browser.ml.chat.page", false);
+pref("browser.ml.chat.shortcuts", false);
 pref("browser.ml.linkPreview.enabled", false);
 pref("browser.ai.control.default", "blocked");
 pref("browser.tabs.groups.smart.enabled", false);

@@ -4,7 +4,10 @@
 
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
+  ContentBlockingAllowList:
+    "resource://gre/modules/ContentBlockingAllowList.sys.mjs",
   FrayzCosmetics: "moz-src:///browser/components/frayz/FrayzCosmetics.sys.mjs",
+  FrayzPalette: "moz-src:///browser/components/frayz/FrayzPalette.sys.mjs",
 });
 
 const LISTS = [
@@ -127,6 +130,19 @@ export const FrayzShields = {
     }
     this._watched.add(win);
     this.buildPanel(win);
+    lazy.FrayzPalette.attach(win);
+    if (
+      !Services.prefs.getBoolPref("frayz.welcome.shown", false) &&
+      !win.document.documentElement.hasAttribute("privatebrowsingmode")
+    ) {
+      Services.prefs.setBoolPref("frayz.welcome.shown", true);
+      let first = win.gBrowser.selectedTab;
+      let replace = win.gBrowser.tabs.length == 1 && first.isEmpty;
+      win.gBrowser.selectedTab = win.gBrowser.addTrustedTab("about:frayz");
+      if (replace) {
+        win.gBrowser.removeTab(first);
+      }
+    }
     let navBar = win.document.getElementById("nav-bar");
     new win.ResizeObserver(() =>
       win.document.documentElement.style.setProperty(
@@ -170,7 +186,48 @@ export const FrayzShields = {
       part.className = `frayz-shield-${name}`;
       panel.append(part);
     }
-    panel.querySelector(".frayz-shield-label").textContent = "Blocked here";
+    panel.setAttribute("role", "button");
+    panel.setAttribute("tabindex", "0");
+    panel.setAttribute("aria-expanded", "false");
+    let more = doc.createElement("div");
+    more.className = "frayz-shield-more";
+    let total = doc.createElement("span");
+    total.className = "frayz-shield-total";
+    let toggle = doc.createElement("button");
+    toggle.className = "frayz-shield-toggle";
+    more.append(total, toggle);
+    panel.append(more);
+    let setOpen = open => {
+      panel.toggleAttribute("open", open);
+      panel.setAttribute("aria-expanded", open);
+      this.updatePanel(win);
+    };
+    panel.addEventListener("click", event => {
+      if (!more.contains(event.target)) {
+        setOpen(!panel.hasAttribute("open"));
+      }
+    });
+    panel.addEventListener("keydown", event => {
+      if (event.target == panel && (event.key == "Enter" || event.key == " ")) {
+        event.preventDefault();
+        setOpen(!panel.hasAttribute("open"));
+      } else if (event.key == "Escape") {
+        setOpen(false);
+      }
+    });
+    toggle.addEventListener("click", () => {
+      let browser = win.gBrowser.selectedBrowser;
+      if (!lazy.ContentBlockingAllowList.canHandle(browser)) {
+        return;
+      }
+      if (lazy.ContentBlockingAllowList.includes(browser)) {
+        lazy.ContentBlockingAllowList.remove(browser);
+      } else {
+        lazy.ContentBlockingAllowList.add(browser);
+      }
+      browser.reload();
+      setOpen(false);
+    });
     panel.addEventListener("animationend", () => panel.removeAttribute("bump"));
     doc.getElementById("vertical-tabs").append(panel);
     this.updatePanel(win);
@@ -189,6 +246,21 @@ export const FrayzShields = {
     panel.querySelector(".frayz-shield-count").textContent =
       this._perTab.get(browser) ?? 0;
     panel.querySelector(".frayz-shield-host").textContent = host || "Frayz";
+    let canPause = lazy.ContentBlockingAllowList.canHandle(browser);
+    let paused = canPause && lazy.ContentBlockingAllowList.includes(browser);
+    panel.toggleAttribute("paused", paused);
+    panel.querySelector(".frayz-shield-label").textContent = paused
+      ? "Blocking paused"
+      : "Blocked here";
+    if (panel.hasAttribute("open")) {
+      panel.querySelector(".frayz-shield-total").textContent =
+        `${new Intl.NumberFormat().format(this.blocked)} blocked in total`;
+      let toggle = panel.querySelector(".frayz-shield-toggle");
+      toggle.hidden = !canPause;
+      toggle.textContent = paused
+        ? "Resume blocking on this site"
+        : "Pause blocking on this site";
+    }
     panel.toggleAttribute("bump", bump);
   },
 

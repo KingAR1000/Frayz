@@ -1,0 +1,14 @@
+diff --git a/browser/components/topsites/TopSites.sys.mjs b/browser/components/topsites/TopSites.sys.mjs
+index 6f15cd406d..4f8238f092 100644
+--- a/browser/components/topsites/TopSites.sys.mjs
++++ b/browser/components/topsites/TopSites.sys.mjs
+@@ -364,6 +364,9 @@ class _TopSites {
+ 
+     for (let siteData of remoteSettingData) {
+       let hostname = lazy.NewTabUtils.shortURL(siteData);
++      if (siteData.url?.includes("addons.mozilla.org")) {
++        continue;
++      }
+       let link = {
+         isDefault: true,
+         url: siteData.url,

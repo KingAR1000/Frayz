@@ -115,7 +115,8 @@ export const FrayzCosmetics = {
     this._registered = true;
     ChromeUtils.registerWindowActor("FrayzCosmetics", {
       parent: {
-        esModuleURI: "moz-src:///browser/components/frayz/FrayzCosmetics.sys.mjs",
+        esModuleURI:
+          "moz-src:///browser/components/frayz/FrayzCosmetics.sys.mjs",
       },
       child: {
         esModuleURI:
@@ -154,6 +155,9 @@ export const FrayzCosmetics = {
   },
 };
 
+/**
+ *
+ */
 export class FrayzCosmeticsParent extends JSWindowActorParent {
   receiveMessage({ data }) {
     if (!FrayzCosmetics.enabled) {

@@ -1,0 +1,13 @@
+diff --git a/browser/components/preferences/config/account-sync.mjs b/browser/components/preferences/config/account-sync.mjs
+index f1e681fa46..9b7394b57f 100644
+--- a/browser/components/preferences/config/account-sync.mjs
++++ b/browser/components/preferences/config/account-sync.mjs
+@@ -819,7 +819,7 @@ SettingGroupManager.registerGroups({
+   }),
+   accountDisabled: {
+     inProgress: true,
+-    hidden: accountsEnabled,
++    hidden: true,
+     items: [
+       {
+         id: "fxaAccountDisabled",

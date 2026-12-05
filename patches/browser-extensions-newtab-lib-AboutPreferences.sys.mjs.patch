@@ -1,0 +1,13 @@
+diff --git a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs b/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
+index 577431fbc9..0c6344788a 100644
+--- a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
++++ b/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
+@@ -1424,6 +1424,8 @@ export class AboutPreferences {
+       id: "supportFirefox",
+       pref: "browser.newtabpage.activity-stream.showSponsoredCheckboxes",
+       deps: ["sponsoredShortcuts", "sponsoredStories", ...firefoxHomeDeps],
++      visible: () => false,
++      visible: () => false,
+       disabled: deps => !firefoxHomeActive(deps),
+       onUserChange(value, { sponsoredShortcuts, sponsoredStories }) {
+         // When supportFirefox changes, automatically update child preferences to match

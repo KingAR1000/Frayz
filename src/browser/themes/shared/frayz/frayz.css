@@ -77,6 +77,8 @@
   --arrowpanel-border-radius: var(--frayz-radius) !important;
   --panel-background: var(--frayz-surface-raised) !important;
   --panel-color: var(--frayz-fg) !important;
+  --panel-background-color: var(--frayz-surface-raised) !important;
+  --panel-text-color: var(--frayz-fg) !important;
   --panel-border-color: var(--frayz-line) !important;
   --panel-border-radius: var(--frayz-radius) !important;
   --panel-separator-color: var(--frayz-line) !important;
@@ -665,6 +667,56 @@ menu,
     background: url("chrome://branding/content/about-logo.svg") center / contain no-repeat;
     opacity: 0.9;
   }
+  .frayz-shield-more {
+    display: none;
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--frayz-fg) 14%, transparent);
+  }
+  &[open] .frayz-shield-more {
+    display: grid;
+    gap: 8px;
+  }
+  .frayz-shield-total {
+    font:
+      11px/1.3 system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--frayz-fg-muted);
+  }
+  .frayz-shield-toggle {
+    appearance: none;
+    padding: 7px 10px;
+    border: 0;
+    color: var(--frayz-bg, Canvas);
+    background: var(--frayz-fg);
+    font:
+      700 11.5px/1.2 system-ui,
+      sans-serif;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+    &:hover {
+      opacity: 0.85;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -4px;
+    }
+  }
+  &[paused] {
+    &::before {
+      opacity: 0.25;
+    }
+    .frayz-shield-count,
+    .frayz-shield-mark {
+      opacity: 0.35;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--frayz-fg);
+    outline-offset: -3px;
+  }
   &[bump] .frayz-shield-count {
     animation: frayz-bump 260ms var(--frayz-ease);
   }
@@ -729,5 +781,110 @@ menu,
   :root {
     --frayz-fast: 0ms;
     --frayz-medium: 0ms;
+  }
+}
+
+:root:not([lwtheme]) {
+  menupopup,
+  panel {
+    --panel-background-color: var(--frayz-surface-raised) !important;
+    --panel-text-color: var(--frayz-fg) !important;
+    --panel-border-color: var(--frayz-line) !important;
+    --panel-border-radius: var(--frayz-radius) !important;
+  }
+
+  menupopup > :is(menu, menuitem):not([disabled])[_moz-menuactive] {
+    color: var(--frayz-fg);
+    background-color: var(--frayz-active);
+  }
+}
+
+#frayz-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 16vh;
+  background: rgba(0, 0, 0, 0.45);
+  --fp-bg: light-dark(#ffffff, #101010);
+  --fp-fg: light-dark(#000000, #ffffff);
+}
+
+.frayz-palette-box {
+  width: min(560px, calc(100vw - 48px));
+  color: var(--fp-fg);
+  background: var(--fp-bg);
+  border: 1px solid color-mix(in srgb, var(--fp-fg) 22%, transparent);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  animation: frayz-palette-in 140ms ease-out;
+}
+
+@keyframes frayz-palette-in {
+  from {
+    opacity: 0;
+    translate: -10px 8px;
+  }
+}
+
+.frayz-palette-input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--fp-fg) 14%, transparent);
+  outline: none;
+  color: inherit;
+  background: transparent;
+  font:
+    600 15px/1.3 system-ui,
+    sans-serif;
+}
+
+#frayz-palette-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 50vh;
+  overflow-y: auto;
+
+  > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 14px;
+    font:
+      13px/1.3 system-ui,
+      sans-serif;
+
+    > span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > kbd {
+      flex: none;
+      font:
+        11px/1 system-ui,
+        sans-serif;
+      opacity: 0.55;
+    }
+
+    &[aria-selected="true"] {
+      color: var(--fp-bg);
+      background: var(--fp-fg);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frayz-palette-box {
+    animation: none;
   }
 }

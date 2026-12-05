@@ -3,9 +3,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 const GENERIC_SHARED_KEY = "frayz:cosmetic";
-const sheetService = Cc["@mozilla.org/content/style-sheet-service;1"].getService(
-  Ci.nsIStyleSheetService
-);
+const sheetService = Cc[
+  "@mozilla.org/content/style-sheet-service;1"
+].getService(Ci.nsIStyleSheetService);
 
 function sheetFor(css) {
   return sheetService.preloadSheet(
@@ -29,6 +29,9 @@ function getGenericSheet() {
   return genericSheet;
 }
 
+/**
+ *
+ */
 export class FrayzCosmeticsChild extends JSWindowActorChild {
   async handleEvent() {
     let win = this.contentWindow;
