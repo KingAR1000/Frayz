@@ -594,3 +594,38 @@ a.dl-card:hover {
   color: var(--muted);
   line-height: 1.6;
 }
+
+.legal {
+  max-width: 74ch;
+  padding-bottom: 60px;
+}
+
+.legal h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+}
+
+.legal h2 {
+  margin-top: 48px;
+  max-width: none;
+  font-size: 1.25rem;
+}
+
+.legal p,
+.legal li {
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.legal ul {
+  padding-left: 20px;
+}
+
+.legal strong {
+  color: var(--fg);
+}
+
+.legal a {
+  text-decoration: underline;
+}
