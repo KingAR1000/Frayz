@@ -17,16 +17,21 @@ release (see `upstream.env`).
 - Frayz Shields: ad and tracker blocking built into the network stack. It uses Firefox's native
   Rust `adblock` engine (the engine Brave develops) with EasyList, EasyPrivacy and Peter Lowe's
   list. Lists ship with each build and refresh in the background every 4 days. No extension needed.
+- Cosmetic filtering from the same lists hides the empty boxes blocked ads leave behind, in
+  pages and frames.
 - Strict Enhanced Tracking Protection, total cookie protection, bounce tracking protection,
   tracking-parameter stripping, fingerprinting protection, Global Privacy Control.
 - HTTPS-only mode, WebRTC IP leak protection, no speculative connections or link prefetching.
 - No telemetry, studies, crash report upload, sponsored content, or built-in AI features.
-- Per-site control from the shield icon in the address bar.
+- Per-site control: pause or resume blocking for a site from the shield panel in the sidebar.
 
 **Interface**
 - One sidebar holds navigation, the address bar, pinned sites and vertical tabs; nothing sits
   above the page. Collapsing the sidebar returns the toolbar to the top.
-- The address bar opens as a centred command palette.
+- The address bar opens as a centred command palette. Ctrl+E opens a second palette for actions
+  and open tabs.
+- Split view shows two pages side by side.
+- A welcome page (`about:frayz`) opens once on a new profile.
 - Each tab shows how many requests it blocked, and a panel under the tabs shows the count for
   the current site. The new tab page shows the running total.
 - Pure black and white theme that follows the system light/dark setting.
@@ -55,8 +60,8 @@ after 60 seconds, two runs each:
 Most of the difference comes from ads and trackers never loading. No comparison against Brave
 or other browsers has been made.
 
-Known limits: Shields blocks network requests only (no cosmetic filtering), and the interface
-text added by Frayz is English only.
+Known limits: cosmetic filtering skips procedural filters (`:has-text` and similar), and the
+interface text added by Frayz is English only.
 
 ## Building
 
@@ -81,7 +86,9 @@ scripts/build.sh windows
 scripts/package.sh windows   # zip and installer in dist/
 ```
 
-The Windows configuration has not yet been built or run; only Linux has been verified.
+The Windows configuration has not yet been built or run; only Linux has been verified. Its
+configure step also passes when cross-compiling from Linux (needs `msitools` and
+`rustup target add x86_64-pc-windows-msvc`), but nothing has been compiled that way.
 
 ### Releases and updates
 
@@ -109,7 +116,7 @@ updated by installing the newer package.
 | `src/` | New files, copied over the Firefox tree |
 | `src/browser/app/profile/frayz.js` | Default settings |
 | `src/browser/themes/shared/frayz/` | Interface theme |
-| `src/browser/components/frayz/` | Shields and tab sleeping |
+| `src/browser/components/frayz/` | Shields, cosmetic filtering, tab sleeping, command palette, welcome page |
 | `src/browser/branding/frayz/` | Name, icons, installer art (`scripts/gen-branding.py`) |
 | `src/toolkit/mozapps/update/updater/` | Update signing certificates |
 | `scripts/` | Fetch, apply, build, run, package, release |
@@ -130,6 +137,7 @@ Peter Lowe's list: McRae GPL). Frayz is not affiliated with or endorsed by Mozil
 
 Firefox and Mozilla are trademarks of the Mozilla Foundation. Frayz uses them only to say what it
 is built on. Firefox-branded features are renamed or switched off (Firefox View, Labs, Suggest,
-Relay, Mozilla VPN and Monitor promotions, telemetry). What still points at Mozilla: the
-`Firefox/153.0` user-agent token (sites need it), help links to support.mozilla.org, optional
-Sync with a Mozilla account, and extensions from addons.mozilla.org.
+Relay, Mozilla accounts and Sync, Mozilla VPN and Monitor promotions, telemetry). What still
+points at Mozilla: the `Firefox/153.0` user-agent token (sites need it), help pages on
+frayz.lol that link on to Mozilla's guides for features inherited from Firefox, and extensions
+from addons.mozilla.org.
