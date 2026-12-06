@@ -11,6 +11,10 @@ release (see `upstream.env`).
 
 ![Frayz](docs/frayz.png)
 
+| New tab | Command palette (Ctrl+E) | Welcome page |
+| --- | --- | --- |
+| ![New tab page](docs/newtab.png) | ![Command palette](docs/palette.png) | ![Welcome page](docs/welcome.png) |
+
 ## What is different from Firefox
 
 **Privacy and security**
