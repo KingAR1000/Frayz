@@ -117,10 +117,14 @@ export const FrayzTabSleeper = {
       if (!gBrowser) {
         continue;
       }
-      // Recently closed tabs only keeps this many per window.
+      // Recently closed tabs only keeps this many per window. Entries older
+      // than the archive period may be pushed out.
+      let cutoff = now - lazy.archiveDays * 86400 * 1000;
       let room =
         Services.prefs.getIntPref("browser.sessionstore.max_tabs_undo", 25) -
-        win.SessionStore.getClosedTabCountForWindow(win);
+        win.SessionStore.getClosedTabDataForWindow(win).filter(
+          closed => closed.closedAt > cutoff
+        ).length;
       for (let tab of Array.from(gBrowser.tabs)) {
         if (room > 0 && this.canArchive(tab, now)) {
           room--;
