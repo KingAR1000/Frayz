@@ -222,6 +222,9 @@ export const FrayzPalette = {
           let url = tab.linkedBrowser.currentURI.displaySpec;
           if (
             tab != win.gBrowser.selectedTab &&
+            (!tab.hidden ||
+              win.SessionStore.getCustomTabValue(tab, "hiddenBy") ==
+                "frayz-workspaces") &&
             matches(tab.label + " " + url)
           ) {
             items.push({

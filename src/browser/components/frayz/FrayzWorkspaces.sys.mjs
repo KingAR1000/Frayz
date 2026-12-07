@@ -10,6 +10,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 const PREF_LIST = "frayz.workspaces";
 const KEY = "frayzWorkspace";
 const DEFAULT_ID = "default";
+const HIDDEN_BY = "frayz-workspaces";
 const MAX_WORKSPACES = 9;
 const MAX_NAME = 24;
 
@@ -165,17 +166,22 @@ export const FrayzWorkspaces = {
       if (tab.pinned || tab.closing) {
         continue;
       }
-      if (this.of(tab) == active) {
+      if (this.of(tab) != active) {
+        if (!tab.hidden) {
+          gBrowser.hideTab(tab, HIDDEN_BY);
+        }
+      } else if (
+        tab.hidden &&
+        lazy.SessionStore.getCustomTabValue(tab, "hiddenBy") == HIDDEN_BY
+      ) {
         gBrowser.showTab(tab);
-      } else {
-        gBrowser.hideTab(tab, "frayz-workspaces");
       }
     }
     this.updateBar(win);
   },
 
   switchTo(win, id) {
-    if (!this.list.some(item => item.id == id)) {
+    if (!this._windows.has(win) || !this.list.some(item => item.id == id)) {
       return;
     }
     lazy.SessionStore.setCustomWindowValue(win, KEY, id);
@@ -183,6 +189,9 @@ export const FrayzWorkspaces = {
   },
 
   cycle(win, step) {
+    if (!this._windows.has(win)) {
+      return;
+    }
     let list = this.list;
     let index = list.findIndex(item => item.id == this.active(win));
     this.switchTo(win, list[(index + step + list.length) % list.length].id);
@@ -203,6 +212,9 @@ export const FrayzWorkspaces = {
   },
 
   create(win) {
+    if (!this._windows.has(win)) {
+      return;
+    }
     let list = this.list;
     if (list.length >= MAX_WORKSPACES) {
       Services.prompt.alert(
