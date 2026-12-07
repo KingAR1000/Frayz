@@ -98,6 +98,7 @@ export const FrayzShields = {
     this._blocked = Services.prefs.getIntPref(PREF_BLOCKED, 0);
     await this.loadStats();
     Services.obs.addObserver(this, "quit-application-granted");
+    Services.obs.addObserver(this, "browser:purge-session-history");
     Services.ppmm.sharedData.set(BLOCKED_SHARED_KEY, this._blocked);
     Cc["@mozilla.org/url-classifier/channel-classifier-service;1"]
       .getService(Ci.nsIChannelClassifierService)
@@ -318,6 +319,13 @@ export const FrayzShields = {
       this.saveStats();
       return;
     }
+    if (topic == "browser:purge-session-history") {
+      if (this._stats) {
+        this._stats.hosts = {};
+        this.saveStats();
+      }
+      return;
+    }
     if (topic != "urlclassifier-before-block-channel") {
       return;
     }
@@ -533,6 +541,14 @@ export const FrayzShields = {
     } catch (e) {
       return "That address did not return a filter list.";
     }
+    // Other lists may have been added or removed during the download.
+    current = this.customLists;
+    if (current.includes(url)) {
+      return "That list is already added.";
+    }
+    if (current.length >= MAX_CUSTOM_LISTS) {
+      return `Frayz supports up to ${MAX_CUSTOM_LISTS} extra lists.`;
+    }
     await IOUtils.makeDirectory(this.dir, { ignoreExisting: true });
     let path = PathUtils.join(
       this.dir,
@@ -664,7 +680,26 @@ export const FrayzShields = {
     if (!response.ok) {
       throw new Error(`${list.id}: HTTP ${response.status}`);
     }
-    let text = await response.text();
+    if (URL.parse(response.url)?.protocol != "https:") {
+      throw new Error(`${list.id}: redirected away from https`);
+    }
+    let reader = response.body.getReader();
+    let decoder = new TextDecoder();
+    let text = "";
+    let bytes = 0;
+    for (;;) {
+      let { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      bytes += value.byteLength;
+      if (bytes > MAX_LIST_BYTES) {
+        await reader.cancel();
+        throw new Error(`${list.id}: response is too large`);
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
     let head = text.slice(0, 200).trimStart();
     if (
       text.length > MAX_LIST_BYTES ||
