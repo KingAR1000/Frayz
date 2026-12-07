@@ -83,6 +83,14 @@ export const FrayzTabSleeper = {
   },
 
   canArchive(tab, now = Date.now()) {
+    let browser = tab.linkedBrowser;
+    if (
+      browser &&
+      (lazy.webrtcUI.browserHasStreams(browser) ||
+        browser.browsingContext?.currentWindowGlobal?.hasActivePeerConnections())
+    ) {
+      return false;
+    }
     return (
       lazy.archiveDays > 0 &&
       !tab.selected &&
@@ -109,9 +117,13 @@ export const FrayzTabSleeper = {
       if (!gBrowser) {
         continue;
       }
+      // Recently closed tabs only keeps this many per window.
+      let room =
+        Services.prefs.getIntPref("browser.sessionstore.max_tabs_undo", 25) -
+        win.SessionStore.getClosedTabCountForWindow(win);
       for (let tab of Array.from(gBrowser.tabs)) {
-        if (this.canArchive(tab, now)) {
-          // The tab stays in History > Recently closed tabs.
+        if (room > 0 && this.canArchive(tab, now)) {
+          room--;
           gBrowser.removeTab(tab, { animate: false });
         } else if (
           sleep &&
