@@ -22,7 +22,11 @@ release (see `upstream.env`).
   Rust `adblock` engine (the engine Brave develops) with EasyList, EasyPrivacy and Peter Lowe's
   list. Lists ship with each build and refresh in the background every 4 days. No extension needed.
 - Cosmetic filtering from the same lists hides the empty boxes blocked ads leave behind, in
-  pages and frames.
+  pages and frames, and collapses ad slots that were left empty.
+- Shields dashboard (`about:shields`): totals, the last 7 days and the most-blocked sites, kept
+  on the device. Add your own filter lists (https only) and your own rules there.
+- Search suggestions, the region lookup, connectivity and captive-portal checks, remote download
+  checks and Mozilla's experiment and ad feeds are off by default.
 - Strict Enhanced Tracking Protection, total cookie protection, bounce tracking protection,
   tracking-parameter stripping, fingerprinting protection, Global Privacy Control.
 - HTTPS-only mode, WebRTC IP leak protection, no speculative connections or link prefetching.
@@ -34,6 +38,8 @@ release (see `upstream.env`).
   above the page. Collapsing the sidebar returns the toolbar to the top.
 - The address bar opens as a centred command palette. Ctrl+E opens a second palette for actions
   and open tabs.
+- Workspaces: separate sets of tabs, switched from the bar above the shield panel. Pinned tabs
+  show in every workspace.
 - Split view shows two pages side by side.
 - A welcome page (`about:frayz`) opens once on a new profile.
 - Each tab shows how many requests it blocked, and a panel under the tabs shows the count for
@@ -44,7 +50,8 @@ release (see `upstream.env`).
 **Performance**
 - Tab sleeping: background tabs unused for 20 minutes are unloaded and restore on click
   (`frayz.tabsleep.minutes`, `frayz.tabsleep.enabled`). Pinned tabs and tabs playing audio,
-  in a call or in picture-in-picture are never put to sleep.
+  in a call or in picture-in-picture are never put to sleep. Optionally, tabs unused for a set
+  number of days are closed (`frayz.tabarchive.days`, off by default).
 - Fewer content processes, lazy session restore, and no telemetry or experiment services
   running in the background.
 - Blocking ads and trackers before they load also saves memory and CPU on most pages.
@@ -97,7 +104,7 @@ configure step also passes when cross-compiling from Linux (needs `msitools` and
 ### Releases and updates
 
 ```sh
-FRAYZ_UPDATE_KEY=/path/to/primary.key scripts/release.sh 1.2.0-beta
+FRAYZ_UPDATE_KEY=/path/to/primary.key scripts/release.sh 1.5.0-beta
 ```
 
 This writes the tar.xz, .deb, .rpm, .AppImage and the signed update file to `dist/`, and the
@@ -120,7 +127,7 @@ updated by installing the newer package.
 | `src/` | New files, copied over the Firefox tree |
 | `src/browser/app/profile/frayz.js` | Default settings |
 | `src/browser/themes/shared/frayz/` | Interface theme |
-| `src/browser/components/frayz/` | Shields, cosmetic filtering, tab sleeping, command palette, welcome page |
+| `src/browser/components/frayz/` | Shields, dashboard, cosmetic filtering, workspaces, tab sleeping, command palette, welcome page |
 | `src/browser/branding/frayz/` | Name, icons, installer art (`scripts/gen-branding.py`) |
 | `src/toolkit/mozapps/update/updater/` | Update signing certificates |
 | `scripts/` | Fetch, apply, build, run, package, release |
@@ -137,7 +144,9 @@ one patch per file, so they stay easy to rebase onto new Firefox releases.
 
 Frayz's own code is under the Mozilla Public License 2.0, like Firefox. Filter lists are
 downloaded at build time and keep their own licenses (EasyList/EasyPrivacy: GPLv3 or CC BY-SA 3.0;
-Peter Lowe's list: McRae GPL). Frayz is not affiliated with or endorsed by Mozilla.
+Peter Lowe's list: McRae GPL). The Mozilla Public License does not cover Mozilla's trademarks, so
+the build replaces the Firefox and Mozilla logos, mascots, product artwork and bundled new-tab
+wallpapers in the source tree with blanks (`scripts/scrub-assets.txt`). Frayz is not affiliated with or endorsed by Mozilla.
 
 Firefox and Mozilla are trademarks of the Mozilla Foundation. Frayz uses them only to say what it
 is built on. Firefox-branded features are renamed or switched off (Firefox View, Labs, Suggest,

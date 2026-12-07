@@ -7,6 +7,7 @@ enter_tree
 rm -f "$FRAYZ_ROOT"/patches/*.patch
 git diff HEAD --name-only | while read -r f; do
   [ -e "$FRAYZ_ROOT/src/$f" ] && continue
+  grep -qxF "$f" "$FRAYZ_ROOT/scripts/scrub-assets.txt" && continue
   git diff HEAD --no-color -- "$f" > "$FRAYZ_ROOT/patches/$(echo "$f" | tr '/' '-').patch"
 done
 echo "Exported $(ls "$FRAYZ_ROOT"/patches/*.patch 2>/dev/null | wc -l) patches"
@@ -17,6 +18,7 @@ unsaved="$(
     git ls-files --others --exclude-standard -- ':!obj-frayz' ':!mozconfig' \
       ':!browser/components/frayz/shields/lists'
   } | while read -r f; do
+    grep -qxF "$f" "$FRAYZ_ROOT/scripts/scrub-assets.txt" && continue
     [ -e "$FRAYZ_ROOT/src/$f" ] || git ls-files --error-unmatch -- "$f" >/dev/null 2>&1 || echo "$f"
     [ ! -e "$FRAYZ_ROOT/src/$f" ] || cmp -s "$f" "$FRAYZ_ROOT/src/$f" || echo "$f"
   done

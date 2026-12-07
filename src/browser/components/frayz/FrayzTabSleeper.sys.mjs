@@ -24,6 +24,13 @@ XPCOMUtils.defineLazyPreferenceGetter(
   20
 );
 
+XPCOMUtils.defineLazyPreferenceGetter(
+  lazy,
+  "archiveDays",
+  "frayz.tabarchive.days",
+  0
+);
+
 const CHECK_INTERVAL_MS = 60 * 1000;
 
 /**
@@ -75,8 +82,24 @@ export const FrayzTabSleeper = {
     return now - tab.lastAccessed >= lazy.minutes * 60 * 1000;
   },
 
+  canArchive(tab, now = Date.now()) {
+    return (
+      lazy.archiveDays > 0 &&
+      !tab.selected &&
+      !tab.multiselected &&
+      !tab.pinned &&
+      !tab.soundPlaying &&
+      !tab.pictureinpicture &&
+      !tab.closing &&
+      !tab.group &&
+      !tab.splitview &&
+      now - tab.lastAccessed >= lazy.archiveDays * 86400 * 1000
+    );
+  },
+
   sweep() {
-    if (!lazy.enabled || lazy.minutes <= 0) {
+    let sleep = lazy.enabled && lazy.minutes > 0;
+    if (!sleep && lazy.archiveDays <= 0) {
       return 0;
     }
     let slept = 0;
@@ -86,8 +109,15 @@ export const FrayzTabSleeper = {
       if (!gBrowser) {
         continue;
       }
-      for (let tab of gBrowser.tabs) {
-        if (this.canSleep(tab, now) && gBrowser.discardBrowser(tab)) {
+      for (let tab of Array.from(gBrowser.tabs)) {
+        if (this.canArchive(tab, now)) {
+          // The tab stays in History > Recently closed tabs.
+          gBrowser.removeTab(tab, { animate: false });
+        } else if (
+          sleep &&
+          this.canSleep(tab, now) &&
+          gBrowser.discardBrowser(tab)
+        ) {
           slept++;
         }
       }

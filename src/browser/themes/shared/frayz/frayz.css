@@ -888,3 +888,130 @@ menu,
     animation: none;
   }
 }
+
+/* ---------- Workspaces ---------- */
+#frayz-workspaces {
+  display: none;
+}
+:root:not([lwtheme]) sidebar-main[expanded] #frayz-workspaces {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin: 8px 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  button {
+    appearance: none;
+    flex: 0 1 auto;
+    min-width: 28px;
+    max-width: 96px;
+    padding: 5px 9px;
+    border: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--frayz-fg-muted);
+    background: transparent;
+    font:
+      italic 700 10.5px/1.2 system-ui,
+      sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    transition:
+      background-color var(--frayz-fast) ease-out,
+      color var(--frayz-fast) ease-out;
+
+    &:hover {
+      color: var(--frayz-fg);
+      background: var(--frayz-hover);
+    }
+    &[active] {
+      color: var(--frayz-bg);
+      background: var(--frayz-fg);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -3px;
+    }
+  }
+  .frayz-workspace-add {
+    flex: none;
+    margin-inline-start: auto;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1;
+  }
+}
+#frayz-shield .frayz-shield-details {
+  color: var(--frayz-fg);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--frayz-fg);
+  clip-path: none;
+}
+
+/* ---------- Menus, panels and dialogs in black and white ---------- */
+:root:not([lwtheme]) {
+  --arrowpanel-background: var(--frayz-surface-raised) !important;
+  --arrowpanel-color: var(--frayz-fg) !important;
+  --arrowpanel-border-color: var(--frayz-line) !important;
+  --arrowpanel-border-radius: 12px !important;
+  --panel-item-hover-bgcolor: var(--frayz-hover) !important;
+  --panel-item-active-bgcolor: var(--frayz-active) !important;
+  --panel-separator-color: var(--frayz-line) !important;
+  --focus-outline-color: var(--frayz-fg) !important;
+  --color-accent-primary: var(--frayz-fg) !important;
+  --color-accent-primary-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg)) !important;
+  --color-accent-primary-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg)) !important;
+  --button-background-color-primary: var(--frayz-fg) !important;
+  --button-background-color-primary-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg)) !important;
+  --button-background-color-primary-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg)) !important;
+  --button-text-color-primary: var(--frayz-bg) !important;
+  --button-text-color-primary-hover: var(--frayz-bg) !important;
+  --button-text-color-primary-active: var(--frayz-bg) !important;
+  --link-color: var(--frayz-fg) !important;
+  --link-color-hover: var(--frayz-fg) !important;
+  --link-color-active: var(--frayz-fg-muted) !important;
+  --link-color-visited: var(--frayz-fg) !important;
+  --attention-dot-color: var(--frayz-fg) !important;
+
+  menupopup {
+    --panel-background: var(--frayz-surface-raised);
+    --panel-color: var(--frayz-fg);
+    --panel-border-color: var(--frayz-line);
+    --panel-border-radius: 10px;
+    --panel-padding: 5px;
+    --menuitem-hover-background-color: var(--frayz-hover);
+    --menu-background-color: var(--frayz-surface-raised);
+    --menu-color: var(--frayz-fg);
+    --menu-border-color: var(--frayz-line);
+  }
+  menupopup > :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--frayz-hover) !important;
+    color: var(--frayz-fg) !important;
+  }
+  menupopup > menuseparator::before {
+    border-color: var(--frayz-line) !important;
+  }
+  .dialogBox,
+  window[dlgtype],
+  dialog {
+    --in-content-primary-button-background: var(--frayz-fg);
+    --in-content-primary-button-background-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg));
+    --in-content-primary-button-background-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg));
+    --in-content-primary-button-text-color: var(--frayz-bg);
+    --in-content-focus-outline-color: var(--frayz-fg);
+  }
+  .dialogBox {
+    border-radius: 12px !important;
+  }
+  .urlbarView-row[selected] > .urlbarView-row-inner,
+  .urlbarView-row > .urlbarView-row-inner[selected] {
+    background-color: var(--frayz-active) !important;
+    color: var(--frayz-fg) !important;
+  }
+  #urlbar-background {
+    outline-color: var(--frayz-fg) !important;
+  }
+}

@@ -10,4 +10,5 @@ MOZ_SRC_FILES += [
     "FrayzPalette.sys.mjs",
     "FrayzShields.sys.mjs",
     "FrayzTabSleeper.sys.mjs",
+    "FrayzWorkspaces.sys.mjs",
 ]

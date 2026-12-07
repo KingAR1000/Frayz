@@ -23,6 +23,10 @@
     chromeWindow.openPreferences();
   });
 
+  document.getElementById("shields").addEventListener("click", () => {
+    window.location.href = "about:shields";
+  });
+
   document.getElementById("start").addEventListener("click", () => {
     window.location.href = "about:home";
   });

@@ -23,7 +23,7 @@
 <main class="block legal">
   <p class="label">Privacy Policy</p>
   <h1>Privacy Policy</h1>
-  <p class="note">Last updated 6 December 2026. This covers the frayz.lol website and the Frayz browser. Frayz is made by AR; contact <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
+  <p class="note">Last updated 8 December 2026. This covers the frayz.lol website and the Frayz browser. Frayz is made by AR; contact <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
 
   <h2>In short</h2>
   <ul>
@@ -43,23 +43,23 @@
   <ul>
     <li><strong>Update check.</strong> The tar.xz build asks frayz.lol about once a day whether a newer version exists. The request names only the platform and update channel. Like any request to the site, it passes through Cloudflare, which sees your IP address. If there is an update, the file is downloaded from GitHub Releases. The .deb, .rpm and AppImage builds do not check for updates.</li>
     <li><strong>Help links.</strong> "Help" and "Learn more" links in the browser open a page on frayz.lol, which forwards to the matching guide on support.mozilla.org for features inherited from Firefox.</li>
+    <li><strong>Filter list updates.</strong> Every few days the browser downloads fresh copies of its filter lists from their publishers: easylist.to (EasyList and EasyPrivacy) and pgl.yoyo.org (Peter Lowe's list), plus the address of any list you add yourself. These servers see your IP address and that a list was requested, nothing about your browsing.</li>
   </ul>
-  <p>Blocking is done on your device. The filter lists (EasyList, EasyPrivacy and Peter Lowe's list) are shipped inside the browser, and the blocked counts never leave it.</p>
+  <p>Blocking is done on your device. The blocked counts and the statistics on the Shields dashboard are stored in your profile and never leave it.</p>
 
   <h2>The browser: what is switched off</h2>
-  <p>Telemetry and usage reporting, studies and experiments, automatic crash-report upload, sponsored shortcuts and stories, Mozilla accounts and Sync, and the AI chatbot features of Firefox are disabled in Frayz.</p>
+  <p>Telemetry and usage reporting, studies and experiments, automatic crash-report upload, sponsored shortcuts and stories, Mozilla accounts and Sync, and the AI chatbot features of Firefox are disabled in Frayz. Search suggestions, Firefox's region lookup, its connectivity and Wi-Fi sign-in page checks, and checking downloaded files with Google are also off by default.</p>
 
   <h2>The browser: connections inherited from Firefox</h2>
   <p>Frayz is built on Firefox and keeps the following Firefox features at their defaults. They talk to the named third party directly, not to us, and each is governed by that party's privacy policy. Most can be changed in Settings.</p>
   <ul>
-    <li><strong>Search.</strong> What you type in the address bar or search box is sent to your search engine (Google by default) when you search, and as you type if search suggestions are on.</li>
-    <li><strong>Phishing and malware protection.</strong> Google Safe Browsing lists are downloaded regularly, and some downloaded files are checked with Google.</li>
+    <li><strong>Search.</strong> What you type in the address bar or search box is sent to your search engine (Google by default) when you search. Search suggestions, which send what you type as you type it, are off unless you turn them on.</li>
+    <li><strong>Phishing and malware protection.</strong> Lists of known dangerous sites are downloaded regularly from Google Safe Browsing and checked on your device. If a page matches, the browser asks Google to confirm using a partial hash, not the address. You can turn this off on the Shields dashboard.</li>
     <li><strong>Security data from Mozilla.</strong> Certificate revocations, the add-on blocklist and similar data are fetched from Mozilla's settings service.</li>
     <li><strong>Extensions.</strong> Installing extensions and checking them for updates contacts addons.mozilla.org.</li>
     <li><strong>Media components.</strong> Video codec components (OpenH264, Widevine) are fetched and updated through Mozilla's servers.</li>
-    <li><strong>Network checks.</strong> Firefox's captive-portal and connectivity check contacts a Mozilla address to detect Wi-Fi sign-in pages, and a region lookup may contact Mozilla's location service.</li>
     <li><strong>Certificates.</strong> The browser may ask a site's certificate authority whether its certificate is still valid (OCSP).</li>
-    <li><strong>Notifications and location.</strong> If you allow a site to send notifications, they are delivered through Mozilla's push service. If you allow a site to see your location, nearby network information may be sent to Google's location service.</li>
+    <li><strong>Notifications and location.</strong> If you allow a site to send notifications, they are delivered through Mozilla's push service. If you allow a site to see your location, nearby network information is sent to the BeaconDB location service (beacondb.net).</li>
   </ul>
   <p>Websites you visit, and extensions you install, receive data according to their own policies.</p>
 
@@ -72,7 +72,7 @@
 <footer class="foot">
   <a class="brand" href="/" aria-label="Frayz home"><svg class="mark" viewBox="180 240 720 640" aria-hidden="true"><path d="M857 273C844 278 839 280 819 287C803 292 766 299 739 302C720 304 717 304 702 306C694 306 684 307 679 307C675 307 666 308 660 308C654 308 644 308 639 309C633 309 618 309 605 310C536 311 532 311 515 313C507 313 494 315 488 316C479 318 469 320 461 322C456 323 451 324 448 325C439 327 423 333 412 338C411 338 408 339 406 340C349 364 293 417 261 475C251 493 243 511 239 521C238 524 236 528 235 532C233 537 231 542 231 544C228 549 223 566 223 570C222 573 221 576 221 577C220 579 220 582 219 584C219 586 218 590 218 593C216 600 213 614 212 620C212 623 211 627 211 630C209 642 208 653 210 654C211 654 212 652 218 638C229 613 252 580 272 559C288 544 311 525 327 516C351 502 361 498 385 490C413 481 440 475 465 473C471 472 480 472 485 471C497 470 508 470 537 469C593 468 617 466 643 462C646 461 651 460 653 460C670 457 695 448 715 439C773 410 823 357 857 288C865 270 865 269 857 273Z M730 515C717 518 699 522 687 523C682 524 674 524 668 525C661 526 651 527 644 527C637 528 631 528 630 528C624 529 592 530 551 531C509 533 485 534 467 538C464 539 460 539 458 540C437 543 407 554 382 566C372 571 369 574 348 588C326 603 299 633 282 659C273 673 260 696 256 708C255 709 253 712 253 715C248 726 245 734 241 746C240 750 238 755 238 757C231 778 225 805 223 822C223 826 222 832 221 836C218 855 220 856 228 840C253 790 284 755 328 725C347 713 354 708 376 700C407 687 441 680 480 678C534 674 553 671 583 661C608 653 626 644 649 627C684 601 713 566 734 525C740 513 740 512 730 515Z"/></svg><svg class="word" viewBox="0 0 188 44" role="img" aria-label="Frayz"><path fill-rule="evenodd" d="M8.8 0.0 L37.0 0.0 L35.3 8.4 L15.5 8.4 L13.6 18.0 L29.0 18.0 L27.3 26.4 L11.9 26.4 L8.4 44.0 L0.0 44.0Z M43.6 0.0 L66.4 0.0 L72.9 7.5 L70.6 18.9 L62.0 26.4 L61.6 26.4 L67.3 44.0 L57.2 44.0 L51.9 26.4 L46.6 26.4 L43.1 44.0 L34.8 44.0Z M50.2 8.4 L48.2 18.5 L59.7 18.5 L62.8 15.8 L63.9 10.6 L61.7 8.4Z M94.2 0.0 L103.0 0.0 L108.7 44.0 L99.4 44.0 L98.3 34.3 L85.1 34.3 L80.1 44.0 L70.8 44.0Z M95.9 13.2 L89.3 26.4 L97.2 26.4Z M118.4 0.0 L128.0 0.0 L132.8 15.8 L143.9 0.0 L153.6 0.0 L135.0 25.5 L131.3 44.0 L123.0 44.0 L126.7 25.5Z M158.4 0.0 L188.3 0.0 L186.6 8.4 L162.3 35.6 L181.2 35.6 L179.5 44.0 L149.6 44.0 L151.3 35.6 L175.6 8.4 L156.7 8.4Z"/></svg></a>
   <p>Made by <a href="https://kingar1000.xyz">AR</a>. Frayz is open source under the <a href="https://github.com/KingAR1000/Frayz/blob/main/LICENSE">Mozilla Public License 2.0</a>. It is built on Firefox and is not affiliated with or endorsed by Mozilla.</p>
-  <nav aria-label="Footer"><a href="https://github.com/KingAR1000/Frayz">GitHub</a><a href="https://github.com/KingAR1000/Frayz/issues">Report a bug</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:support@frayz.lol">support@frayz.lol</a></nav>
+  <nav aria-label="Footer"><a href="/changelog/">Changelog</a><a href="https://github.com/KingAR1000/Frayz">GitHub</a><a href="https://github.com/KingAR1000/Frayz/issues">Report a bug</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:support@frayz.lol">support@frayz.lol</a></nav>
 </footer>
 </body>
 </html>

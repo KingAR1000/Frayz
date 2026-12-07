@@ -12,6 +12,13 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const HIDE = "{display:none!important}";
+const STYLE = /^(.+):style\(([^{}]+)\)$/;
+const UNSAFE_STYLE = /url\(|image-set\(|@|\\|expression|-moz-binding/i;
+
+// A rule is either a selector to hide or "selector{declarations}".
+function toCSS(rule) {
+  return rule.endsWith("}") ? rule : rule + HIDE;
+}
 
 // Selectors that need a script to evaluate, which plain CSS cannot express.
 const PROCEDURAL =
@@ -64,7 +71,13 @@ export const FrayzCosmetics = {
           continue;
         }
         let [, domains, isException, selector] = match;
-        if (PROCEDURAL.test(selector)) {
+        let style = STYLE.exec(selector);
+        if (style) {
+          if (PROCEDURAL.test(style[1]) || UNSAFE_STYLE.test(style[2])) {
+            continue;
+          }
+          selector = `${style[1]}{${style[2]}}`;
+        } else if (PROCEDURAL.test(selector)) {
           continue;
         }
         if (!domains) {
@@ -111,7 +124,7 @@ export const FrayzCosmetics = {
     this._generic = generic;
     Services.ppmm.sharedData.set(
       GENERIC_SHARED_KEY,
-      Array.from(generic, selector => selector + HIDE).join("\n")
+      Array.from(generic, toCSS).join("\n")
     );
     Services.ppmm.sharedData.flush();
     this.register();
@@ -130,7 +143,11 @@ export const FrayzCosmetics = {
       child: {
         esModuleURI:
           "moz-src:///browser/components/frayz/FrayzCosmeticsChild.sys.mjs",
-        events: { DOMDocElementInserted: {} },
+        events: {
+          DOMDocElementInserted: {},
+          DOMContentLoaded: {},
+          load: { capture: true },
+        },
       },
       matches: ["http://*/*", "https://*/*"],
       allFrames: true,
@@ -153,7 +170,7 @@ export const FrayzCosmetics = {
     for (let suffix of suffixes) {
       for (let selector of this._sites.get(suffix) ?? []) {
         if (!excluded.has(selector)) {
-          selectors.push(selector + HIDE);
+          selectors.push(toCSS(selector));
         }
       }
     }
@@ -161,7 +178,7 @@ export const FrayzCosmetics = {
     if (!generic) {
       for (let selector of this._generic) {
         if (!excluded.has(selector)) {
-          selectors.push(selector + HIDE);
+          selectors.push(toCSS(selector));
         }
       }
     }

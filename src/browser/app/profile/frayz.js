@@ -190,3 +190,32 @@ pref("signon.firefoxRelay.learn_more_url", "https://frayz.lol/help/%VERSION%/%OS
 pref("toolkit.datacollection.infoURL", "https://frayz.lol/#faq");
 pref("browser.lna.warning.infoURL", "https://frayz.lol/help/kb/control-personal-device-local-network-permissions-firefox");
 pref("frayz.shields.cosmetic", true);
+
+// --- Fewer background connections to Google and Mozilla -----------------------
+pref("browser.search.suggest.enabled", false);
+pref("browser.urlbar.suggest.searches", false);
+pref("browser.urlbar.merino.endpointURL", "");
+pref("browser.region.update.enabled", false);
+pref("browser.region.network.url", "");
+pref("network.connectivity-service.enabled", false);
+pref("network.captive-portal-service.enabled", false);
+pref("captivedetect.canonicalURL", "");
+pref("geo.provider.network.url", "https://api.beacondb.net/v1/geolocate");
+pref("browser.safebrowsing.downloads.remote.enabled", false);
+pref("extensions.getAddons.cache.enabled", false);
+pref("extensions.systemAddon.update.enabled", false);
+pref("extensions.systemAddon.update.url", "");
+pref("browser.uitour.enabled", false);
+pref("browser.topsites.contile.enabled", false);
+pref("browser.newtabpage.activity-stream.unifiedAds.tiles.enabled", false);
+pref("browser.newtabpage.activity-stream.unifiedAds.spocs.enabled", false);
+pref("browser.newtabpage.activity-stream.feeds.discoverystreamfeed", false);
+pref("browser.newtabpage.activity-stream.discoverystream.enabled", false);
+pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", false);
+pref("browser.newtabpage.activity-stream.newtabWallpapers.v2.enabled", false);
+pref("nimbus.rollouts.enabled", false);
+pref("datareporting.policy.firstRunURL", "");
+
+pref("frayz.tabarchive.days", 0);
+pref("frayz.workspaces", "[]");
+pref("frayz.shields.customLists", "[]");

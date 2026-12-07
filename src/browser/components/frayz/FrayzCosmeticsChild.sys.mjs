@@ -29,11 +29,21 @@ function getGenericSheet() {
   return genericSheet;
 }
 
+const AD_NAME =
+  /(?:^|[-_ ])(?:ad|ads|advert|adverts|advertisement|adslot|adunit|dfp|gpt)(?:[-_ ]|$)/i;
+const SWEEP_DELAYS_MS = [0, 1500, 5000];
+
 /**
- *
+ * Hides the boxes that blocked ads leave behind.
  */
 export class FrayzCosmeticsChild extends JSWindowActorChild {
-  async handleEvent() {
+  async handleEvent(event) {
+    if (event.type != "DOMDocElementInserted") {
+      if (event.target == this.document) {
+        this.scheduleSweeps();
+      }
+      return;
+    }
     let win = this.contentWindow;
     let host = this.document?.location?.hostname;
     if (!win || !host) {
@@ -43,6 +53,7 @@ export class FrayzCosmeticsChild extends JSWindowActorChild {
     if (!rules || win.closed) {
       return;
     }
+    this._active = true;
     let utils = win.windowUtils;
     let generic = rules.generic && getGenericSheet();
     if (generic) {
@@ -51,5 +62,90 @@ export class FrayzCosmeticsChild extends JSWindowActorChild {
     if (rules.css) {
       utils.addSheet(sheetFor(rules.css), Ci.nsIDOMWindowUtils.AGENT_SHEET);
     }
+    if (this.document?.readyState != "loading") {
+      this.scheduleSweeps();
+    }
+  }
+
+  scheduleSweeps() {
+    let win = this.contentWindow;
+    if (!this._active || !win) {
+      return;
+    }
+    for (let delay of SWEEP_DELAYS_MS) {
+      win.setTimeout(() => {
+        try {
+          this.sweep();
+        } catch (e) {}
+      }, delay);
+    }
+  }
+
+  // Collapses containers named like ad slots that ended up with nothing in
+  // them, which sites often reserve space for.
+  sweep() {
+    let doc = this.document;
+    let win = this.contentWindow;
+    if (!doc?.body || !win) {
+      return;
+    }
+    let candidates = doc.body.querySelectorAll(
+      "div[class*='ad' i], div[id*='ad' i], aside[class*='ad' i], ins.adsbygoogle, div[class*='dfp' i], div[id*='gpt' i]"
+    );
+    let checked = 0;
+    for (let el of candidates) {
+      if (++checked > 400) {
+        break;
+      }
+      if (
+        !AD_NAME.test(el.className?.baseVal ?? el.className) &&
+        !AD_NAME.test(el.id) &&
+        el.localName != "ins"
+      ) {
+        continue;
+      }
+      let hidden = win.getComputedStyle(el).display == "none";
+      if (!hidden) {
+        let rect = el.getBoundingClientRect();
+        if (rect.height < 40 || rect.width < 40 || !this.isEmpty(el, 40)) {
+          continue;
+        }
+        el.style.setProperty("display", "none", "important");
+      }
+      // Wrappers that only reserved space for the slot.
+      let parent = el.parentElement;
+      for (let depth = 0; parent && depth < 4; depth++) {
+        if (
+          parent == doc.body ||
+          parent.localName == "main" ||
+          parent.localName == "article" ||
+          parent.getBoundingClientRect().height < 40 ||
+          !this.isEmpty(parent, 0)
+        ) {
+          break;
+        }
+        parent.style.setProperty("display", "none", "important");
+        parent = parent.parentElement;
+      }
+    }
+  }
+
+  isEmpty(el, maxText) {
+    let text = el.textContent.trim();
+    if (
+      text.length > maxText &&
+      !/^(advertisement|ad|sponsored)$/i.test(text)
+    ) {
+      return false;
+    }
+    for (let media of el.querySelectorAll(
+      "img, video, canvas, svg, iframe, object, embed, input, button, a[href]"
+    )) {
+      let box = media.getBoundingClientRect();
+      if (box.width > 8 && box.height > 8) {
+        return false;
+      }
+    }
+    return true;
   }
 }

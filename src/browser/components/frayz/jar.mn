@@ -12,3 +12,6 @@ browser.jar:
     content/browser/frayz/welcome.html              (content/welcome.html)
     content/browser/frayz/welcome.css               (content/welcome.css)
     content/browser/frayz/welcome.js                (content/welcome.js)
+    content/browser/frayz/shields.html              (content/shields.html)
+    content/browser/frayz/shields.css               (content/shields.css)
+    content/browser/frayz/shields.js                (content/shields.js)

@@ -30,6 +30,18 @@ const COMMANDS = [
     "Show or hide sidebar",
     win => win.SidebarController.handleToolbarButtonClick(),
   ],
+  [
+    "Auto-hide sidebar: turn on or off",
+    () => {
+      let on =
+        Services.prefs.getStringPref("sidebar.visibility", "") ==
+        "expand-on-hover";
+      Services.prefs.setStringPref(
+        "sidebar.visibility",
+        on ? "always-show" : "expand-on-hover"
+      );
+    },
+  ],
   ["Reload page", "Browser:Reload", "Ctrl+R"],
   ["Find in page", "cmd_find", "Ctrl+F"],
   ["Print page", "cmd_print", "Ctrl+P"],
@@ -77,6 +89,29 @@ const COMMANDS = [
         "resource:///modules/MigrationUtils.sys.mjs"
       ).MigrationUtils.showMigrationWizard(win, {}),
   ],
+  ["Shields dashboard", win => win.switchToTabHavingURI("about:shields", true)],
+  [
+    "New workspace",
+    win =>
+      ChromeUtils.importESModule(
+        "moz-src:///browser/components/frayz/FrayzWorkspaces.sys.mjs"
+      ).FrayzWorkspaces.create(win),
+  ],
+  [
+    "Next workspace",
+    win =>
+      ChromeUtils.importESModule(
+        "moz-src:///browser/components/frayz/FrayzWorkspaces.sys.mjs"
+      ).FrayzWorkspaces.cycle(win, 1),
+  ],
+  [
+    "Previous workspace",
+    win =>
+      ChromeUtils.importESModule(
+        "moz-src:///browser/components/frayz/FrayzWorkspaces.sys.mjs"
+      ).FrayzWorkspaces.cycle(win, -1),
+  ],
+  ["Picture-in-Picture", "View:PictureInPicture", "Ctrl+Shift+]"],
   ["Welcome to Frayz", win => win.openTrustedLinkIn("about:frayz", "tab")],
   ["View page source", "View:PageSource", "Ctrl+U"],
   ["Quit Frayz", "cmd_quitApplication", "Ctrl+Q"],
@@ -183,7 +218,7 @@ export const FrayzPalette = {
         }
       }
       if (words.length) {
-        for (let tab of win.gBrowser.tabs.filter(t => !t.hidden)) {
+        for (let tab of win.gBrowser.tabs) {
           let url = tab.linkedBrowser.currentURI.displaySpec;
           if (
             tab != win.gBrowser.selectedTab &&
