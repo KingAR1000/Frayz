@@ -92,6 +92,7 @@ export class FrayzCosmeticsChild extends JSWindowActorChild {
     let candidates = doc.body.querySelectorAll(
       "div[class*='ad' i], div[id*='ad' i], aside[class*='ad' i], ins.adsbygoogle, div[class*='dfp' i], div[id*='gpt' i]"
     );
+    this.restoreFilled();
     let checked = 0;
     for (let el of candidates) {
       if (++checked > 400) {
@@ -110,7 +111,7 @@ export class FrayzCosmeticsChild extends JSWindowActorChild {
         if (rect.height < 40 || rect.width < 40 || !this.isEmpty(el, 40)) {
           continue;
         }
-        el.style.setProperty("display", "none", "important");
+        this.hide(el);
       }
       // Wrappers that only reserved space for the slot.
       let parent = el.parentElement;
@@ -124,8 +125,50 @@ export class FrayzCosmeticsChild extends JSWindowActorChild {
         ) {
           break;
         }
-        parent.style.setProperty("display", "none", "important");
+        this.hide(parent);
         parent = parent.parentElement;
+      }
+    }
+  }
+
+  signature(el) {
+    return `${el.getElementsByTagName("*").length}:${el.textContent.length}`;
+  }
+
+  hide(el) {
+    this._hidden ??= new Map();
+    this._hidden.set(el, this.signature(el));
+    el.style.setProperty("display", "none", "important");
+    if (!this._observer) {
+      let win = this.contentWindow;
+      let pending = false;
+      this._observer = new win.MutationObserver(() => {
+        if (pending) {
+          return;
+        }
+        pending = true;
+        win.setTimeout(() => {
+          pending = false;
+          try {
+            this.restoreFilled();
+          } catch (e) {}
+        }, 500);
+      });
+      this._observer.observe(this.document.body, {
+        childList: true,
+        subtree: true,
+      });
+    }
+  }
+
+  // Shows a collapsed slot again once the page puts something into it.
+  restoreFilled() {
+    for (let [el, signature] of this._hidden ?? []) {
+      if (!el.isConnected) {
+        this._hidden.delete(el);
+      } else if (this.signature(el) != signature) {
+        this._hidden.delete(el);
+        el.style.removeProperty("display");
       }
     }
   }
