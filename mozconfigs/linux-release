@@ -1,4 +1,4 @@
 . "$FRAYZ_ROOT/mozconfigs/linux"
 
-ac_add_options --enable-lto=cross,thin
+ac_add_options --enable-lto=thin
 export MOZ_OPTIMIZE_FLAGS="-O3"

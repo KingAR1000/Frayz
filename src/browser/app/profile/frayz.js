@@ -131,6 +131,20 @@ pref("browser.sessionstore.restore_on_demand", true);
 pref("browser.sessionstore.restore_tabs_lazily", true);
 pref("image.mem.surfacecache.discard_factor", 2);
 pref("media.memory_cache_max_size", 32768);
+
+// --- Responsiveness -----------------------------------------------------------
+pref("nglayout.initialpaint.delay", 0);
+pref("nglayout.initialpaint.delay_in_oopif", 0);
+pref("gfx.canvas.accelerated.cache-size", 512);
+pref("gfx.content.skia-font-cache-size", 32);
+pref("image.mem.decode_bytes_at_a_time", 65536);
+pref("network.dnsCacheEntries", 2000);
+pref("network.dnsCacheExpiration", 3600);
+pref("network.ssl_tokens_cache_capacity", 10240);
+pref("network.http.max-persistent-connections-per-server", 10);
+pref("network.http.pacing.requests.enabled", false);
+pref("browser.cache.disk.metadata_memory_limit", 16384);
+pref("browser.cache.jsbc_compression_level", 3);
 pref("accessibility.force_disabled", 0);
 pref("frayz.tabsleep.enabled", true);
 pref("frayz.tabsleep.minutes", 20);
