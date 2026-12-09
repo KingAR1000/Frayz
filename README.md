@@ -63,25 +63,12 @@ Frayz on Windows (GitHub-hosted runner):
   (`frayz.tabsleep.minutes`, `frayz.tabsleep.enabled`). Pinned tabs and tabs playing audio,
   in a call or in picture-in-picture are never put to sleep. Optionally, tabs unused for a set
   number of days are closed (`frayz.tabarchive.days`, off by default).
+- Release builds use link-time and profile-guided optimisation.
 - Fewer content processes, lazy session restore, and no telemetry or experiment services
   running in the background.
 - Blocking ads and trackers before they load also saves memory and CPU on most pages.
 
 The engine itself is Firefox's Gecko, which is already written in C++ and Rust.
-
-Measured on Linux x86-64 against stock Firefox of the same version (153.8.0esr), fresh profiles,
-the same six sites (The Verge, CNN, Speedtest, IMDb, Wikipedia, YouTube) opened at once, read
-after 60 seconds, two runs each:
-
-| | Memory (PSS) | Processes | CPU time |
-| --- | --- | --- | --- |
-| Firefox 153.8.0esr | 2.9 GB | 62 | 51-56 s |
-| Frayz | 1.6 GB | 16 | 22 s |
-| Frayz after background tabs sleep | 0.7 GB | 10 | |
-
-Most of the difference comes from ads and trackers never loading. This table was measured on
-an earlier Frayz build and has not been repeated for 1.6.1. No comparison against Brave or other
-browsers has been made.
 
 Known limits: cosmetic filtering skips procedural filters (`:has-text` and similar), and the
 interface text added by Frayz is English only.
