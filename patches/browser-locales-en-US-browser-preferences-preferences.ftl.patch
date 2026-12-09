@@ -1,0 +1,18 @@
+diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
+index a890aeb558..5ba54d83e7 100644
+--- a/browser/locales/en-US/browser/preferences/preferences.ftl
++++ b/browser/locales/en-US/browser/preferences/preferences.ftl
+@@ -1261,10 +1261,10 @@ containers-remove-button2 =
+ ## Account and sync
+ 
+ account-sync-section =
+-    .heading = Account and sync
++    .heading = Import and backup
+ 
+-pane-account-sync-title2 = Account and sync
+-    .title = Account and sync
++pane-account-sync-title2 = Import and backup
++    .title = Import and backup
+ 
+ sync-group-label =
+     .label = Sync

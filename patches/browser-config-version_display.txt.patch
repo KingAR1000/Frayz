@@ -1,0 +1,7 @@
+diff --git a/browser/config/version_display.txt b/browser/config/version_display.txt
+index 70362e8463..9c6d6293b1 100644
+--- a/browser/config/version_display.txt
++++ b/browser/config/version_display.txt
+@@ -1 +1 @@
+-153.8.0esr
++1.6.1

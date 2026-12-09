@@ -1,0 +1,42 @@
+name: Windows PGO training
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release holding the instrumented zip and pgo-corpus.tar.gz
+        required: true
+  push:
+    branches: ["devin/**"]
+    paths: [".github/windows-pgo-tag"]
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch instrumented build and corpus
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag) { $tag = (Get-Content .github/windows-pgo-tag).Trim() }
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern "*.zip" --pattern "pgo-corpus.tar.gz" --dir dl
+          Expand-Archive (Get-ChildItem dl\*.zip)[0].FullName -DestinationPath C:\pgo
+          New-Item -ItemType Directory C:\corpus | Out-Null
+          tar -xzf dl\pgo-corpus.tar.gz -C C:\corpus
+          pip install marionette_driver
+      - name: Train
+        shell: pwsh
+        run: python scripts/ci/pgo-train.py C:\pgo\frayz\frayz.exe C:\corpus C:\profraw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-profraw
+          path: C:\profraw
+          compression-level: 9

@@ -1,0 +1,34 @@
+diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
+index 5009406c82..424bf003d1 100644
+--- a/browser/components/customizableui/CustomizableUI.sys.mjs
++++ b/browser/components/customizableui/CustomizableUI.sys.mjs
+@@ -378,8 +378,13 @@ var CustomizableUIInternal = {
+         overflowable: true,
+         defaultPlacements: navbarPlacements,
+         verticalTabsDefaultPlacements: [
+-          "firefox-view-button",
+-          "alltabs-button",
++          "sidebar-button",
++          "back-button",
++          "forward-button",
++          "stop-reload-button",
++          "urlbar-container",
++          "downloads-button",
++          "unified-extensions-button",
+         ],
+         defaultCollapsed: false,
+       },
+@@ -7897,6 +7902,13 @@ class OverflowableToolbar {
+     }
+ 
+     let win = this.#target.documentGlobal;
++    if (win.getComputedStyle(this.#target).flexWrap == "wrap") {
++      return {
++        isOverflowing: false,
++        targetContentWidth: 0,
++        totalAvailWidth: Infinity,
++      };
++    }
+     let totalAvailWidth;
+     let targetWidth;
+     let targetChildrenWidth;

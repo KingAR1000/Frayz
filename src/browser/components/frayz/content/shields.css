@@ -1,0 +1,238 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+main {
+  padding-top: 6vh;
+}
+
+#total {
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.card {
+  margin-top: 10px;
+  padding: 20px 22px 22px;
+  background: var(--soft);
+  clip-path: var(--cut);
+
+  .grid > & {
+    margin-top: 0;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+}
+
+.note,
+small {
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.note {
+  margin: 8px 0;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  height: 150px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .bar {
+    width: 100%;
+    min-height: 2px;
+    background: var(--ink);
+    transition: height 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .count,
+  .label {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--dim);
+  }
+}
+
+.hosts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px;
+    font-size: 13px;
+    background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--ink) 12%, transparent) var(--share),
+        transparent var(--share)
+      )
+      no-repeat;
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+
+  h2 + & {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  > span {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+
+    &:checked {
+      background: var(--ink)
+        linear-gradient(135deg, transparent 45%, var(--paper) 45% 55%, transparent 55%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+  }
+}
+
+select,
+input[type="url"],
+textarea {
+  padding: 8px 10px;
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+}
+
+code {
+  padding: 1px 4px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+
+  input[type="url"] {
+    flex: 1;
+    min-width: 220px;
+  }
+}
+
+.lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+button.ghost {
+  padding: 8px 16px;
+
+  &.small {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

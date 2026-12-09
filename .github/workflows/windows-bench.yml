@@ -1,0 +1,43 @@
+name: Windows benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose installer is benchmarked
+        required: true
+  push:
+    branches: ["devin/**"]
+    paths: [".github/workflows/windows-bench.yml", "scripts/ci/bench.py"]
+permissions:
+  contents: write
+jobs:
+  bench:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browsers
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag) { $tag = (Get-Content .github/windows-smoke-tag).Trim() }
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern "*win64-setup.exe" --dir dl
+          $version = (Select-String -Path upstream.env -Pattern '^FIREFOX_VERSION="?([^"]+)"?').Matches[0].Groups[1].Value
+          Invoke-WebRequest "https://ftp.mozilla.org/pub/firefox/releases/$version/win64/en-US/Firefox%20Setup%20$version.exe" -OutFile dl\firefox.exe
+          Start-Process (Get-ChildItem dl\frayz*.exe)[0].FullName -ArgumentList "/S","/InstallDirectoryPath=C:\Frayz" -Wait
+          Start-Process dl\firefox.exe -ArgumentList "/S","/InstallDirectoryPath=C:\FirefoxESR" -Wait
+          Get-Item C:\Frayz\frayz.exe, C:\FirefoxESR\firefox.exe
+          pip install marionette_driver
+      - name: Benchmark
+        shell: pwsh
+        run: python scripts/ci/bench.py 5 frayz=C:\Frayz\frayz.exe firefox=C:\FirefoxESR\firefox.exe | Tee-Object bench.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-bench
+          path: bench.txt

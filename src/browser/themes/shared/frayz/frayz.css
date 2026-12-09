@@ -1,0 +1,1394 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Frayz interface: black and white, the page as a rounded card beside a
+ * column of tabs. Applies whenever no third-party theme is active. */
+
+:root {
+  --frayz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --frayz-fast: 120ms;
+  --frayz-medium: 220ms;
+  --frayz-radius: 10px;
+  --frayz-radius-small: 8px;
+  --frayz-gap: 8px;
+  --frayz-pill: 36px;
+  --frayz-bar: 40px;
+}
+
+:root:not([lwtheme]) {
+  --frayz-bg: light-dark(#ececec, #0c0c0c);
+  --frayz-fg: light-dark(#000000, #ffffff);
+  --frayz-fg-muted: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.56));
+  --frayz-surface: light-dark(#e2e2e2, #171717);
+  --frayz-surface-raised: light-dark(#ffffff, #1c1c1c);
+  --frayz-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
+  --frayz-active: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
+  --frayz-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+
+  --toolbox-background-color: var(--frayz-bg) !important;
+  --toolbox-background-color-inactive: var(--frayz-bg) !important;
+  --toolbox-text-color: var(--frayz-fg) !important;
+  --toolbox-text-color-inactive: var(--frayz-fg-muted) !important;
+  --toolbar-background-color: var(--frayz-bg) !important;
+  --toolbar-text-color: var(--frayz-fg) !important;
+  --toolbar-bgcolor: var(--frayz-bg) !important;
+  --toolbar-color: var(--frayz-fg) !important;
+  --sidebar-background-color: var(--frayz-bg) !important;
+  --sidebar-text-color: var(--frayz-fg) !important;
+  --sidebar-border-color: transparent !important;
+  --chrome-content-separator-color: var(--frayz-line) !important;
+  --tabs-navbar-separator-style: none !important;
+
+  --toolbarbutton-border-radius: var(--frayz-radius-small) !important;
+  --toolbarbutton-background-color-hover: var(--frayz-hover) !important;
+  --toolbarbutton-background-color-active: var(--frayz-active) !important;
+  --toolbarbutton-icon-fill: var(--frayz-fg) !important;
+  --toolbarbutton-icon-fill-attention: var(--frayz-fg) !important;
+
+  --tab-border-radius: 10px !important;
+  --tab-background-color-hover: var(--frayz-hover) !important;
+  --tab-background-color-selected: var(--frayz-active) !important;
+  --tab-selected-textcolor: var(--frayz-fg) !important;
+  --tab-selected-outline-color: transparent !important;
+  --tab-box-shadow: none !important;
+  --tab-loading-fill: var(--frayz-fg) !important;
+  --tab-attention-dot-color: var(--frayz-fg) !important;
+
+  --toolbar-field-background-color: var(--frayz-surface) !important;
+  --toolbar-field-color: var(--frayz-fg) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-background-color: var(--frayz-surface-raised) !important;
+  --toolbar-field-background-color-focus: var(--frayz-surface-raised) !important;
+  --toolbar-field-focus-color: var(--frayz-fg) !important;
+  --toolbar-field-text-color-focus: var(--frayz-fg) !important;
+  --toolbar-field-focus-border-color: var(--frayz-fg) !important;
+  --urlbar-border-radius: 10px !important;
+  --urlbarview-background-color-hover: var(--frayz-hover) !important;
+  --urlbarview-background-color-selected: var(--frayz-fg) !important;
+  --urlbarview-text-color-selected: var(--frayz-bg) !important;
+  --urlbar-box-background-color: var(--frayz-hover) !important;
+  --urlbar-box-background-color-focus: var(--frayz-hover) !important;
+  --urlbar-box-background-color-hover: var(--frayz-active) !important;
+
+  --arrowpanel-background: var(--frayz-surface-raised) !important;
+  --arrowpanel-color: var(--frayz-fg) !important;
+  --arrowpanel-border-color: var(--frayz-line) !important;
+  --arrowpanel-border-radius: var(--frayz-radius) !important;
+  --panel-background: var(--frayz-surface-raised) !important;
+  --panel-color: var(--frayz-fg) !important;
+  --panel-background-color: var(--frayz-surface-raised) !important;
+  --panel-text-color: var(--frayz-fg) !important;
+  --panel-border-color: var(--frayz-line) !important;
+  --panel-border-radius: var(--frayz-radius) !important;
+  --panel-separator-color: var(--frayz-line) !important;
+  --menu-background-color: var(--frayz-surface-raised) !important;
+  --menu-color: var(--frayz-fg) !important;
+  --menu-border-color: var(--frayz-line) !important;
+  --menuitem-hover-background-color: var(--frayz-hover) !important;
+
+  --color-accent-primary: var(--frayz-fg) !important;
+  --color-accent-primary-hover: light-dark(#222222, #e6e6e6) !important;
+  --color-accent-primary-active: light-dark(#333333, #cccccc) !important;
+  --focus-outline-color: var(--frayz-fg) !important;
+  --button-background-color-primary: var(--frayz-fg) !important;
+  --button-background-color-primary-hover: light-dark(#222222, #e6e6e6) !important;
+  --button-background-color-primary-active: light-dark(#333333, #cccccc) !important;
+  --button-text-color-primary: var(--frayz-bg) !important;
+  --link-color: var(--frayz-fg) !important;
+  --link-color-hover: var(--frayz-fg) !important;
+  --attention-dot-color: var(--frayz-fg) !important;
+  --content-area-shadow: none !important;
+}
+
+#navigator-toolbox {
+  border-bottom: 0 !important;
+}
+
+#nav-bar {
+  box-shadow: none !important;
+}
+
+/* The page sits in a rounded card. */
+:root:not([inFullscreen], [inDOMFullscreen]) #tabbrowser-tabpanels {
+  background: transparent !important;
+
+  .browserContainer,
+  browser[type="content"] {
+    border-radius: var(--frayz-radius);
+  }
+
+  .browserStack {
+    border-radius: var(--frayz-radius);
+    overflow: clip;
+  }
+}
+
+/* Tabs */
+.tabbrowser-tab {
+  transition:
+    opacity var(--frayz-medium) var(--frayz-ease),
+    scale var(--frayz-fast) var(--frayz-ease);
+
+  &:active:not([pinned]) {
+    scale: 0.985;
+  }
+}
+
+.tab-background {
+  transition:
+    background-color var(--frayz-fast) ease-out,
+    box-shadow var(--frayz-fast) ease-out;
+}
+
+.tab-label {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.tabbrowser-tab:not([selected]) .tab-label {
+  opacity: 0.72;
+}
+
+.tab-close-button {
+  border-radius: 6px !important;
+  opacity: 0;
+  transition: opacity var(--frayz-fast) ease-out;
+
+  .tabbrowser-tab:is(:hover, [selected]) & {
+    opacity: 1;
+  }
+}
+
+#tabbrowser-tabs[orient="vertical"] {
+  .tabbrowser-tab {
+    --tab-min-height: 36px;
+  }
+}
+
+#tabs-newtab-button,
+#vertical-tabs-newtab-button {
+  border-radius: 10px !important;
+  opacity: 0.72;
+  transition: opacity var(--frayz-fast) ease-out;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+/* Toolbar buttons */
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  transition:
+    background-color var(--frayz-fast) ease-out,
+    scale var(--frayz-fast) var(--frayz-ease);
+}
+
+.toolbarbutton-1:not([disabled]):active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  scale: 0.92;
+}
+
+/* Address bar */
+#urlbar .urlbar-background,
+#searchbar {
+  transition:
+    background-color var(--frayz-fast) ease-out,
+    outline-color var(--frayz-fast) ease-out,
+    box-shadow var(--frayz-medium) var(--frayz-ease);
+}
+
+.urlbarView-row {
+  border-radius: var(--frayz-radius-small) !important;
+}
+
+/* Panels and menus open with a short rise and fade. */
+panel[type="arrow"],
+menupopup {
+  --panel-shadow-margin: 12px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::part(content) {
+      transition:
+        opacity var(--frayz-fast) ease-out,
+        translate var(--frayz-medium) var(--frayz-ease);
+    }
+  }
+}
+
+menuitem,
+menu,
+.subviewbutton {
+  border-radius: 6px !important;
+}
+
+/* Sidebar splitter stays invisible until it is used. */
+#sidebar-launcher-splitter,
+#sidebar-splitter {
+  background-color: transparent !important;
+  border: 0 !important;
+  opacity: 0;
+  transition: opacity var(--frayz-fast) ease-out;
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--frayz-line) !important;
+  }
+}
+
+/* ---------- Sidebar layout: address pill lives above the tabs ---------- */
+:root:not([customizing], [chromehidden~="toolbar"], [sidebar-expand-on-hover], [inFullscreen]):has(
+    #sidebar-container:not([hidden]) sidebar-main[expanded] #tabbrowser-tabs[orient="vertical"]
+  ) {
+  #sidebar-container {
+    anchor-name: --frayz-side;
+    padding-top: calc(var(--frayz-nav-h, var(--frayz-bar)) + var(--frayz-pill) + 10px) !important;
+    min-width: 236px;
+  }
+
+  /* The toolbar folds into the top of the sidebar, so nothing sits above the page.
+     Buttons that do not fit wrap onto another row instead of overflowing. */
+  #nav-bar {
+    position: fixed !important;
+    position-anchor: --frayz-side;
+    left: anchor(left);
+    top: anchor(top);
+    width: anchor-size(width);
+    min-height: var(--frayz-bar);
+    padding: 0 6px !important;
+    align-items: flex-start;
+    --toolbarbutton-padding-outer: 1px;
+    --toolbarbutton-padding-inner: 6px;
+
+    > :not(#nav-bar-customization-target) {
+      min-height: var(--frayz-bar);
+    }
+  }
+
+  #nav-bar-customization-target {
+    flex-wrap: wrap;
+    min-width: 0;
+
+    > :not(#urlbar-container) {
+      min-height: var(--frayz-bar);
+    }
+  }
+
+  /* The tabs label says "Private tabs" instead. */
+  #nav-bar .private-browsing-indicator-with-label {
+    display: none;
+  }
+
+  #urlbar-container {
+    position: fixed !important;
+    position-anchor: --frayz-side;
+    left: calc(anchor(left) + 8px);
+    top: calc(anchor(top) + var(--frayz-nav-h, var(--frayz-bar)) + 2px);
+    width: calc(anchor-size(width) - 12px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    --urlbar-min-height: var(--frayz-pill);
+  }
+
+  #urlbar-container + :not([hidden]),
+  #urlbar-container + [hidden] + * {
+    margin-inline-start: auto !important;
+  }
+
+  .titlebar-spacer {
+    display: none !important;
+  }
+
+  #tabbrowser-tabbox #tabbrowser-tabpanels {
+    margin-block-start: var(--frayz-gap) !important;
+  }
+
+  /* Focused address bar becomes a centred command palette. */
+  #urlbar[breakout][breakout-extend] {
+    position: fixed !important;
+    top: 16vh !important;
+    left: 50vw !important;
+    translate: -50% 0;
+    width: min(680px, 70vw) !important;
+    margin: 0 !important;
+    --urlbar-min-height: 48px;
+    font-size: 1.1em;
+  }
+  #urlbar[breakout][breakout-extend]::backdrop {
+    background: light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #urlbar[breakout][breakout-extend] {
+      animation: frayz-palette-in 180ms var(--frayz-ease);
+    }
+  }
+
+  /* Pill at rest: quiet, centred host name. */
+  #urlbar:not([breakout-extend]) {
+    #page-action-buttons,
+    .urlbar-go-button,
+    #urlbar-searchmode-switcher {
+      display: none !important;
+    }
+    .urlbar-input-container {
+      padding-inline: 10px !important;
+    }
+    .urlbar-input {
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes frayz-palette-in {
+  from {
+    opacity: 0;
+    translate: -50% -8px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+}
+
+:root:not([lwtheme]) {
+  #urlbar .urlbar-background {
+    border: 1px solid var(--frayz-line) !important;
+    border-radius: 11px !important;
+    background-color: var(--frayz-surface) !important;
+  }
+  #urlbar:not([breakout-extend]):hover .urlbar-background {
+    background-color: var(--frayz-surface-raised) !important;
+    border-color: var(--frayz-active) !important;
+  }
+  #urlbar[breakout-extend] .urlbar-background {
+    outline: 0 !important;
+    border-radius: 16px !important;
+    background-color: var(--frayz-surface-raised) !important;
+    border-color: var(--frayz-active) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
+  }
+  #urlbar[breakout-extend] > .urlbar-input-container {
+    outline: 0 !important;
+  }
+}
+
+/* ---------- Top strip ---------- */
+#nav-bar {
+  padding-block: 3px 3px !important;
+  padding-inline: 6px !important;
+}
+:root:not([lwtheme]) .toolbarbutton-1:not([open], [checked], :hover) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  opacity: 0.7;
+}
+
+/* ---------- Page card ---------- */
+:root:not([lwtheme], [inFullscreen], [inDOMFullscreen]) #tabbrowser-tabbox #tabbrowser-tabpanels {
+  margin: 0 var(--frayz-gap) var(--frayz-gap) 0 !important;
+  border-radius: var(--frayz-radius) !important;
+  outline: 1px solid var(--frayz-line) !important;
+  box-shadow:
+    0 2px 6px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5)),
+    0 12px 32px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55)) !important;
+  background: var(--frayz-surface) !important;
+}
+
+/* ---------- Tabs ---------- */
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-min-height: 34px !important;
+  --tab-block-margin: 1px !important;
+  --tab-border-radius: 8px !important;
+
+  .tabbrowser-tab {
+    --tab-min-height: 34px;
+  }
+  .tab-label {
+    font-size: 13px;
+  }
+  .tab-icon-image {
+    border-radius: var(--border-radius-small);
+  }
+}
+
+:root:not([lwtheme]) {
+  .tabbrowser-tab[selected] .tab-background {
+    background-color: light-dark(white, rgba(255, 255, 255, 0.13)) !important;
+    box-shadow:
+      inset 0 1px 0 light-dark(#ffffff, rgba(255, 255, 255, 0.08)),
+      0 2px 6px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45)) !important;
+  }
+  .tabbrowser-tab[selected] .tab-label {
+    opacity: 1;
+  }
+}
+
+#vertical-tabs-newtab-button,
+#tabs-newtab-button {
+  --tab-min-height: 34px;
+  border-radius: var(--border-radius-medium) !important;
+  font-size: 13px;
+}
+
+#tabbrowser-tabs[orient="vertical"] :is(.tab-background, #vertical-tabs-newtab-button, #tabs-newtab-button) {
+  min-height: 34px !important;
+}
+
+/* ---------- Flat chrome: sidebar and window share one surface ---------- */
+:root:not([lwtheme]) {
+  body {
+    background: var(--frayz-bg) !important;
+  }
+  #navigator-toolbox,
+  #nav-bar,
+  #sidebar-container,
+  #sidebar-box,
+  #browser,
+  #tabbrowser-tabbox {
+    background-color: transparent !important;
+    color: var(--frayz-fg);
+    border: 0 !important;
+  }
+  sidebar-main {
+    background: transparent !important;
+  }
+}
+
+/* ---------- The wing's slant: cut corners and an angled marker ---------- */
+:root {
+  --frayz-cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] {
+  .tabbrowser-tab:not([pinned]) .tab-background {
+    position: relative;
+    border-radius: 0 !important;
+    clip-path: var(--frayz-cut);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 9px;
+      background: var(--frayz-fg);
+      clip-path: polygon(100% 0, 4px 0, 0 100%, calc(100% - 4px) 100%);
+      translate: -10px 0;
+      opacity: 0;
+      transition:
+        translate var(--frayz-medium) var(--frayz-ease),
+        opacity var(--frayz-fast) ease-out;
+    }
+  }
+
+  .tabbrowser-tab[selected]:not([pinned]) {
+    .tab-background {
+      background-color: light-dark(white, rgba(255, 255, 255, 0.11)) !important;
+      box-shadow: none !important;
+
+      &::before {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+
+    .tab-content {
+      padding-inline-start: 16px !important;
+    }
+
+    .tab-label {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .tab-content {
+    transition: padding-inline-start var(--frayz-medium) var(--frayz-ease);
+  }
+
+  /* Requests blocked on the page in this tab. */
+  .tabbrowser-tab:not([pinned]) .tab-content[frayz-blocked]::after {
+    content: attr(frayz-blocked);
+    order: 1;
+    margin-inline-start: 6px;
+    padding: 1px 6px;
+    font:
+      600 10px/14px system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--frayz-fg-muted);
+    background: var(--frayz-hover);
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+
+  .tab-close-button {
+    order: 2;
+  }
+
+  #pinned-tabs-container .tabbrowser-tab {
+    .tab-background {
+      border-radius: 0 !important;
+      clip-path: var(--frayz-cut);
+      background-color: var(--frayz-hover);
+    }
+    &:hover .tab-background {
+      background-color: var(--frayz-active);
+    }
+    &[selected] .tab-background {
+      background-color: var(--frayz-fg) !important;
+    }
+  }
+}
+
+:root:not([lwtheme]) #urlbar:not([breakout-extend]) .urlbar-background {
+  border-radius: 0 !important;
+  border-color: transparent !important;
+  clip-path: var(--frayz-cut);
+}
+
+/* ---------- Pinned tabs as an icon grid ---------- */
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"][expanded] #pinned-tabs-container {
+  --tab-pinned-margin-inline-expanded: 3px;
+  padding-inline: 5px;
+  max-height: 200px;
+
+  &::part(items-wrapper) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: 50px !important;
+  }
+
+  > .tabbrowser-tab {
+    width: auto !important;
+    max-width: none !important;
+    height: 50px !important;
+    min-height: 50px !important;
+  }
+  .tab-content {
+    justify-content: center;
+  }
+  .tab-icon-image,
+  .tab-throbber {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* ---------- Section labels ---------- */
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] {
+  &:has(#pinned-tabs-container > .tabbrowser-tab)::before,
+  #tabbrowser-arrowscrollbox::before {
+    display: block;
+    margin: 10px 0 6px 10px;
+    font:
+      italic 700 9.5px/1 system-ui,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--frayz-fg-muted);
+  }
+  &:has(#pinned-tabs-container > .tabbrowser-tab)::before {
+    content: "Pinned";
+  }
+  #tabbrowser-arrowscrollbox::before {
+    content: "Tabs";
+  }
+}
+:root[privatebrowsingmode="temporary"]:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox::before {
+  content: "Private tabs";
+}
+:root:not([lwtheme]) sidebar-main:not([expanded]) #tabbrowser-tabs::before,
+:root:not([lwtheme]) sidebar-main:not([expanded]) #tabbrowser-arrowscrollbox::before {
+  display: none !important;
+}
+
+/* ---------- Solid flips on hover ---------- */
+:root:not([lwtheme]) {
+  #pinned-tabs-container .tabbrowser-tab {
+    .tab-background {
+      transition: background-color var(--frayz-fast) ease-out;
+    }
+    &:hover .tab-background {
+      background-color: var(--frayz-fg) !important;
+    }
+  }
+
+  #nav-bar .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+    border-radius: 0 !important;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+
+  #vertical-tabs-newtab-button {
+    border-radius: 0 !important;
+    clip-path: var(--frayz-cut);
+  }
+}
+
+/* ---------- Shield panel ---------- */
+:root:not([lwtheme]) sidebar-main[expanded] #vertical-tabs {
+  flex-direction: column;
+
+  > #tabbrowser-tabs {
+    flex: 1;
+    min-height: 0;
+  }
+}
+#frayz-shield {
+  display: none;
+}
+:root:not([lwtheme]) sidebar-main[expanded] #frayz-shield {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  flex: none;
+  margin: 8px 6px 4px;
+  padding: 10px 12px 10px 14px;
+  position: relative;
+  color: var(--frayz-fg);
+  background: var(--frayz-hover);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--frayz-fg);
+    opacity: 0.9;
+  }
+
+  .frayz-shield-count {
+    grid-row: 1 / 3;
+    min-width: 30px;
+    font:
+      italic 800 26px/1 system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .frayz-shield-label {
+    font:
+      italic 700 9.5px/1.2 system-ui,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--frayz-fg-muted);
+  }
+  .frayz-shield-host {
+    grid-column: 2;
+    overflow: hidden;
+    font:
+      600 12px/1.3 system-ui,
+      sans-serif;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .frayz-shield-mark {
+    grid-row: 1 / 3;
+    grid-column: 3;
+    width: 26px;
+    height: 26px;
+    background: url("chrome://branding/content/about-logo.svg") center / contain no-repeat;
+    opacity: 0.9;
+  }
+  .frayz-shield-more {
+    display: none;
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--frayz-fg) 14%, transparent);
+  }
+  &[open] .frayz-shield-more {
+    display: grid;
+    gap: 8px;
+  }
+  .frayz-shield-total {
+    font:
+      11px/1.3 system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--frayz-fg-muted);
+  }
+  .frayz-shield-toggle {
+    appearance: none;
+    padding: 7px 10px;
+    border: 0;
+    color: var(--frayz-bg, Canvas);
+    background: var(--frayz-fg);
+    font:
+      700 11.5px/1.2 system-ui,
+      sans-serif;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+    &:hover {
+      opacity: 0.85;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -4px;
+    }
+  }
+  &[paused] {
+    &::before {
+      opacity: 0.25;
+    }
+    .frayz-shield-count,
+    .frayz-shield-mark {
+      opacity: 0.35;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--frayz-fg);
+    outline-offset: -3px;
+  }
+  &[bump] .frayz-shield-count {
+    animation: frayz-bump 260ms var(--frayz-ease);
+  }
+}
+
+@keyframes frayz-bump {
+  from {
+    translate: -4px 4px;
+    opacity: 0.4;
+  }
+}
+
+/* ---------- Loading sweep along the top of the page ---------- */
+:root:not([lwtheme]):has(.tabbrowser-tab[selected][busy]) #tabbrowser-tabbox::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: var(--frayz-gap) var(--frayz-gap) auto 0;
+  height: 3px;
+  border-radius: var(--frayz-radius) var(--frayz-radius) 0 0;
+  background: repeating-linear-gradient(-60deg, var(--frayz-fg) 0 14px, transparent 14px 28px);
+  background-size: 32.33px 100%;
+  pointer-events: none;
+  animation: frayz-load 420ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #tabbrowser-tabbox::after {
+    animation: none !important;
+  }
+}
+
+@keyframes frayz-load {
+  to {
+    background-position-x: 32.33px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) {
+    animation: frayz-tab-in 240ms var(--frayz-ease) backwards;
+  }
+  :root:not([lwtheme]) #tabbrowser-tabpanels > .deck-selected {
+    animation: frayz-page-in 220ms var(--frayz-ease);
+  }
+}
+
+@keyframes frayz-page-in {
+  from {
+    opacity: 0;
+    translate: -10px 8px;
+  }
+}
+
+@keyframes frayz-tab-in {
+  from {
+    opacity: 0;
+    translate: -14px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --frayz-fast: 0ms;
+    --frayz-medium: 0ms;
+  }
+}
+
+:root:not([lwtheme]) {
+  menupopup,
+  panel {
+    --panel-background-color: var(--frayz-surface-raised) !important;
+    --panel-text-color: var(--frayz-fg) !important;
+    --panel-border-color: var(--frayz-line) !important;
+    --panel-border-radius: var(--frayz-radius) !important;
+  }
+
+  menupopup > :is(menu, menuitem):not([disabled])[_moz-menuactive] {
+    color: var(--frayz-fg);
+    background-color: var(--frayz-active);
+  }
+}
+
+#frayz-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 16vh;
+  background: rgba(0, 0, 0, 0.45);
+  --fp-bg: light-dark(#ffffff, #101010);
+  --fp-fg: light-dark(#000000, #ffffff);
+}
+
+.frayz-palette-box {
+  width: min(560px, calc(100vw - 48px));
+  color: var(--fp-fg);
+  background: var(--fp-bg);
+  border: 1px solid color-mix(in srgb, var(--fp-fg) 22%, transparent);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  animation: frayz-palette-in 140ms ease-out;
+}
+
+@keyframes frayz-palette-in {
+  from {
+    opacity: 0;
+    translate: -10px 8px;
+  }
+}
+
+.frayz-palette-input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--fp-fg) 14%, transparent);
+  outline: none;
+  color: inherit;
+  background: transparent;
+  font:
+    600 15px/1.3 system-ui,
+    sans-serif;
+}
+
+#frayz-palette-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 50vh;
+  overflow-y: auto;
+
+  > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 14px;
+    font:
+      13px/1.3 system-ui,
+      sans-serif;
+
+    > span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > kbd {
+      flex: none;
+      font:
+        11px/1 system-ui,
+        sans-serif;
+      opacity: 0.55;
+    }
+
+    &[aria-selected="true"] {
+      color: var(--fp-bg);
+      background: var(--fp-fg);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frayz-palette-box {
+    animation: none;
+  }
+}
+
+/* ---------- Workspaces ---------- */
+#frayz-workspaces {
+  display: none;
+}
+:root:not([lwtheme]) sidebar-main[expanded] #frayz-workspaces {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin: 8px 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  button {
+    appearance: none;
+    flex: 0 1 auto;
+    min-width: 28px;
+    max-width: 96px;
+    padding: 5px 9px;
+    border: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--frayz-fg-muted);
+    background: transparent;
+    font:
+      italic 700 10.5px/1.2 system-ui,
+      sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    transition:
+      background-color var(--frayz-fast) ease-out,
+      color var(--frayz-fast) ease-out;
+
+    &:hover {
+      color: var(--frayz-fg);
+      background: var(--frayz-hover);
+    }
+    &[active] {
+      color: var(--frayz-bg);
+      background: var(--frayz-fg);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -3px;
+    }
+  }
+  .frayz-workspace-add {
+    flex: none;
+    margin-inline-start: auto;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1;
+  }
+}
+#frayz-shield .frayz-shield-details {
+  color: var(--frayz-fg);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--frayz-fg);
+  clip-path: none;
+}
+
+/* ---------- Menus, panels and dialogs in black and white ---------- */
+:root:not([lwtheme]) {
+  --arrowpanel-background: var(--frayz-surface-raised) !important;
+  --arrowpanel-color: var(--frayz-fg) !important;
+  --arrowpanel-border-color: var(--frayz-line) !important;
+  --arrowpanel-border-radius: 12px !important;
+  --panel-item-hover-bgcolor: var(--frayz-hover) !important;
+  --panel-item-active-bgcolor: var(--frayz-active) !important;
+  --panel-separator-color: var(--frayz-line) !important;
+  --focus-outline-color: var(--frayz-fg) !important;
+  --color-accent-primary: var(--frayz-fg) !important;
+  --color-accent-primary-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg)) !important;
+  --color-accent-primary-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg)) !important;
+  --button-background-color-primary: var(--frayz-fg) !important;
+  --button-background-color-primary-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg)) !important;
+  --button-background-color-primary-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg)) !important;
+  --button-text-color-primary: var(--frayz-bg) !important;
+  --button-text-color-primary-hover: var(--frayz-bg) !important;
+  --button-text-color-primary-active: var(--frayz-bg) !important;
+  --link-color: var(--frayz-fg) !important;
+  --link-color-hover: var(--frayz-fg) !important;
+  --link-color-active: var(--frayz-fg-muted) !important;
+  --link-color-visited: var(--frayz-fg) !important;
+  --attention-dot-color: var(--frayz-fg) !important;
+
+  menupopup {
+    --panel-background: var(--frayz-surface-raised);
+    --panel-color: var(--frayz-fg);
+    --panel-border-color: var(--frayz-line);
+    --panel-border-radius: 10px;
+    --panel-padding: 5px;
+    --menuitem-hover-background-color: var(--frayz-hover);
+    --menu-background-color: var(--frayz-surface-raised);
+    --menu-color: var(--frayz-fg);
+    --menu-border-color: var(--frayz-line);
+  }
+  menupopup > :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--frayz-hover) !important;
+    color: var(--frayz-fg) !important;
+  }
+  menupopup > menuseparator::before {
+    border-color: var(--frayz-line) !important;
+  }
+  .dialogBox,
+  window[dlgtype],
+  dialog {
+    --in-content-primary-button-background: var(--frayz-fg);
+    --in-content-primary-button-background-hover: color-mix(in srgb, var(--frayz-fg) 85%, var(--frayz-bg));
+    --in-content-primary-button-background-active: color-mix(in srgb, var(--frayz-fg) 70%, var(--frayz-bg));
+    --in-content-primary-button-text-color: var(--frayz-bg);
+    --in-content-focus-outline-color: var(--frayz-fg);
+  }
+  .dialogBox {
+    border-radius: 12px !important;
+  }
+  .urlbarView-row[selected] > .urlbarView-row-inner,
+  .urlbarView-row > .urlbarView-row-inner[selected] {
+    background-color: var(--frayz-active) !important;
+    color: var(--frayz-fg) !important;
+  }
+  #urlbar-background {
+    outline-color: var(--frayz-fg) !important;
+  }
+}
+
+/* ---------- Accent colour and look per workspace ---------- */
+:root[frayz-scheme="light"] {
+  color-scheme: light !important;
+}
+:root[frayz-scheme="dark"] {
+  color-scheme: dark !important;
+}
+:root[frayz-accent]:not([lwtheme]) {
+  --tab-loading-fill: var(--frayz-accent) !important;
+  --focus-outline-color: var(--frayz-accent) !important;
+
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) .tab-background::before,
+  #frayz-shield::before,
+  #tabbrowser-tabbox::after {
+    background: var(--frayz-accent) !important;
+  }
+  #pinned-tabs-container .tabbrowser-tab[selected] .tab-background,
+  #frayz-workspaces button[active] {
+    color: var(--frayz-on-accent) !important;
+    background-color: var(--frayz-accent) !important;
+  }
+  .frayz-shield-count {
+    color: var(--frayz-accent);
+  }
+}
+
+#frayz-workspaces button:not([active])[style*="--frayz-dot"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  background: var(--frayz-dot);
+}
+
+#frayz-workspace-edit,
+#frayz-media {
+  display: none;
+}
+:root:not([lwtheme]) sidebar-main[expanded] #frayz-workspace-edit {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  margin: 8px 6px 0;
+  padding: 10px;
+  color: var(--frayz-fg);
+  background: var(--frayz-hover);
+
+  input {
+    appearance: none;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--frayz-line);
+    color: inherit;
+    background: transparent;
+    font:
+      600 12px/1.3 system-ui,
+      sans-serif;
+
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -1px;
+    }
+  }
+  button {
+    appearance: none;
+    border: 0;
+    color: var(--frayz-fg);
+    background: transparent;
+    font:
+      700 11px/1.2 system-ui,
+      sans-serif;
+
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: 1px;
+    }
+  }
+  .frayz-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    button {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 1.5px var(--frayz-line);
+
+      &[aria-checked="true"] {
+        box-shadow:
+          0 0 0 2px var(--frayz-bg),
+          0 0 0 4px var(--frayz-fg);
+      }
+    }
+  }
+  .frayz-schemes,
+  .frayz-workspace-actions {
+    display: flex;
+    gap: 4px;
+
+    button {
+      flex: 1;
+      padding: 6px 4px;
+      box-shadow: inset 0 0 0 1px var(--frayz-line);
+
+      &:hover {
+        background: var(--frayz-hover);
+      }
+      &[aria-checked="true"] {
+        color: var(--frayz-bg);
+        background: var(--frayz-fg);
+      }
+    }
+  }
+}
+
+/* ---------- Per-site controls in the shield panel ---------- */
+#frayz-shield .frayz-site-controls {
+  display: grid;
+  gap: 4px;
+  font:
+    italic 700 9px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--frayz-fg-muted);
+
+  &[hidden] {
+    display: none;
+  }
+  > div {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+  button {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    padding: 5px 2px;
+    border: 0;
+    color: var(--frayz-fg);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--frayz-line);
+    font:
+      600 10.5px/1.2 system-ui,
+      sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &:hover {
+      background: var(--frayz-hover);
+    }
+    &[aria-checked="true"] {
+      color: var(--frayz-bg);
+      background: var(--frayz-fg);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: 1px;
+    }
+  }
+}
+
+/* ---------- Media playing in another tab ---------- */
+:root:not([lwtheme]) sidebar-main[expanded] #frayz-media:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  margin: 8px 6px 0;
+  padding: 4px 4px 4px 10px;
+  color: var(--frayz-fg);
+  background: var(--frayz-hover);
+  clip-path: var(--frayz-cut);
+
+  button {
+    appearance: none;
+    border: 0;
+    color: inherit;
+    background: transparent;
+
+    &:focus-visible {
+      outline: 2px solid var(--frayz-fg);
+      outline-offset: -2px;
+    }
+  }
+  .frayz-media-title {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font:
+      600 11.5px/1.3 system-ui,
+      sans-serif;
+  }
+  .frayz-media-button {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    -moz-context-properties: fill;
+    fill: currentColor;
+    background: center / 14px no-repeat;
+
+    &:hover {
+      background-color: var(--frayz-active);
+    }
+    &[hidden] {
+      display: none;
+    }
+  }
+  .frayz-media-prev {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='context-fill'%3E%3Cpath d='M3 3h2v10H3zM13 3v10L6 8z'/%3E%3C/svg%3E");
+  }
+  .frayz-media-next {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='context-fill'%3E%3Cpath d='M11 3h2v10h-2zM3 3v10l7-5z'/%3E%3C/svg%3E");
+  }
+  .frayz-media-play {
+    background-image: url("chrome://global/skin/media/play-fill.svg");
+  }
+  &[playing] .frayz-media-play {
+    background-image: url("chrome://global/skin/media/pause-fill.svg");
+  }
+  .frayz-media-mute {
+    background-image: url("chrome://global/skin/media/audio.svg");
+  }
+  &[muted] .frayz-media-mute {
+    background-image: url("chrome://global/skin/media/audio-muted.svg");
+  }
+}
+
+/* ---------- Peek: a link in a card over the page ---------- */
+#frayz-peek {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: light-dark(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.55));
+
+  .frayz-peek-card {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 86%);
+    height: 88%;
+    overflow: hidden;
+    border-radius: var(--frayz-radius);
+    color: var(--frayz-fg, CanvasText);
+    background: var(--frayz-bg, Canvas);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+  }
+  .frayz-peek-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 6px 8px 6px 14px;
+    font:
+      600 12px/1.3 system-ui,
+      sans-serif;
+
+    button {
+      appearance: none;
+      padding: 5px 10px;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+
+      &:hover {
+        background: var(--frayz-hover);
+      }
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+    }
+    .frayz-peek-close {
+      font-size: 16px;
+      line-height: 1;
+    }
+  }
+  .frayz-peek-host {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  browser {
+    flex: 1;
+    min-height: 0;
+    background: Canvas;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frayz-peek-card {
+      animation: frayz-peek-in 180ms var(--frayz-ease);
+    }
+  }
+}
+@keyframes frayz-peek-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+/* ---------- Sidebar that hides until the pointer reaches the edge ---------- */
+:root[frayz-autohide]:not([lwtheme], [customizing], [inFullscreen], [chromehidden~="toolbar"]) {
+  --frayz-side-w: 260px;
+
+  #sidebar-container {
+    position: relative;
+    z-index: 5;
+    width: var(--frayz-side-w) !important;
+    min-width: var(--frayz-side-w) !important;
+    max-width: var(--frayz-side-w) !important;
+    margin-inline: calc(-1 * var(--frayz-side-w)) 0 !important;
+    background: var(--frayz-bg) !important;
+    visibility: hidden;
+    transition:
+      margin-inline var(--frayz-medium) var(--frayz-ease),
+      visibility 0s var(--frayz-medium),
+      box-shadow var(--frayz-medium) ease-out;
+  }
+  #sidebar-launcher-splitter {
+    display: none;
+  }
+  #navigator-toolbox {
+    z-index: 6 !important;
+  }
+  &:not([frayz-autohide-open]) :is(#nav-bar, #urlbar:not([breakout-extend])) {
+    visibility: hidden;
+  }
+  &[frayz-autohide-open] #sidebar-container {
+    margin-inline: 0 calc(-1 * var(--frayz-side-w)) !important;
+    visibility: visible;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    transition-delay: 0s;
+  }
+  #tabbrowser-tabbox #tabbrowser-tabpanels {
+    margin-inline-start: var(--frayz-gap) !important;
+  }
+}

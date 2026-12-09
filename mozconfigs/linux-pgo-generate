@@ -1,0 +1,5 @@
+. "$FRAYZ_ROOT/mozconfigs/linux"
+
+# First stage of a profile-guided build; see "Profile-guided builds" in README.md.
+ac_add_options --enable-profile-generate=cross
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-frayz-pgo

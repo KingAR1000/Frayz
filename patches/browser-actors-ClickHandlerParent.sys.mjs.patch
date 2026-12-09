@@ -1,0 +1,20 @@
+diff --git a/browser/actors/ClickHandlerParent.sys.mjs b/browser/actors/ClickHandlerParent.sys.mjs
+index c06993a8f5..49731a962f 100644
+--- a/browser/actors/ClickHandlerParent.sys.mjs
++++ b/browser/actors/ClickHandlerParent.sys.mjs
+@@ -143,6 +143,15 @@ export class ClickHandlerParent extends JSWindowActorParent {
+ 
+     params.allowInheritPrincipal = true;
+ 
++    if (
++      where == "window" &&
++      ChromeUtils.importESModule(
++        "moz-src:///browser/components/frayz/FrayzPeek.sys.mjs"
++      ).FrayzPeek.open(window, data.href, params)
++    ) {
++      return;
++    }
++
+     window.openLinkIn(data.href, where, params);
+   }
+ 

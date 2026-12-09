@@ -1,0 +1,66 @@
+name: Windows smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose installer is tested
+        required: true
+  push:
+    branches: ["devin/**"]
+    paths: [".github/workflows/windows-smoke.yml", ".github/windows-smoke-tag"]
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download installer
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag) { $tag = (Get-Content .github/windows-smoke-tag).Trim() }
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern "*win64-setup.exe" --dir dl
+          Get-ChildItem dl
+      - name: Install silently
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem dl\*.exe)[0].FullName
+          $p = Start-Process $exe -ArgumentList "/S","/InstallDirectoryPath=C:\Frayz" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exit code $($p.ExitCode)" }
+          if (-not (Test-Path C:\Frayz\frayz.exe)) { throw "frayz.exe missing" }
+          Get-Content C:\Frayz\application.ini
+      - name: Headless page render
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          $p = Start-Process C:\Frayz\frayz.exe -ArgumentList "--headless","--no-remote","--profile","$PWD\p1","--screenshot","$PWD\out\page.png","https://example.com" -Wait -PassThru
+          if (-not (Test-Path out\page.png)) { throw "no headless screenshot" }
+      - name: Window and blocking
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$PWD\out\$name.png")
+          }
+          Start-Process C:\Frayz\frayz.exe -ArgumentList "--no-remote","--profile","$PWD\p2","https://www.theverge.com/"
+          Start-Sleep 45
+          Shot "window"
+          $proc = Get-Process frayz -ErrorAction SilentlyContinue
+          if (-not $proc) { throw "frayz is not running after 45 seconds" }
+          "processes: $($proc.Count)" | Tee-Object out\result.txt
+          $proc | Stop-Process -Force
+          Start-Sleep 3
+          Get-ChildItem p2 | Select-Object Name | Out-File -Append out\result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-smoke
+          path: out

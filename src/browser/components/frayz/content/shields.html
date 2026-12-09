@@ -1,0 +1,156 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src chrome:; object-src 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Shields</title>
+    <link rel="icon" href="chrome://branding/content/about-logo.svg" />
+    <link rel="stylesheet" href="chrome://browser/content/frayz/welcome.css" />
+    <link rel="stylesheet" href="chrome://browser/content/frayz/shields.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="tag">Shields</p>
+        <h1 id="total">0</h1>
+        <p class="lede">
+          ads and trackers blocked. These numbers are counted on this computer
+          and never leave it.
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Last 7 days</h2>
+          <ol id="days" class="bars"></ol>
+        </div>
+        <div class="card">
+          <h2>Most blocked on</h2>
+          <ol id="hosts" class="hosts"></ol>
+          <p id="no-hosts" class="note" hidden>Nothing blocked yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Protection</h2>
+        <label class="row">
+          <input type="checkbox" id="opt-blocking" />
+          <span>
+            <b>Block ads and trackers</b>
+            <small>Stops requests that match the filter lists.</small>
+          </span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="opt-cosmetic" />
+          <span>
+            <b>Hide leftover ad boxes</b>
+            <small>Removes the empty space blocked ads leave behind.</small>
+          </span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="opt-safebrowsing" />
+          <span>
+            <b>Warn about dangerous sites</b>
+            <small>
+              Uses Google Safe Browsing. Frayz downloads its list of known
+              phishing and malware sites from Google and checks pages against it
+              on this computer.
+            </small>
+          </span>
+        </label>
+        <label class="row">
+          <input type="checkbox" id="opt-suggest" />
+          <span>
+            <b>Search suggestions</b>
+            <small>
+              Sends what you type in the address bar to your search engine as
+              you type. Off by default.
+            </small>
+          </span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Filter lists</h2>
+        <ul id="lists" class="lists"></ul>
+        <p class="note" id="updated"></p>
+        <form id="add-list" class="inline">
+          <input
+            id="list-url"
+            type="url"
+            placeholder="https://example.org/list.txt"
+            aria-label="Filter list address"
+            required
+          />
+          <button type="submit" class="ghost">Add list</button>
+          <button type="button" id="update" class="ghost">Update now</button>
+        </form>
+        <p class="note" id="list-status" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>My rules</h2>
+        <p class="note">
+          One rule per line, in Adblock Plus syntax. For example
+          <code>||ads.example.com^</code> blocks a domain and
+          <code>example.com##.banner</code> hides an element.
+        </p>
+        <textarea id="rules" rows="6" spellcheck="false"></textarea>
+        <div class="inline">
+          <button id="save-rules" class="ghost">Save rules</button>
+          <span class="note" id="rules-status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Tabs</h2>
+        <label class="row">
+          <span>
+            <b>Put idle tabs to sleep after</b>
+            <small
+              >Sleeping tabs free their memory and reload when opened.</small
+            >
+          </span>
+          <select id="opt-sleep">
+            <option value="0">Never</option>
+            <option value="5">5 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="240">4 hours</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>
+            <b>Close tabs not used for</b>
+            <small>
+              Closed tabs can be reopened from History. Pinned tabs are never
+              closed.
+            </small>
+          </span>
+          <select id="opt-archive">
+            <option value="0">Never</option>
+            <option value="1">1 day</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="reset" class="ghost">Reset counters</button>
+      </div>
+      <footer>
+        Made by AR. Frayz is open source, built on Firefox, and is not
+        affiliated with or endorsed by Mozilla.
+      </footer>
+    </main>
+    <script src="chrome://browser/content/frayz/shields.js"></script>
+  </body>
+</html>

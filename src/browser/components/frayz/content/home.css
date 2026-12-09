@@ -1,0 +1,140 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+.frayz-stat {
+  position: fixed;
+  inset: auto 0 20px;
+  text-align: center;
+  font:
+    12px system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.4));
+  pointer-events: none;
+}
+
+:root.frayz-home-on {
+  .frayz-wing {
+    position: fixed;
+    inset: auto -14vmin -22vmin auto;
+    width: 105vmin;
+    height: 93vmin;
+    fill: none;
+    stroke: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.15));
+    stroke-width: 2.5px;
+    pointer-events: none;
+
+    path {
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1;
+      animation: frayz-draw 1400ms cubic-bezier(0.3, 0, 0.1, 1) backwards;
+    }
+  }
+
+  #root {
+    position: relative;
+  }
+
+  .logo-and-wordmark {
+    gap: 18px;
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      background-size: 72px;
+    }
+
+    .wordmark {
+      width: 188px;
+      height: 44px;
+      margin: 0;
+      translate: 0 4px;
+      background-size: 188px 44px;
+      fill: light-dark(black, white);
+    }
+  }
+
+  .outer-wrapper {
+    padding-block-start: 16vh;
+  }
+
+  .search-inner-wrapper content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: light-dark(#ececec, #171717);
+    --content-search-handoff-ui-unfocused-border-color: transparent;
+    --content-search-handoff-ui-fakefocus-border-color: transparent;
+    --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent;
+    --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent;
+    --content-search-handoff-ui-border-radius: 0;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+
+  .top-sites-list {
+    gap: 6px 10px;
+  }
+
+  .top-site-outer {
+    animation: frayz-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+    &:nth-child(2) { animation-delay: 30ms; }
+    &:nth-child(3) { animation-delay: 60ms; }
+    &:nth-child(4) { animation-delay: 90ms; }
+    &:nth-child(5) { animation-delay: 120ms; }
+    &:nth-child(6) { animation-delay: 150ms; }
+    &:nth-child(7) { animation-delay: 180ms; }
+    &:nth-child(8) { animation-delay: 210ms; }
+  }
+
+  .logo-and-wordmark,
+  .search-inner-wrapper {
+    animation: frayz-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .top-site-outer .tile {
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 0 !important;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    background: light-dark(#ececec, #171717) !important;
+    box-shadow: none !important;
+    transition:
+      background-color 140ms ease-out,
+      translate 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .top-site-outer:is(:hover, :focus-within) .tile {
+    translate: 3px -3px;
+    background: light-dark(black, white) !important;
+  }
+
+  .top-site-outer .title {
+    opacity: 0.6;
+    transition: opacity 140ms ease-out;
+  }
+
+  .top-site-outer:hover .title {
+    opacity: 1;
+  }
+}
+
+@keyframes frayz-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes frayz-rise {
+  from {
+    opacity: 0;
+    translate: -12px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frayz-wing path,
+  .top-site-outer,
+  .logo-and-wordmark,
+  .search-inner-wrapper {
+    animation: none !important;
+  }
+}

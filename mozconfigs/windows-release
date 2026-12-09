@@ -1,0 +1,10 @@
+. "$FRAYZ_ROOT/mozconfigs/windows"
+
+ac_add_options --enable-lto=cross
+
+# Second stage of a profile-guided build; see "Profile-guided builds" in README.md.
+if [ -f "${FRAYZ_PGO_DIR:-}/windows.profdata" ]; then
+  ac_add_options --enable-profile-use=cross
+  ac_add_options --with-pgo-profile-path="$FRAYZ_PGO_DIR/windows.profdata"
+  [ -f "$FRAYZ_PGO_DIR/windows.jarlog" ] && ac_add_options --with-pgo-jarlog="$FRAYZ_PGO_DIR/windows.jarlog"
+fi

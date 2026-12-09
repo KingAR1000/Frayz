@@ -1,0 +1,59 @@
+diff --git a/browser/actors/AboutNewTabChild.sys.mjs b/browser/actors/AboutNewTabChild.sys.mjs
+index c917c6eac2..aeb5d7df55 100644
+--- a/browser/actors/AboutNewTabChild.sys.mjs
++++ b/browser/actors/AboutNewTabChild.sys.mjs
+@@ -57,6 +57,22 @@ export class AboutNewTabChild extends RemotePageChild {
+         return; // about:newtab is a blank page
+       }
+ 
++      this.frayzSyncBlocked();
++      this._frayzOnShared = event => {
++        if (event.changedKeys.includes("frayz:blocked")) {
++          this.frayzSyncBlocked();
++        }
++      };
++      Services.cpmm.sharedData.addEventListener("change", this._frayzOnShared);
++      this.contentWindow.windowUtils.loadSheetUsingURIString(
++        "chrome://browser/content/frayz/home.css",
++        Ci.nsIDOMWindowUtils.AUTHOR_SHEET
++      );
++      Services.scriptloader.loadSubScriptWithOptions(
++        "chrome://browser/content/frayz/home.js",
++        { target: this.contentWindow, ignoreCache: true }
++      );
++
+       if (lazy.NEWTAB_REMOTE_RENDERER_ENABLED) {
+         // We asynchronously request the parent to assign the right renderer
+         // version to us, so that we can guarantee that the parent has locked
+@@ -138,6 +154,7 @@ export class AboutNewTabChild extends RemotePageChild {
+       } else {
+         this.contentWindow.windowUtils.imageAnimationMode =
+           Ci.imgIContainer.kNormalAnimMode;
++        this.frayzSyncBlocked();
+ 
+         // Don't show the notification in non-permanent private windows
+         // since it is expected to have very little opt-in here.
+@@ -159,6 +176,23 @@ export class AboutNewTabChild extends RemotePageChild {
+     }
+   }
+ 
++  didDestroy() {
++    if (this._frayzOnShared) {
++      Services.cpmm.sharedData.removeEventListener(
++        "change",
++        this._frayzOnShared
++      );
++    }
++  }
++
++  frayzSyncBlocked() {
++    let root = this.document?.documentElement;
++    if (root) {
++      root.dataset.frayzBlocked =
++        Services.cpmm.sharedData.get("frayz:blocked") ?? 0;
++    }
++  }
++
+   observe(subject, topic) {
+     if (topic !== "intl:l10n-sources-changed") {
+       return;

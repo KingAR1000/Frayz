@@ -1,0 +1,20 @@
+diff --git a/browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.mjs b/browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.mjs
+index 43f36558c2..9d9d233d27 100644
+--- a/browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.mjs
++++ b/browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.mjs
+@@ -117,13 +117,13 @@ export default class SecurityPrivacyCard extends MozLitElement {
+     if (this.configIssueCount > 0) {
+       return html`<img
+         class="status-image"
+-        src="chrome://global/skin/illustrations/shield-alert.svg"
++        src="chrome://branding/content/about-logo.svg"
+         data-l10n-id="security-privacy-image-warning"
+       />`;
+     }
+     return html`<img
+       class="status-image"
+-      src="chrome://global/skin/illustrations/shield-check.svg"
++      src="chrome://branding/content/about-logo.svg"
+       data-l10n-id="security-privacy-image-ok"
+     />`;
+   }
