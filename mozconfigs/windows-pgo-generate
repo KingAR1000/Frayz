@@ -1,0 +1,4 @@
+. "$FRAYZ_ROOT/mozconfigs/windows"
+
+ac_add_options --enable-profile-generate=cross
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-frayz-win-pgo

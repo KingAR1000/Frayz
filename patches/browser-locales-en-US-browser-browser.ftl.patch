@@ -1,0 +1,52 @@
+diff --git a/browser/locales/en-US/browser/browser.ftl b/browser/locales/en-US/browser/browser.ftl
+index 759a6d2638..83889b4193 100644
+--- a/browser/locales/en-US/browser/browser.ftl
++++ b/browser/locales/en-US/browser/browser.ftl
+@@ -1676,3 +1676,47 @@ reduced-protection-infobar-reload-button = Reload
+   .accesskey = R
+ reduced-protection-infobar-never-show-button = Don’t show again
+   .accesskey = D
++
++## Frayz
++
++frayz-menu-hub =
++    .label = Frayz Hub
++frayz-menu-shields =
++    .label = Shields dashboard
++frayz-bar-find = Find tabs
++    .title = Find tabs and commands (Ctrl+E)
++frayz-bar-tidy = Tidy
++    .title = Tab cleanup tools
++frayz-bar-hub = Hub
++    .title = Customize Frayz
++frayz-tabs-empty = No matches. Try another tab or command.
++frayz-commands-hint = ↑ ↓ Navigate · Enter Open · Esc Close
++frayz-palette-search =
++    .placeholder = Search tabs or commands · @ tabs · > commands
++frayz-tour = Welcome
++frayz-custom = Customize
++frayz-privacy = Privacy
++frayz-terms = Terms
++frayz-credits = Credits
++frayz-custom-note = Changes save on this device. Right-click a workspace for its accent and light or dark theme.
++frayz-sidebar = Sidebar
++frayz-compact = Compact tabs
++frayz-rounded = Rounded corners
++frayz-quiet = Hide tab blocking counts
++frayz-hide = Auto-hide until the pointer reaches the left edge
++frayz-new-tab = New tab
++frayz-backdrop = Background
++frayz-contour = Contour
++frayz-wing = Wing
++frayz-plain = Plain
++frayz-clock = Time and date
++frayz-stats = Total blocked
++frayz-shortcuts = Site shortcuts
++frayz-preview = Preview new tab
++frayz-restore = Reset these options
++frayz-sleep = Tab sleeping and Shields
++frayz-close-title = Close duplicate tabs
++frayz-unload-title = Sleep background tabs
++frayz-tidy-empty = No eligible tabs in this workspace. Tidy skips private windows.
++frayz-close-confirm = Close duplicate tabs ({ $count }) in this workspace? Pages with identical addresses can have different unsaved changes.
++frayz-unload-confirm = Unload background tabs ({ $count })? They reload when selected. Unsaved changes may be lost.

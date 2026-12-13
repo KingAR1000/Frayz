@@ -1,0 +1,13 @@
+diff --git a/browser/components/tabbrowser/content/opentabs.css b/browser/components/tabbrowser/content/opentabs.css
+index 2134f550cb..9ee1f15b83 100644
+--- a/browser/components/tabbrowser/content/opentabs.css
++++ b/browser/components/tabbrowser/content/opentabs.css
+@@ -7,7 +7,7 @@
+ :root {
+   height: 100%;
+   --splitview-opentabs-card-width: 358px;
+-  background: no-repeat light-dark(linear-gradient(#f0ebfd, #f7ebeb), linear-gradient(#332a50, #3f2a2f));
++  background: light-dark(#f4f4f4, #101010);
+   background-attachment: fixed;
+ }
+ 

@@ -1,0 +1,13 @@
+diff --git a/browser/components/about/components.conf b/browser/components/about/components.conf
+index 6d439f1746..e60b472342 100644
+--- a/browser/components/about/components.conf
++++ b/browser/components/about/components.conf
+@@ -22,6 +22,8 @@ pages = [
+     'profiling',
+     'reader',
+     'restartrequired',
++    'frayz',
++    'shields',
+     'rights',
+     'robots',
+     'sessionrestore',

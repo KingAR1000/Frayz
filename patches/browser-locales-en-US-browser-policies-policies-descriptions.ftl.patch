@@ -1,0 +1,13 @@
+diff --git a/browser/locales/en-US/browser/policies/policies-descriptions.ftl b/browser/locales/en-US/browser/policies/policies-descriptions.ftl
+index b78800d2b8..d1a9287448 100644
+--- a/browser/locales/en-US/browser/policies/policies-descriptions.ftl
++++ b/browser/locales/en-US/browser/policies/policies-descriptions.ftl
+@@ -84,7 +84,7 @@ policy-DisableFeedbackCommands = Disable commands to send feedback from the Help
+ policy-DisableFirefoxAccounts1 = Disable account-based services, including sync.
+ 
+ # Firefox Screenshots is the name of the feature, and should not be translated.
+-policy-DisableFirefoxScreenshots = Disable the Firefox Screenshots feature.
++policy-DisableFirefoxScreenshots = Disable the Frayz Screenshots feature.
+ 
+ policy-DisableFirefoxStudies = Prevent { -brand-short-name } from running studies.
+ 

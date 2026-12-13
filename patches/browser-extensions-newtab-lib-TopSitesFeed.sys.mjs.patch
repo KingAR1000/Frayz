@@ -1,0 +1,14 @@
+diff --git a/browser/extensions/newtab/lib/TopSitesFeed.sys.mjs b/browser/extensions/newtab/lib/TopSitesFeed.sys.mjs
+index 6b7f30a900..e2a0437c7b 100644
+--- a/browser/extensions/newtab/lib/TopSitesFeed.sys.mjs
++++ b/browser/extensions/newtab/lib/TopSitesFeed.sys.mjs
+@@ -1104,6 +1104,9 @@ export class TopSitesFeed {
+ 
+     for (let siteData of remoteSettingData) {
+       let hostname = lazy.NewTabUtils.shortURL(siteData);
++      if (siteData.url?.includes("addons.mozilla.org")) {
++        continue;
++      }
+       // Drop default sites when Contile already provided a sponsored one with
+       // the same host name.
+       if (

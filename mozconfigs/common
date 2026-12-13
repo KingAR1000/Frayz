@@ -1,0 +1,26 @@
+ac_add_options --enable-application=browser
+ac_add_options --with-app-name=frayz
+ac_add_options --with-app-basename=Frayz
+ac_add_options --with-branding=browser/branding/frayz
+ac_add_options --with-distribution-id=io.github.kingar1000.frayz
+ac_add_options --enable-update-channel=release
+
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --enable-rust-simd
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-parental-controls
+
+export MOZ_TELEMETRY_REPORTING=
+export MOZ_DATA_REPORTING=
+export MOZ_REQUIRE_SIGNING=
+export MOZILLA_OFFICIAL=1
+export MAR_CHANNEL_ID=frayz-release
+export ACCEPTED_MAR_CHANNEL_IDS=frayz-release
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-frayz
+# rustc must use the same LLVM as clang for cross-language LTO and Rust PGO.
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-1.94.1}"

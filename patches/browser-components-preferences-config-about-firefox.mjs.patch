@@ -1,0 +1,44 @@
+diff --git a/browser/components/preferences/config/about-firefox.mjs b/browser/components/preferences/config/about-firefox.mjs
+index 07ee0aefd2..be3f047718 100644
+--- a/browser/components/preferences/config/about-firefox.mjs
++++ b/browser/components/preferences/config/about-firefox.mjs
+@@ -470,6 +470,9 @@ Preferences.addSetting({
+ Preferences.addSetting({
+   id: "supportShareIdeas",
+ });
++Preferences.addSetting({
++  id: "frayzHub",
++});
+ 
+ SettingGroupManager.registerGroups({
+   updates: {
+@@ -559,7 +562,6 @@ SettingGroupManager.registerGroups({
+     ],
+   },
+   support: {
+-    inProgress: true,
+     l10nId: "support-application-heading",
+     iconSrc: "chrome://global/skin/icons/help.svg",
+     headingLevel: 2,
+@@ -568,6 +570,12 @@ SettingGroupManager.registerGroups({
+         id: "supportLinksGroup",
+         control: "moz-box-group",
+         items: [
++          {
++            id: "frayzHub",
++            l10nId: "frayz-hub-link",
++            control: "moz-box-link",
++            controlAttrs: { href: "about:frayz" },
++          },
+           {
+             id: "supportGetHelp",
+             l10nId: "support-get-help",
+@@ -579,7 +587,7 @@ SettingGroupManager.registerGroups({
+             l10nId: "support-share-ideas",
+             control: "moz-box-link",
+             controlAttrs: {
+-              href: "https://connect.mozilla.org/",
++              href: "https://github.com/KingAR1000/Frayz/issues",
+             },
+           },
+         ],

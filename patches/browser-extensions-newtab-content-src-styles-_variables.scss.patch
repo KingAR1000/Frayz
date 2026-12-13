@@ -1,0 +1,23 @@
+diff --git a/browser/extensions/newtab/content-src/styles/_variables.scss b/browser/extensions/newtab/content-src/styles/_variables.scss
+index 5204c2496f..29be65a232 100644
+--- a/browser/extensions/newtab/content-src/styles/_variables.scss
++++ b/browser/extensions/newtab/content-src/styles/_variables.scss
+@@ -57,14 +57,14 @@ $in-content-page-color-dark: var(--text-color);
+ // themes. The color set in --tabpanel-background-color (tabs.inc.css) should
+ // match these colors here to avoid flashing.
+ 
+-$in-content-page-background: #F9F9FB;
+-$in-content-page-background-dark: #2B2A33;
++$in-content-page-background: #FFFFFF;
++$in-content-page-background-dark: #000000;
+ $newtab-background-secondary: var(--color-white);
+-$newtab-background-secondary-dark: rgb(66, 65, 77);
++$newtab-background-secondary-dark: rgb(22, 22, 22);
+ 
+ // Mirrors $newtab-background-secondary with 15% transparency
+ $newtab-background-card: color-mix(in srgb, var(--color-white) 85%, transparent);
+-$newtab-background-card-dark: rgba(66, 65, 77, 85%);
++$newtab-background-card-dark: rgba(22, 22, 22, 85%);
+ 
+ // Photon transitions from http://design.firefox.com/photon/motion/duration-and-easing.html
+ $photon-easing: cubic-bezier(0.07, 0.95, 0, 1);

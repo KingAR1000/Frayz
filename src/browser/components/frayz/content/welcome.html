@@ -1,0 +1,236 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src chrome:; object-src 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Frayz Hub</title>
+    <link rel="localization" href="browser/browser.ftl" />
+    <link rel="icon" href="chrome://branding/content/about-logo.svg" />
+    <link rel="stylesheet" href="chrome://browser/content/frayz/welcome.css" />
+  </head>
+  <body class="hub">
+    <svg class="wing" viewBox="180 240 720 640" aria-hidden="true">
+      <path
+        pathLength="1"
+        d="M857 273C844 278 839 280 819 287C803 292 766 299 739 302C720 304 717 304 702 306C694 306 684 307 679 307C675 307 666 308 660 308C654 308 644 308 639 309C633 309 618 309 605 310C536 311 532 311 515 313C507 313 494 315 488 316C479 318 469 320 461 322C456 323 451 324 448 325C439 327 423 333 412 338C411 338 408 339 406 340C349 364 293 417 261 475C251 493 243 511 239 521C238 524 236 528 235 532C233 537 231 542 231 544C228 549 223 566 223 570C222 573 221 576 221 577C220 579 220 582 219 584C219 586 218 590 218 593C216 600 213 614 212 620C212 623 211 627 211 630C209 642 208 653 210 654C211 654 212 652 218 638C229 613 252 580 272 559C288 544 311 525 327 516C351 502 361 498 385 490C413 481 440 475 465 473C471 472 480 472 485 471C497 470 508 470 537 469C593 468 617 466 643 462C646 461 651 460 653 460C670 457 695 448 715 439C773 410 823 357 857 288C865 270 865 269 857 273Z M730 515C717 518 699 522 687 523C682 524 674 524 668 525C661 526 651 527 644 527C637 528 631 528 630 528C624 529 592 530 551 531C509 533 485 534 467 538C464 539 460 539 458 540C437 543 407 554 382 566C372 571 369 574 348 588C326 603 299 633 282 659C273 673 260 696 256 708C255 709 253 712 253 715C248 726 245 734 241 746C240 750 238 755 238 757C231 778 225 805 223 822C223 826 222 832 221 836C218 855 220 856 228 840C253 790 284 755 328 725C347 713 354 708 376 700C407 687 441 680 480 678C534 674 553 671 583 661C608 653 626 644 649 627C684 601 713 566 734 525C740 513 740 512 730 515Z"
+      />
+    </svg>
+    <main>
+      <nav aria-label="Frayz Hub">
+        <a href="#welcome" data-l10n-id="frayz-tour">Welcome</a>
+        <a href="#customize" data-l10n-id="frayz-custom">Customize</a>
+        <a href="#privacy" data-l10n-id="frayz-privacy">Privacy</a>
+        <a href="#terms" data-l10n-id="frayz-terms">Terms</a>
+        <a href="#credits" data-l10n-id="frayz-credits">Credits</a>
+      </nav>
+      <article id="welcome">
+      <header>
+        <img
+          class="logo"
+          src="chrome://branding/content/about-logo.svg"
+          alt=""
+        />
+        <p class="tag">Frayz / V2 Beta</p>
+        <h1>Browse <em>lighter.</em></h1>
+        <p class="lede">
+          Blocking is on. Bring your bookmarks over, choose your layout
+          and make this space yours.
+        </p>
+        <div class="actions">
+          <button id="start">Start browsing</button>
+          <button id="import" class="ghost">Import browser data</button>
+          <button id="default" class="ghost" hidden>Make Frayz my default</button>
+        </div>
+      </header>
+      <ol class="tour">
+        <li>
+          <span class="step">01</span>
+          <h2>Tabs live on the side</h2>
+          <p>
+            Your tabs, the address bar and the back and reload buttons are in
+            the sidebar on the left. Pin a tab to keep it at the top, and press
+            <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Z</kbd> to fold the sidebar
+            away.
+          </p>
+        </li>
+        <li>
+          <span class="step">02</span>
+          <h2>See what was blocked</h2>
+          <p>
+            The panel at the bottom of the sidebar counts the ads and trackers
+            blocked on the page you are looking at. Each tab shows its own
+            count.
+          </p>
+        </li>
+        <li>
+          <span class="step">03</span>
+          <h2>Private by default</h2>
+          <p>
+            Tracker and fingerprinting protection, cookie isolation per site and
+            HTTPS-only are already on. Frayz sends no telemetry and shows no
+            sponsored content.
+          </p>
+        </li>
+        <li>
+          <span class="step">04</span>
+          <h2>Workspaces and commands</h2>
+          <p>
+            Keep separate sets of tabs in workspaces: press + above the shield
+            panel to add one. <kbd>Ctrl</kbd> <kbd>E</kbd> opens a command
+            palette that finds tabs and actions.
+          </p>
+        </li>
+        <li>
+          <span class="step">05</span>
+          <h2>Tidy up</h2>
+          <p>
+            Use Tidy above the tabs to sleep background pages or close duplicate
+            addresses. Review the count before confirming.
+          </p>
+        </li>
+        <li>
+          <span class="step">06</span>
+          <h2>Look before you leave</h2>
+          <p>Shift-click a link to peek at a page. Press Escape to return.
+            In the command palette, type @ to find tabs or &gt; to browse actions.</p>
+        </li>
+      </ol>
+      <div class="actions">
+        <button id="shields" class="ghost">Shields dashboard</button>
+        <button id="settings" class="ghost">Open settings</button>
+      </div>
+      </article>
+      <article id="customize" hidden>
+        <p class="tag">Frayz / V2 Beta</p>
+        <h1 data-l10n-id="frayz-custom">Customize</h1>
+        <p class="lede" data-l10n-id="frayz-custom-note"></p>
+        <div class="options">
+          <fieldset>
+            <legend data-l10n-id="frayz-sidebar"></legend>
+            <label><span data-l10n-id="frayz-compact"></span><input type="checkbox" id="compact"></label>
+            <label><span data-l10n-id="frayz-rounded"></span><input type="checkbox" id="rounded"></label>
+            <label><span data-l10n-id="frayz-quiet"></span><input type="checkbox" id="quiet"></label>
+            <label><span data-l10n-id="frayz-hide"></span><input type="checkbox" id="autohide"></label>
+          </fieldset>
+          <fieldset>
+            <legend data-l10n-id="frayz-new-tab"></legend>
+            <label><span data-l10n-id="frayz-backdrop"></span>
+              <select id="art">
+                <option value="contour" data-l10n-id="frayz-contour">Contour</option>
+                <option value="wing" data-l10n-id="frayz-wing">Wing</option>
+                <option value="plain" data-l10n-id="frayz-plain">Plain</option>
+              </select>
+            </label>
+            <label><span data-l10n-id="frayz-clock"></span><input type="checkbox" id="clock"></label>
+            <label><span data-l10n-id="frayz-stats"></span><input type="checkbox" id="stats"></label>
+            <label><span data-l10n-id="frayz-shortcuts"></span><input type="checkbox" id="shortcuts"></label>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button id="preview" data-l10n-id="frayz-preview"></button>
+          <button class="ghost" id="reset" data-l10n-id="frayz-restore"></button>
+          <a href="about:shields" data-l10n-id="frayz-sleep"></a>
+        </div>
+      </article>
+      <article id="privacy" hidden>
+<h1>Privacy Policy</h1>
+  <p>Last updated 12 December 2026. This covers the frayz.lol website and the Frayz browser. Frayz is made by AR; contact <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
+
+  <h2>In short</h2>
+  <ul>
+    <li>Frayz has no account or sync service and sends no browsing telemetry. We do not receive your browsing history, searches, bookmarks, passwords or blocking counts. Update checks and filter downloads make network requests as described below.</li>
+    <li>This website sets no cookies and loads no analytics or advertising scripts.</li>
+    <li>Some features inherited from Firefox contact Mozilla, Google or other third parties. They are listed below.</li>
+  </ul>
+
+  <h2>The website</h2>
+  <p>frayz.lol is hosted on Cloudflare Pages. To deliver and protect the site, Cloudflare processes the technical data any web request carries: your IP address, browser user agent, the page requested and the referring page. Cloudflare gives us aggregate statistics from this, such as the number of visits, countries and most-requested pages. We do not see individual visitors and do not combine this with anything else. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+  <p>The site has no forms, no cookies and no third-party scripts, fonts or trackers. Downloads are served by GitHub Releases, which processes your request under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+
+  <h2>Email</h2>
+  <p>If you write to support@frayz.lol, we receive your email address and whatever you include in the message. We use it only to reply and to fix the problem you report, and you can ask us to delete it.</p>
+
+  <h2>The browser: what Frayz itself contacts</h2>
+  <ul>
+    <li><strong>Update check.</strong> The Windows and Linux tar.xz builds ask frayz.lol about once a day whether a newer version exists. The request path names the platform and update channel. Like any request to the site, it passes through Cloudflare, which sees your IP address. If there is an update, the file is downloaded from GitHub Releases. The .deb, .rpm and AppImage builds do not check for updates.</li>
+    <li><strong>Help links.</strong> "Help" and "Learn more" links in the browser open a page on frayz.lol, which forwards to the matching guide on support.mozilla.org for features inherited from Firefox.</li>
+    <li><strong>Filter list updates.</strong> Every few days the browser downloads fresh copies of its filter lists from their publishers: easylist.to (EasyList and EasyPrivacy) and pgl.yoyo.org (Peter Lowe's list), plus the address of any list you add yourself. These servers see your IP address and that a list was requested, nothing about your browsing.</li>
+  </ul>
+  <p>Blocking is done on your device. The blocked counts and the statistics on the Shields dashboard are stored in your profile and never leave it.</p>
+
+  <h2>The browser: what is switched off</h2>
+  <p>Telemetry and usage reporting, studies and experiments, automatic crash-report upload, sponsored shortcuts and stories, Mozilla accounts and Sync, and the AI chatbot features of Firefox are disabled in Frayz. Search suggestions, Firefox's region lookup, its connectivity and Wi-Fi sign-in page checks, and checking downloaded files with Google are also off by default.</p>
+
+  <h2>The browser: connections inherited from Firefox</h2>
+  <p>Frayz is built on Firefox and keeps the following Firefox features at their defaults. They talk to the named third party directly, not to us, and each is governed by that party's privacy policy. Most can be changed in Settings.</p>
+  <ul>
+    <li><strong>Search.</strong> What you type in the address bar or search box is sent to your search engine (Google by default) when you search. Search suggestions, which send what you type as you type it, are off unless you turn them on.</li>
+    <li><strong>Phishing and malware protection.</strong> Lists of known dangerous sites are downloaded regularly from Google Safe Browsing and checked on your device. If a page matches, the browser asks Google to confirm using a partial hash, not the address. You can turn this off on the Shields dashboard.</li>
+    <li><strong>Security data from Mozilla.</strong> Certificate revocations, the add-on blocklist and similar data are fetched from Mozilla's settings service.</li>
+    <li><strong>Extensions.</strong> Installing extensions and checking them for updates contacts addons.mozilla.org.</li>
+    <li><strong>Media components.</strong> Video codec components (OpenH264, Widevine) are fetched and updated through Mozilla's servers.</li>
+    <li><strong>Certificates.</strong> The browser may ask a site's certificate authority whether its certificate is still valid (OCSP).</li>
+    <li><strong>Notifications and location.</strong> If you allow a site to send notifications, they are delivered through Mozilla's push service. If you allow a site to see your location, nearby network information is sent to the BeaconDB location service (beacondb.net).</li>
+  </ul>
+  <p>Websites you visit, and extensions you install, receive data according to their own policies.</p>
+
+  <h2>Data on your device</h2>
+  <p>History, bookmarks, saved passwords, cookies, workspaces and settings are stored in your Frayz profile on your computer. We have no access to them. If you use Copy visible web tab links, those addresses go to your system clipboard, where other applications or clipboard sync may access them.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the new version is published on this page with a new date; the history is public in the <a href="https://github.com/KingAR1000/Frayz">source repository</a>. Questions and requests about your data: <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
+</article>
+      <article id="terms" hidden>
+<h1>Terms of Use</h1>
+  <p>Last updated 6 December 2026. These terms cover the Frayz browser and the frayz.lol website, made by AR. Contact <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
+
+  <h2>Licence</h2>
+  <p>Frayz is free, open-source software. You may use, copy, modify and redistribute it under the <a href="https://github.com/KingAR1000/Frayz/blob/main/LICENSE">Mozilla Public License 2.0</a>. Where these terms and that licence differ about the software, the licence applies. The bundled filter lists keep their own licences (EasyList and EasyPrivacy: GPLv3 or CC BY-SA 3.0; Peter Lowe's list: McRae General Public License).</p>
+
+  <h2>No warranty</h2>
+  <p>Frayz is provided "as is", without warranty of any kind, as set out in the licence. It may contain bugs, and blocking of ads, trackers and malicious sites is never complete. To the extent the law allows, the makers of Frayz are not liable for damage or loss resulting from its use. Nothing here limits rights you have under consumer law that cannot be waived.</p>
+
+  <h2>Your use</h2>
+  <p>You are responsible for how you use the browser and for following the law and the terms of the sites and services you visit. Search engines, extensions and other third-party services reachable through Frayz are provided by their owners under their own terms.</p>
+
+  <h2>Names and affiliation</h2>
+  <p>Frayz is built on Firefox. Firefox and Mozilla are trademarks of the Mozilla Foundation, used here only to describe what Frayz is built on. Frayz is not affiliated with or endorsed by Mozilla. If you redistribute a modified version, give it a different name and logo so it is not mistaken for Frayz.</p>
+
+  <h2>Website and updates</h2>
+  <p>The website and the update service are offered free of charge and may change or stop at any time. How data is handled is described in the <a href="#privacy">Privacy Policy</a>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If these terms change, the new version is published on this page with a new date. Questions: <a href="mailto:support@frayz.lol">support@frayz.lol</a>.</p>
+</article>
+      <article id="credits" hidden>
+        <p class="tag">Frayz / V2 Beta</p>
+        <h1 data-l10n-id="frayz-credits">Credits</h1>
+        <h2>Frayz</h2>
+        <p>Created by <a href="https://kingar1000.xyz">AR</a>.
+          <a href="https://github.com/KingAR1000/Frayz">Source and contributors</a>
+          · <a href="mailto:support@frayz.lol">Contact</a></p>
+        <h2>Engine and platform</h2>
+        <p>Firefox ESR, Gecko and SpiderMonkey by Mozilla and the
+          <a href="https://www.mozilla.org/credits/">Mozilla community</a>.
+          Frayz is distributed under the Mozilla Public License 2.0.
+          <a href="about:license">Read the licences</a>.</p>
+        <h2>Filter lists</h2>
+        <p><a href="https://easylist.to/">EasyList and EasyPrivacy</a> by the EasyList authors
+          (GPLv3 or CC BY-SA 3.0) and <a href="https://pgl.yoyo.org/adservers/">Peter Lowe’s list</a>
+          (McRae General Public License). Thank you to the maintainers and contributors.</p>
+      </article>
+      <footer>
+        Made by AR. Frayz is open source, built on Firefox, and is not
+        affiliated with or endorsed by Mozilla.
+      </footer>
+    </main>
+    <script src="chrome://browser/content/frayz/welcome.js"></script>
+  </body>
+</html>

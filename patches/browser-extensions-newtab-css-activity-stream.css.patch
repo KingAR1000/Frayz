@@ -1,0 +1,27 @@
+diff --git a/browser/extensions/newtab/css/activity-stream.css b/browser/extensions/newtab/css/activity-stream.css
+index 5f86582a57..0c4e01e2b1 100644
+--- a/browser/extensions/newtab/css/activity-stream.css
++++ b/browser/extensions/newtab/css/activity-stream.css
+@@ -37,7 +37,7 @@ input {
+ 
+ :root {
+   color-scheme: light;
+-  --newtab-background-color: #F9F9FB;
++  --newtab-background-color: #FFFFFF;
+   --newtab-background-color-secondary: var(--color-white);
+   --newtab-text-primary-color: var(--text-color);
+   --newtab-background-card: color-mix(in srgb, var(--color-white) 85%, transparent);
+@@ -82,10 +82,10 @@ input {
+ }
+ :root[lwt-newtab-brighttext] {
+   color-scheme: dark;
+-  --newtab-background-color: #2B2A33;
+-  --newtab-background-color-secondary: #42414d;
++  --newtab-background-color: #000000;
++  --newtab-background-color-secondary: rgb(22, 22, 22);
+   --newtab-text-primary-color: var(--text-color);
+-  --newtab-background-card: rgba(66, 65, 77, 0.85);
++  --newtab-background-card: rgba(22, 22, 22, 0.85);
+   --newtab-text-topic-label-color: var(--color-violet-30);
+   --newtab-text-secondary-text: #FBFBFEB0;
+   --newtab-contextual-text-primary-color: light-dark(var(--text-color), var(--newtab-text-primary-color));

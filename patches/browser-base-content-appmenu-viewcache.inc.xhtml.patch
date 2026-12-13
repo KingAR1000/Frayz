@@ -1,0 +1,17 @@
+diff --git a/browser/base/content/appmenu-viewcache.inc.xhtml b/browser/base/content/appmenu-viewcache.inc.xhtml
+index 4f1a7223d2..18f084e27a 100644
+--- a/browser/base/content/appmenu-viewcache.inc.xhtml
++++ b/browser/base/content/appmenu-viewcache.inc.xhtml
+@@ -155,6 +155,12 @@
+         </toolbarbutton>
+       </toolbaritem>
+       <toolbarseparator/>
++      <toolbarbutton id="appMenu-frayz-hub"
++                     class="subviewbutton"
++                     data-l10n-id="frayz-menu-hub"/>
++      <toolbarbutton id="appMenu-frayz-shields"
++                     class="subviewbutton"
++                     data-l10n-id="frayz-menu-shields"/>
+       <toolbarbutton id="appMenu-settings-button"
+                      class="subviewbutton"
+                      data-l10n-id="appmenuitem-settings"

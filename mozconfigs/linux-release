@@ -1,0 +1,11 @@
+. "$FRAYZ_ROOT/mozconfigs/linux"
+
+ac_add_options --enable-lto=cross
+export MOZ_OPTIMIZE_FLAGS="-O3"
+
+# Second stage of a profile-guided build; see "Profile-guided builds" in README.md.
+if [ -f "${FRAYZ_PGO_DIR:-}/linux.profdata" ]; then
+  ac_add_options --enable-profile-use=cross
+  ac_add_options --with-pgo-profile-path="$FRAYZ_PGO_DIR/linux.profdata"
+  [ -f "$FRAYZ_PGO_DIR/linux.jarlog" ] && ac_add_options --with-pgo-jarlog="$FRAYZ_PGO_DIR/linux.jarlog"
+fi

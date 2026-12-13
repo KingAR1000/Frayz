@@ -1,0 +1,37 @@
+diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
+index a890aeb558..f508e88d0a 100644
+--- a/browser/locales/en-US/browser/preferences/preferences.ftl
++++ b/browser/locales/en-US/browser/preferences/preferences.ftl
+@@ -825,6 +825,9 @@ support-get-help =
+ support-share-ideas =
+     .label = Share ideas and feedback
+ 
++frayz-hub-link =
++    .label = Frayz Hub, privacy, terms and credits
++
+ ## General Section - Performance
+ 
+ performance-group =
+@@ -1261,10 +1264,10 @@ containers-remove-button2 =
+ ## Account and sync
+ 
+ account-sync-section =
+-    .heading = Account and sync
++    .heading = Import and backup
+ 
+-pane-account-sync-title2 = Account and sync
+-    .title = Account and sync
++pane-account-sync-title2 = Import and backup
++    .title = Import and backup
+ 
+ sync-group-label =
+     .label = Sync
+@@ -1480,7 +1483,7 @@ sync-engine-payment-methods2 =
+ 
+ sync-engine-addons =
+     .label = Add-ons
+-    .tooltiptext = Extensions and themes for Firefox desktop
++    .tooltiptext = Extensions and themes for Frayz desktop
+     .accesskey = A
+ 
+ sync-engine-settings =

@@ -1,0 +1,17 @@
+diff --git a/browser/components/customizableui/content/panelUI.js b/browser/components/customizableui/content/panelUI.js
+index 4bf7f4fedf..9df38acc66 100644
+--- a/browser/components/customizableui/content/panelUI.js
++++ b/browser/components/customizableui/content/panelUI.js
+@@ -435,6 +435,12 @@ const PanelUI = {
+         target.closest("panel").hidePopup();
+         setTimeout(() => BrowserCommands.fullScreen(), 0);
+         break;
++      case "appMenu-frayz-hub":
++        window.switchToTabHavingURI("about:frayz", true);
++        break;
++      case "appMenu-frayz-shields":
++        window.switchToTabHavingURI("about:shields", true);
++        break;
+       case "appMenu-settings-button":
+         openPreferences();
+         break;

@@ -1,0 +1,17 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+browser.jar:
+    content/browser/frayz/shields/easylist.txt      (shields/lists/easylist.txt)
+    content/browser/frayz/shields/easyprivacy.txt   (shields/lists/easyprivacy.txt)
+    content/browser/frayz/shields/peterlowe.txt     (shields/lists/peterlowe.txt)
+    content/browser/frayz/home.js                   (content/home.js)
+    content/browser/frayz/home.css                  (content/home.css)
+    content/browser/frayz/wing.svg                  (content/wing.svg)
+    content/browser/frayz/welcome.html              (content/welcome.html)
+    content/browser/frayz/welcome.css               (content/welcome.css)
+    content/browser/frayz/welcome.js                (content/welcome.js)
+    content/browser/frayz/shields.html              (content/shields.html)
+    content/browser/frayz/shields.css               (content/shields.css)
+    content/browser/frayz/shields.js                (content/shields.js)

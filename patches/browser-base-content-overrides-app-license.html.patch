@@ -1,0 +1,16 @@
+diff --git a/browser/base/content/overrides/app-license.html b/browser/base/content/overrides/app-license.html
+index eafe95498a..94e5ef85ed 100644
+--- a/browser/base/content/overrides/app-license.html
++++ b/browser/base/content/overrides/app-license.html
+@@ -3,6 +3,9 @@
+    - file, You can obtain one at http://mozilla.org/MPL/2.0/.  -->
+ <p>
+   <b>Binaries</b> of this product have been made available to you by the
+-  <a href="http://www.mozilla.org/">Mozilla Project</a> under the Mozilla Public
+-  License 2.0 (MPL). <a href="about:rights">Know your rights</a>.
++  <a href="https://frayz.lol/">Frayz project</a> under the Mozilla Public
++  License 2.0 (MPL). Frayz is built on the source code of Firefox, by the
++  <a href="https://www.mozilla.org/">Mozilla Project</a> and its
++  contributors, and is not affiliated with or endorsed by Mozilla.
++  <a href="about:rights">Know your rights</a>.
+ </p>

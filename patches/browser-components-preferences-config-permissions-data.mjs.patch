@@ -1,0 +1,14 @@
+diff --git a/browser/components/preferences/config/permissions-data.mjs b/browser/components/preferences/config/permissions-data.mjs
+index dc5499aebf..706bb9b2d6 100644
+--- a/browser/components/preferences/config/permissions-data.mjs
++++ b/browser/components/preferences/config/permissions-data.mjs
+@@ -291,8 +291,7 @@ Preferences.addSetting({
+ Preferences.addSetting({
+   id: "dataCollectionCategory",
+   deps: ["privacySegmentation"],
+-  visible: ({ privacySegmentation }) =>
+-    lazy.AppConstants.MOZ_DATA_REPORTING || privacySegmentation.value,
++  visible: () => false,
+ });
+ Preferences.addSetting({
+   id: "dataCollectionLink",

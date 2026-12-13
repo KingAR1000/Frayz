@@ -1,0 +1,13 @@
+diff --git a/browser/components/tabbrowser/content/opentabs-splitview.css b/browser/components/tabbrowser/content/opentabs-splitview.css
+index 5481ddfa30..fa35db8fa8 100644
+--- a/browser/components/tabbrowser/content/opentabs-splitview.css
++++ b/browser/components/tabbrowser/content/opentabs-splitview.css
+@@ -15,7 +15,7 @@ moz-card {
+ }
+ 
+ .sticky-header {
+-  background: linear-gradient(to bottom, light-dark(#f0ebfd, #332a50) 0%, light-dark(#f1ebf8, #342a47) 95%, transparent 100%);
++  background: linear-gradient(to bottom, light-dark(#f4f4f4, #101010) 95%, transparent 100%);
+   position: sticky;
+   top: 0;
+   z-index: 1;

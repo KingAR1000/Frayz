@@ -1,0 +1,13 @@
+diff --git a/browser/components/aboutlogins/content/aboutLoginsImportReport.html b/browser/components/aboutlogins/content/aboutLoginsImportReport.html
+index 6a6932502d..9adafd4cab 100644
+--- a/browser/components/aboutlogins/content/aboutLoginsImportReport.html
++++ b/browser/components/aboutlogins/content/aboutLoginsImportReport.html
+@@ -40,7 +40,7 @@
+         <h2 data-l10n-id="about-logins-import-report-title"></h2>
+         <div data-l10n-id="about-logins-import-report-description2"></div>
+         <a
+-          href="https://support.mozilla.org/kb/import-login-data-file"
++          href="https://frayz.lol/help/kb/import-login-data-file"
+           class="about-logins-import-report-learn-more"
+           data-l10n-id="about-logins-import-dialog-error-learn-more"
+           target="_blank"
